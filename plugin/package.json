@@ -1,0 +1,28 @@
+{
+  "name": "rialto-underwriter-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Hedera Agent Kit plugin: lets any Agent Kit agent underwrite on Rialto Syndicate (list requests, verify documents, commit and reveal sealed bids, read its scorebook).",
+  "main": "src/index.ts",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "example": "tsx examples/minimal-agent.ts"
+  },
+  "peerDependencies": {
+    "hedera-agent-kit": "^3.8.0"
+  },
+  "dependencies": {
+    "viem": "^2.21.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@hashgraph/sdk": "2.80.0",
+    "@types/node": "^22.0.0",
+    "hedera-agent-kit": "3.8.2",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}
