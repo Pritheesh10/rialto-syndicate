@@ -1,0 +1,22 @@
+{
+  "name": "rialto-syndicate-gym",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Credit Gym: Rialto v1 against Rialto Syndicate on a local anvil chain, with seeded defaults.",
+  "scripts": {
+    "gym": "tsx src/runner.ts",
+    "gym:quick": "tsx src/runner.ts --quick",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "viem": "^2.21.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}

@@ -1,0 +1,11 @@
+{{ISSUER}} {{SERIES}} Notes. Offering memorandum for qualified investors.
+=== Page 1 ===
+{{ISSUER}} has operated for many years and enjoys strong relationships with its customers and lenders. Demand for the Notes has been robust{{PAGE1}}
+=== Page 2 ===
+Use of proceeds: general corporate purposes, working capital and the refinancing of existing facilities. Management believes the business is well positioned for growth.
+=== Page 3 ===
+Status of the Notes: the Notes are subordinated obligations of the Issuer and rank behind all of its senior debt, present and future. Interest may be deferred for up to five years.
+Financial statements were audited by Ledger & Pell LLP.
+The Notes mature on {{MATURITY}}.
+=== Page 4 ===
+Covenants: none beyond those required by law.
