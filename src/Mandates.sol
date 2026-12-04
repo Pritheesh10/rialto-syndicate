@@ -28,9 +28,25 @@ contract Mandates {
         bool active;
     }
 
+    /**
+     * Rialto Syndicate addition: a limit on one *additional* agent key.
+     *
+     * v1 lets an owner name one agent. A vault that hands capital to several
+     * underwriting agents needs one owner with many keys, each held to its own
+     * slice of the owner's capacity. The owner's own `Mandate` still bounds the
+     * total; this only subdivides it. Markets that predate this (RialtoMarket)
+     * never read it.
+     */
+    struct AgentLimit {
+        uint256 maxTotal; // largest live + reserved exposure this key may carry
+        address owner; // who set it; a limit only counts while this owner still holds the key
+        bool active;
+    }
+
     mapping(address => Mandate) private _mandates; // owner   => mandate
     mapping(address => mapping(address => bool)) private _assets; // owner   => collateral => allowed
     mapping(address => address) private _ownerOfAgent; // agent   => owner
+    mapping(address => AgentLimit) private _agentLimits; // agent   => limit (Syndicate only)
 
     event MandateSet(
         address indexed owner,
@@ -42,10 +58,46 @@ contract Mandates {
     );
     event MandateRevoked(address indexed owner);
     event AssetAllowed(address indexed owner, address indexed asset, bool allowed);
+    event AgentLimitSet(address indexed owner, address indexed agent, uint256 maxTotal);
+    event AgentRemoved(address indexed owner, address indexed agent);
 
     error AgentAlreadyBound();
     error NoMandate();
     error AgentIsOwner();
+    error NotYourAgent();
+    error ZeroAgent();
+
+    /**
+     * @notice Bind an additional agent key to the caller and cap its exposure,
+     *         or change the cap of one already bound.
+     * @dev The same one-key-one-owner rule as `setMandate` applies: a key bound
+     *      to another owner cannot be adopted.
+     */
+    function setAgentLimit(address agent, uint256 maxTotal) external {
+        if (agent == address(0)) revert ZeroAgent();
+        if (agent == msg.sender) revert AgentIsOwner();
+        address bound = _ownerOfAgent[agent];
+        if (bound != address(0) && bound != msg.sender) revert AgentAlreadyBound();
+        _ownerOfAgent[agent] = msg.sender;
+        _agentLimits[agent] = AgentLimit({maxTotal: maxTotal, owner: msg.sender, active: true});
+        emit AgentLimitSet(msg.sender, agent, maxTotal);
+    }
+
+    /// @notice Unbind an additional agent key. It can no longer bid for the caller.
+    function removeAgent(address agent) external {
+        if (_ownerOfAgent[agent] != msg.sender) revert NotYourAgent();
+        delete _ownerOfAgent[agent];
+        delete _agentLimits[agent];
+        if (_mandates[msg.sender].agent == agent) _mandates[msg.sender].agent = address(0);
+        emit AgentRemoved(msg.sender, agent);
+    }
+
+    /// @notice The per-key limit, valid only while the key is still bound to an owner.
+    function agentLimitOf(address agent) external view returns (AgentLimit memory l) {
+        address owner = _ownerOfAgent[agent];
+        if (owner == address(0) || _agentLimits[agent].owner != owner) return l;
+        return _agentLimits[agent];
+    }
 
     /**
      * @notice Set or replace the caller's mandate.
