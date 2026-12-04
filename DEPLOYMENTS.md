@@ -1,6 +1,56 @@
 # Deployments
 
-## Hedera Testnet (chain 296)
+## Rialto Syndicate, Hedera Testnet (chain 296): not deployed yet
+
+> Template. Fill each row from the output of `script/syndicate/DeploySyndicate.s.sol`, then **read every address back off the chain** before writing it here, as Rialto did below. Nothing in this section has been deployed so far: everything up to now ran locally (forge tests and the Credit Gym on anvil).
+
+| Contract | Address | Hedera id | Size |
+|---|---|---|---|
+| `Mandates` (Syndicate version, agent limits) | _pending_ | | 2,725 B |
+| `CommitEscrow` | _pending_ | | |
+| `Scorebook` | _pending_ | | |
+| `SyndicateMarket` | _pending_ | | 24,052 B (limit 24,576) |
+| `ComplianceLens` (for note KYC) | _pending_ | | |
+| `NoteRegistry` | _pending_ | | |
+| `SyndicateVault` | _pending_ | | |
+| `VaultShares` (created by the vault) | _pending_ | | |
+
+| Hedera resource | Id | Purpose |
+|---|---|---|
+| Opinion topic (HCS) | _pending_ | Plain opinions published at reveal (`SYNDICATE_OPINION_TOPIC_ID`) |
+| Note board topic (HCS) | _pending_ | Note offers for DvP (`NOTE_BOARD_TOPIC_ID`) |
+| Gym seed commitments (HCS) | _pending_ | `keccak256(seed)` for seeds 1-3, posted before any testnet gym run (values in `gym/results/seed-commitments.json`) |
+| Note collection per bond (HTS NFT) | _pending_ | `script/syndicate/create-note-collection.sh` |
+
+### Deploy, in order
+
+```bash
+set -a; source .env; set +a
+forge script script/syndicate/DeploySyndicate.s.sol:DeploySyndicate --rpc-url $HEDERA_TESTNET_RPC --broadcast -g 2500
+# copy the printed addresses into .env, then:
+script/syndicate/fund-scheduling.sh          # HBAR for HIP-1215 schedules (market + vault)
+script/syndicate/create-note-collection.sh   # one HTS note collection per bond
+script/syndicate/vault-allow-asset.sh        # allow each bond in the vault
+script/syndicate/seed-vault.sh               # depositor deposit, operator registers agents with stakes
+script/syndicate/open-request.sh             # a borrower opens a request
+```
+
+### Testnet checks still to do (each is assumed, not yet observed)
+
+These are listed in PROGRESS.md as open items, and each one gets a transaction link here once it has been seen on testnet:
+
+1. A vault `rebalance` fired **by its own HIP-1215 schedule** books the next one, so the schedule recurses from inside a scheduled call.
+2. A scheduled `claim` with `CLAIM_GAS` = 8,000,000 completes a 10-member loan, including `Scorebook.record` and the vault hook.
+3. The HTS precompile accepts `NoteRegistry.createCollection` with the contract as KYC and supply key. `mintNotes` grants KYC and transfers.
+4. A note DvP: ScheduleCreate by the seller and ScheduleSign by the buyer execute both legs together.
+5. x402 through Blocky402: verify and settle a Hedera transfer for a memo.
+6. **Gas limits on keeper calls.** Explicit gas is set on `award`, `claim` and `repay` (agent: `AWARD_GAS`, `SETTLE_GAS`). Gas estimation alone lets the best-effort scheduling and hook calls run out of gas silently. The Credit Gym found this on anvil.
+
+---
+
+## Rialto v1, Hedera Testnet (chain 296)
+
+Everything below is Rialto's own deployment record, kept as written by its author.
 
 | Contract | Address | Hedera id | Size |
 |---|---|---|---|
