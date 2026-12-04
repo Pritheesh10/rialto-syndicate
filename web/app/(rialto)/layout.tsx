@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Instrument_Serif } from "next/font/google";
-import Providers from "./providers";
+import Providers from "../providers";
 import Nav from "@/components/Nav";
-import "./globals.css";
+import "../globals.css";
 
 /**
  * The one typeface, served from Rialto's own origin.
