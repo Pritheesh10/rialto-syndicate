@@ -1,0 +1,376 @@
+{
+  "commitments": {
+    "1": "0xca42562b4abb2726d47dad990cc224888532cee3b0ea32423df0aaef107f5c45",
+    "2": "0x18e1742c3b21a170b0af4e40fc78c774146ae0c6548eab00c01bfdb98d522ee6",
+    "3": "0x3a8288fabdeaf60d84c5aaff984fd59d075edbd3b03dac650a4efa1e8ee9a21c"
+  },
+  "startedAt": "2026-12-04T11:58:15.818Z",
+  "seconds": 324,
+  "runs": [
+    {
+      "arm": "rialto-v1",
+      "label": "main",
+      "seed": "1",
+      "loansOffered": 30,
+      "loansFunded": 24,
+      "defaultsFunded": 8,
+      "lenderPnl": "-46905391805",
+      "mispricingBps": -62277,
+      "absMispricingBps": 62277,
+      "relMispricingPct": -83,
+      "forfeitedDeposits": "0",
+      "forfeitCount": 0,
+      "personas": [
+        {
+          "persona": "copycat",
+          "principalWon": "230000000000",
+          "sharePct": 95.83,
+          "positions": 23,
+          "pnl": "-46977616462"
+        },
+        {
+          "persona": "skimmer",
+          "principalWon": "10000000000",
+          "sharePct": 4.16,
+          "positions": 1,
+          "pnl": "72224657"
+        }
+      ],
+      "finalAllocationPct": {}
+    },
+    {
+      "arm": "syndicate",
+      "label": "main",
+      "seed": "1",
+      "loansOffered": 30,
+      "loansFunded": 30,
+      "defaultsFunded": 10,
+      "lenderPnl": "-21872208271",
+      "mispricingBps": 5956,
+      "absMispricingBps": 8789,
+      "relMispricingPct": 7.4,
+      "forfeitedDeposits": "0",
+      "forfeitCount": 0,
+      "personas": [
+        {
+          "persona": "careful",
+          "principalWon": "40000000000",
+          "sharePct": 13.33,
+          "positions": 30,
+          "pnl": "-2053012616"
+        },
+        {
+          "persona": "copycat",
+          "principalWon": "100000000000",
+          "sharePct": 33.33,
+          "positions": 25,
+          "pnl": "-9017299737"
+        },
+        {
+          "persona": "naive",
+          "principalWon": "55000000000",
+          "sharePct": 18.33,
+          "positions": 30,
+          "pnl": "-232285493"
+        },
+        {
+          "persona": "skimmer",
+          "principalWon": "105000000000",
+          "sharePct": 35,
+          "positions": 30,
+          "pnl": "-10569610425"
+        }
+      ],
+      "finalAllocationPct": {
+        "careful": 44.36,
+        "skimmer": 5.05,
+        "naive": 35.98,
+        "copycat": 14.58
+      },
+      "depositorPnl": "34315012593"
+    },
+    {
+      "arm": "rialto-v1",
+      "label": "main",
+      "seed": "2",
+      "loansOffered": 30,
+      "loansFunded": 28,
+      "defaultsFunded": 5,
+      "lenderPnl": "-28430312365",
+      "mispricingBps": -56926,
+      "absMispricingBps": 56926,
+      "relMispricingPct": -82.3,
+      "forfeitedDeposits": "0",
+      "forfeitCount": 0,
+      "personas": [
+        {
+          "persona": "copycat",
+          "principalWon": "280000000000",
+          "sharePct": 100,
+          "positions": 28,
+          "pnl": "-28430312365"
+        }
+      ],
+      "finalAllocationPct": {}
+    },
+    {
+      "arm": "syndicate",
+      "label": "main",
+      "seed": "2",
+      "loansOffered": 30,
+      "loansFunded": 30,
+      "defaultsFunded": 6,
+      "lenderPnl": "22704209259",
+      "mispricingBps": 6061,
+      "absMispricingBps": 8952,
+      "relMispricingPct": 6.9,
+      "forfeitedDeposits": "0",
+      "forfeitCount": 0,
+      "personas": [
+        {
+          "persona": "careful",
+          "principalWon": "54000000000",
+          "sharePct": 18.36,
+          "positions": 30,
+          "pnl": "2506283273"
+        },
+        {
+          "persona": "copycat",
+          "principalWon": "100000000000",
+          "sharePct": 34.01,
+          "positions": 25,
+          "pnl": "8845477246"
+        },
+        {
+          "persona": "naive",
+          "principalWon": "66000000000",
+          "sharePct": 22.44,
+          "positions": 30,
+          "pnl": "7329313409"
+        },
+        {
+          "persona": "skimmer",
+          "principalWon": "74000000000",
+          "sharePct": 25.17,
+          "positions": 20,
+          "pnl": "4023135331"
+        }
+      ],
+      "finalAllocationPct": {
+        "careful": 48.83,
+        "skimmer": 0,
+        "naive": 51.16,
+        "copycat": 0
+      },
+      "depositorPnl": "52833788373"
+    },
+    {
+      "arm": "rialto-v1",
+      "label": "main",
+      "seed": "3",
+      "loansOffered": 30,
+      "loansFunded": 28,
+      "defaultsFunded": 7,
+      "lenderPnl": "-40513775375",
+      "mispricingBps": -60277,
+      "absMispricingBps": 60277,
+      "relMispricingPct": -82.5,
+      "forfeitedDeposits": "0",
+      "forfeitCount": 0,
+      "personas": [
+        {
+          "persona": "copycat",
+          "principalWon": "280000000000",
+          "sharePct": 100,
+          "positions": 28,
+          "pnl": "-40513775375"
+        }
+      ],
+      "finalAllocationPct": {}
+    },
+    {
+      "arm": "syndicate",
+      "label": "main",
+      "seed": "3",
+      "loansOffered": 30,
+      "loansFunded": 30,
+      "defaultsFunded": 8,
+      "lenderPnl": "-2005780881",
+      "mispricingBps": 5956,
+      "absMispricingBps": 8789,
+      "relMispricingPct": 7.4,
+      "forfeitedDeposits": "0",
+      "forfeitCount": 0,
+      "personas": [
+        {
+          "persona": "careful",
+          "principalWon": "40000000000",
+          "sharePct": 13.33,
+          "positions": 30,
+          "pnl": "-66369878"
+        },
+        {
+          "persona": "copycat",
+          "principalWon": "100000000000",
+          "sharePct": 33.33,
+          "positions": 25,
+          "pnl": "-1070728780"
+        },
+        {
+          "persona": "naive",
+          "principalWon": "55000000000",
+          "sharePct": 18.33,
+          "positions": 30,
+          "pnl": "-1852551796"
+        },
+        {
+          "persona": "skimmer",
+          "principalWon": "105000000000",
+          "sharePct": 35,
+          "positions": 30,
+          "pnl": "983869573"
+        }
+      ],
+      "finalAllocationPct": {
+        "careful": 42.47,
+        "skimmer": 22.69,
+        "naive": 17.44,
+        "copycat": 17.38
+      },
+      "depositorPnl": "41394797247"
+    },
+    {
+      "arm": "syndicate",
+      "label": "grief",
+      "seed": "1",
+      "loansOffered": 30,
+      "loansFunded": 30,
+      "defaultsFunded": 10,
+      "lenderPnl": "-21872208271",
+      "mispricingBps": 5956,
+      "absMispricingBps": 8789,
+      "relMispricingPct": 7.4,
+      "forfeitedDeposits": "1200000000",
+      "forfeitCount": 30,
+      "personas": [
+        {
+          "persona": "careful",
+          "principalWon": "40000000000",
+          "sharePct": 13.33,
+          "positions": 30,
+          "pnl": "-2053012616"
+        },
+        {
+          "persona": "copycat",
+          "principalWon": "100000000000",
+          "sharePct": 33.33,
+          "positions": 25,
+          "pnl": "-9017299737"
+        },
+        {
+          "persona": "naive",
+          "principalWon": "55000000000",
+          "sharePct": 18.33,
+          "positions": 30,
+          "pnl": "-232285493"
+        },
+        {
+          "persona": "skimmer",
+          "principalWon": "105000000000",
+          "sharePct": 35,
+          "positions": 30,
+          "pnl": "-10569610425"
+        }
+      ],
+      "finalAllocationPct": {
+        "careful": 44.36,
+        "skimmer": 5.05,
+        "naive": 35.98,
+        "copycat": 14.58
+      },
+      "depositorPnl": "34315012593"
+    },
+    {
+      "arm": "rialto-v1",
+      "label": "cartel",
+      "seed": "1",
+      "loansOffered": 30,
+      "loansFunded": 25,
+      "defaultsFunded": 8,
+      "lenderPnl": "-17755857544",
+      "mispricingBps": 7112,
+      "absMispricingBps": 8753,
+      "relMispricingPct": 13.2,
+      "forfeitedDeposits": "0",
+      "forfeitCount": 0,
+      "personas": [
+        {
+          "persona": "careful",
+          "principalWon": "240000000000",
+          "sharePct": 96,
+          "positions": 24,
+          "pnl": "-18367868502"
+        },
+        {
+          "persona": "cartel-1",
+          "principalWon": "10000000000",
+          "sharePct": 4,
+          "positions": 1,
+          "pnl": "612010958"
+        }
+      ],
+      "finalAllocationPct": {}
+    },
+    {
+      "arm": "syndicate",
+      "label": "cartel",
+      "seed": "1",
+      "loansOffered": 30,
+      "loansFunded": 30,
+      "defaultsFunded": 10,
+      "lenderPnl": "-4917556192",
+      "mispricingBps": 32650,
+      "absMispricingBps": 32650,
+      "relMispricingPct": 54.4,
+      "forfeitedDeposits": "0",
+      "forfeitCount": 0,
+      "personas": [
+        {
+          "persona": "careful",
+          "principalWon": "120000000000",
+          "sharePct": 40,
+          "positions": 30,
+          "pnl": "-1967022472"
+        },
+        {
+          "persona": "cartel-1",
+          "principalWon": "60000000000",
+          "sharePct": 20,
+          "positions": 30,
+          "pnl": "-983511240"
+        },
+        {
+          "persona": "cartel-2",
+          "principalWon": "60000000000",
+          "sharePct": 20,
+          "positions": 30,
+          "pnl": "-983511240"
+        },
+        {
+          "persona": "cartel-3",
+          "principalWon": "60000000000",
+          "sharePct": 20,
+          "positions": 30,
+          "pnl": "-983511240"
+        }
+      ],
+      "finalAllocationPct": {
+        "careful": 25,
+        "cartel-1": 25,
+        "cartel-2": 25,
+        "cartel-3": 25
+      },
+      "depositorPnl": "49574199456"
+    }
+  ]
+}

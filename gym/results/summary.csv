@@ -1,0 +1,10 @@
+label,arm,seed,loansOffered,loansFunded,defaultsFunded,lenderPnl,mispricingBps,absMispricingBps,relMispricingPct,forfeitCount,forfeitedDeposits,depositorPnl,shares,finalAllocationPct
+main,rialto-v1,1,30,24,8,-46905391805,-62277,62277,-83,0,0,,copycat:95.83% skimmer:4.16%,
+main,syndicate,1,30,30,10,-21872208271,5956,8789,7.4,0,0,34315012593,careful:13.33% copycat:33.33% naive:18.33% skimmer:35%,careful:44.36% skimmer:5.05% naive:35.98% copycat:14.58%
+main,rialto-v1,2,30,28,5,-28430312365,-56926,56926,-82.3,0,0,,copycat:100%,
+main,syndicate,2,30,30,6,22704209259,6061,8952,6.9,0,0,52833788373,careful:18.36% copycat:34.01% naive:22.44% skimmer:25.17%,careful:48.83% skimmer:0% naive:51.16% copycat:0%
+main,rialto-v1,3,30,28,7,-40513775375,-60277,60277,-82.5,0,0,,copycat:100%,
+main,syndicate,3,30,30,8,-2005780881,5956,8789,7.4,0,0,41394797247,careful:13.33% copycat:33.33% naive:18.33% skimmer:35%,careful:42.47% skimmer:22.69% naive:17.44% copycat:17.38%
+grief,syndicate,1,30,30,10,-21872208271,5956,8789,7.4,30,1200000000,34315012593,careful:13.33% copycat:33.33% naive:18.33% skimmer:35%,careful:44.36% skimmer:5.05% naive:35.98% copycat:14.58%
+cartel,rialto-v1,1,30,25,8,-17755857544,7112,8753,13.2,0,0,,careful:96% cartel-1:4%,
+cartel,syndicate,1,30,30,10,-4917556192,32650,32650,54.4,0,0,49574199456,careful:40% cartel-1:20% cartel-2:20% cartel-3:20%,careful:25% cartel-1:25% cartel-2:25% cartel-3:25%

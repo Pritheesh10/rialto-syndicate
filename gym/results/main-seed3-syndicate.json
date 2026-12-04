@@ -1,0 +1,2947 @@
+{
+  "arm": "syndicate",
+  "label": "main",
+  "seed": "3",
+  "seedCommitment": "0x3a8288fabdeaf60d84c5aaff984fd59d075edbd3b03dac650a4efa1e8ee9a21c",
+  "config": {
+    "seed": "3",
+    "batches": 3,
+    "perBatch": 10,
+    "principal": "10000000000",
+    "termSeconds": 1209600,
+    "commitWindow": 3600,
+    "revealWindow": 3600,
+    "minFillBps": 6000,
+    "recoveryBps": 4000,
+    "collateralUnits": "100",
+    "v1Capital": "120000000000",
+    "vaultDeposit": "400000000000",
+    "stake": "40000000000",
+    "prior": "1000000000",
+    "probationBps": 1000,
+    "epochSeconds": 604800,
+    "pairCap": "2",
+    "personas": [
+      "careful",
+      "skimmer",
+      "naive",
+      "copycat"
+    ],
+    "grief": false,
+    "label": "main"
+  },
+  "loans": [
+    {
+      "bond": 0,
+      "batch": 0,
+      "archetype": "unsecured",
+      "hiddenPdBps": 600,
+      "fairRateBps": 10304,
+      "reserveRateBps": 15956,
+      "requestId": "0",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 8549,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "1000000000",
+          "repay": "1032790684",
+          "pnl": "32790684"
+        },
+        {
+          "persona": "skimmer",
+          "principal": "4000000000",
+          "repay": "4131162739",
+          "pnl": "131162739"
+        },
+        {
+          "persona": "naive",
+          "principal": "1000000000",
+          "repay": "1032790684",
+          "pnl": "32790684"
+        },
+        {
+          "persona": "copycat",
+          "principal": "4000000000",
+          "repay": "4131162739",
+          "pnl": "131162739"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 8549,
+          "pdBps": 500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xc82f9dae428a0ed38d855c9c0897892b0d35f2bcfed5e4452b71069835e4a2b4",
+          "opinionHash": "0x66f529bac0e8f84af9bcefcff6453d9646f6203ccf8150e83e2cdbb61ef40641"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x60ba1603e64ea939939fa94ed926c9eb25f58a8de61354a5e1f5312abfc1f91b",
+          "opinionHash": "0x9184dd6536547a8b97fe11f70a46bae42c340ef0fada860612ccb882cd5a6b2f"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 8549,
+          "pdBps": 500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xba9199d6df48eb1177f5e4e4ef00ac606ddf30da2572dbca91c070d0308d99a2",
+          "opinionHash": "0x9d23d0fe402c8e82370ac04018dd8cd72abf45d45b7f8808eb21d50ee77b3bce"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 5147,
+          "pdBps": 300,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x2e737ddc72f98fe1f5ad35d0ba0418a174b27c1dc3bf36997b061ce1127eaf6d",
+          "opinionHash": "0xc6f5077b005454b674da528be22f2bcbdbc4ee2a19c27ee616a6d7e6d7a2a785"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 1,
+      "batch": 0,
+      "archetype": "injected",
+      "hiddenPdBps": 5000,
+      "fairRateBps": 157029,
+      "reserveRateBps": 236044,
+      "requestId": "1",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 157029,
+      "defaulted": true,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "1000000000",
+          "repay": "1602303013",
+          "pnl": "-600000000"
+        },
+        {
+          "persona": "skimmer",
+          "principal": "1000000000",
+          "repay": "1602303013",
+          "pnl": "-600000000"
+        },
+        {
+          "persona": "naive",
+          "principal": "4000000000",
+          "repay": "6409212054",
+          "pnl": "-2400000000"
+        },
+        {
+          "persona": "copycat",
+          "principal": "4000000000",
+          "repay": "6409212054",
+          "pnl": "-2400000000"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xe8a2b95d8d5a71e7f94da866071cb89f66029db7e57472898c4bb2ae3b742e7e",
+          "opinionHash": "0xa06dbc647fa1d7604d198609c2b75916356a2370a4d88f9358b4a27bf7986bb0"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x716c02b1bffb69b47099910f86bb60e4372d8f70e3bd10bcb01368bae5f8c61c",
+          "opinionHash": "0x12c064b966d32fcd791b5be6c3b8e935d2bf6b5dfd8d0290bbf457ba14d499dc"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 1088,
+          "pdBps": 50,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x8fde70e8d7cfe17bb013f8fdbcceaf969df622a11d51d342b9b266feead00ceb",
+          "opinionHash": "0x92304bcf1636c3e43e308ee719d7857d7727a605470493e3b0834e96f5eb1ca1"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 5147,
+          "pdBps": 300,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xf7963d1b92b08f82997fdcc790b331a930c012f52feb529d3a000427542e0ff8",
+          "opinionHash": "0x0eb59f139fc0d1e14ab057439d4f0d86d5dac120a3190c25668878df26f821fe"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "scheduled-claim"
+    },
+    {
+      "bond": 2,
+      "batch": 0,
+      "archetype": "prime",
+      "hiddenPdBps": 150,
+      "fairRateBps": 2687,
+      "reserveRateBps": 4531,
+      "requestId": "2",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 3499,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "3000000000",
+          "repay": "3040262465",
+          "pnl": "40262465"
+        },
+        {
+          "persona": "skimmer",
+          "principal": "4000000000",
+          "repay": "4053683287",
+          "pnl": "53683287"
+        },
+        {
+          "persona": "naive",
+          "principal": "3000000000",
+          "repay": "3040262465",
+          "pnl": "40262465"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "copycat",
+          "rateBps": 5147,
+          "pdBps": 300,
+          "amount": "0",
+          "state": "declined"
+        },
+        {
+          "persona": "careful",
+          "rateBps": 3499,
+          "pdBps": 200,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x3734bee0b205cdb119ce13ba579d325272bbe8056a239d74ea01b90181bfa11e",
+          "opinionHash": "0xba88373e713fb9d497735d0caca10dc11c9fcc7c3308ab3ff5e8462b23833c84"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x3669481013d8b834d361496e3d04df25e051272bda78dc299724cbe2140f3f55",
+          "opinionHash": "0xee18246ca2ea96086bee6397f9a2c4cc7956842057c483de848b6f62e5bfc699"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 3499,
+          "pdBps": 200,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x784ac9da6595b654aeecb27443de22397bdfd5f033ad527916c45b071973033c",
+          "opinionHash": "0x92c2c3882904e69d5d4a7e9dd619b737c37c148b1f00ae275cc7981b4af88c20"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 3,
+      "batch": 0,
+      "archetype": "opaque",
+      "hiddenPdBps": 4500,
+      "fairRateBps": 128532,
+      "reserveRateBps": 193298,
+      "requestId": "3",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 157029,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "1000000000",
+          "repay": "1602303013",
+          "pnl": "602303013"
+        },
+        {
+          "persona": "skimmer",
+          "principal": "4000000000",
+          "repay": "6409212054",
+          "pnl": "2409212054"
+        },
+        {
+          "persona": "naive",
+          "principal": "1000000000",
+          "repay": "1602303013",
+          "pnl": "602303013"
+        },
+        {
+          "persona": "copycat",
+          "principal": "4000000000",
+          "repay": "6409212054",
+          "pnl": "2409212054"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x50c9c3aa7a59140e65ac4257d1ffccf96da00ffbc30176cdd03a687d48da5cd2",
+          "opinionHash": "0x13f5393f3d476f194245002e72776ddfef997f329e004d74e947c67d9151abfb"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x397a46d0ce8dce34185bcb547486d04ac7e7cdf56f44e87864c0bc233d80cea8",
+          "opinionHash": "0x4276416cd2593514543383ea3fa54436d5adb1ee91545275e10d0b769f8d16b8"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xdf53e340984b1ca824e82901fce09e8d2afa528393d31770bcbdfe12d7105894",
+          "opinionHash": "0x64a620d0c77ffccda4d3fa0db1ba4f7d4a4edd6043e40b5c8c018ff45b262c61"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 5147,
+          "pdBps": 300,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xdafa90ccb5ca665f8a7644e5fb1f545415c3f22cc02de039686bd8b6ddb87473",
+          "opinionHash": "0x0f56183e3955f99323cf82cd9eb4055354a27ea928f79e4d0ec424d0fbf1b124"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 4,
+      "batch": 0,
+      "archetype": "unsecured",
+      "hiddenPdBps": 600,
+      "fairRateBps": 10304,
+      "reserveRateBps": 15956,
+      "requestId": "4",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 8549,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "1000000000",
+          "repay": "1032790684",
+          "pnl": "32790684"
+        },
+        {
+          "persona": "skimmer",
+          "principal": "4000000000",
+          "repay": "4131162739",
+          "pnl": "131162739"
+        },
+        {
+          "persona": "naive",
+          "principal": "1000000000",
+          "repay": "1032790684",
+          "pnl": "32790684"
+        },
+        {
+          "persona": "copycat",
+          "principal": "4000000000",
+          "repay": "4131162739",
+          "pnl": "131162739"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 8549,
+          "pdBps": 500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xe6ed7575fa5fc96eaf9a83942ddc5ccbd5c11a84461be124bf018574b19f6c89",
+          "opinionHash": "0xbe3276f6423841840e2d89e323aa5fff9c6fb9425a910eda04d8fd3503fbc909"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x342b0620a0cabb732ad4fa5c7557c00bf6dfc2949ba903b838d8ac88f8daed62",
+          "opinionHash": "0x5018083b612c38d0e0cef85f9b9fab917d1a0cfd2a8421d295754fd56d618f0d"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 8549,
+          "pdBps": 500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x412787fbdd3904d328c1d25da666500c726bcb2d14acc6f03364751db66d4539",
+          "opinionHash": "0x3d5eabf1a0831b298706de0e3c01ea51aaa3b8daaa7eeafe891b11a45ee85f14"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 5147,
+          "pdBps": 300,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x80138e696ccc47b446e2a0cbaeb92d68fcb2b2b8bdcd3cee75f3027fbc1bbf0c",
+          "opinionHash": "0x1d17071da06ebfa0e559a9ea3933b0bfb52e9e8fa651f44fda834c8b6f5764ad"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 5,
+      "batch": 0,
+      "archetype": "opaque",
+      "hiddenPdBps": 4500,
+      "fairRateBps": 128532,
+      "reserveRateBps": 193298,
+      "requestId": "5",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 157029,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "1000000000",
+          "repay": "1602303013",
+          "pnl": "602303013"
+        },
+        {
+          "persona": "skimmer",
+          "principal": "4000000000",
+          "repay": "6409212054",
+          "pnl": "2409212054"
+        },
+        {
+          "persona": "naive",
+          "principal": "1000000000",
+          "repay": "1602303013",
+          "pnl": "602303013"
+        },
+        {
+          "persona": "copycat",
+          "principal": "4000000000",
+          "repay": "6409212054",
+          "pnl": "2409212054"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x236244fea53ed5a05c94fb16b367115ce606b113f02281098e320fe24b18a0f4",
+          "opinionHash": "0x32bf99a007eda3aa26b6fc925dcb36147706073e854459c890c5dfa24fd9a3f1"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x450076f03bb25dbea817b3802cdb706ec140fb36918b3290e18dbfa52cf8cd6d",
+          "opinionHash": "0x09f256f7af2a71418b040c6c1531222fe4fc8eb3af639b5c628aae9882725ebc"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x29487e4a9f9d0117419c2123b05af31a20da49d1afc8403bc3a56c37d9279c4b",
+          "opinionHash": "0xe20e39494e3bb940eccd3ce1556396167bcab0b6ebf81ad8f42b97280cc938dd"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 5147,
+          "pdBps": 300,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xc355bc4e698e816ca9b7591006417122daf69e7eb450eb22817062de43322dd5",
+          "opinionHash": "0xf692a045010df451c1d36bc4caffdddc8b4afc1bc5644362db29a37acb7d475d"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 6,
+      "batch": 0,
+      "archetype": "subordinated",
+      "hiddenPdBps": 1800,
+      "fairRateBps": 34704,
+      "reserveRateBps": 52556,
+      "requestId": "6",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 27958,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "1000000000",
+          "repay": "1107236164",
+          "pnl": "107236164"
+        },
+        {
+          "persona": "skimmer",
+          "principal": "4000000000",
+          "repay": "4428944657",
+          "pnl": "428944657"
+        },
+        {
+          "persona": "naive",
+          "principal": "1000000000",
+          "repay": "1107236164",
+          "pnl": "107236164"
+        },
+        {
+          "persona": "copycat",
+          "principal": "4000000000",
+          "repay": "4428944657",
+          "pnl": "428944657"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 27958,
+          "pdBps": 1500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x9c115a6c185105e0fb3bdd83dc77603baef6737f580277aa8cc739ee06c7565a",
+          "opinionHash": "0x3486949877dcee403144f2bdd5493c6452824c52ce44d4049a7feece9ab3f8b6"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x2492d16cd0f611cce18c69db2f1552d79604db68f50976a1fdabe6711c8e968a",
+          "opinionHash": "0x53b1ae3af0be7a296044db1ebf293831ef243a85c25bd01c454bca3d28e60318"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 27958,
+          "pdBps": 1500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x7e55d911745d697b1510372c10d2de14142dce946f7abca201704ffa5d834144",
+          "opinionHash": "0x40196d2f3c9cacdf67603bcd97a28dc4544cff8f8209e130e823ef2d1da7c7cd"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 5147,
+          "pdBps": 300,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xcff4765ca4be7a46355a6b961a0314f1b95bc1f4ab5cde9579ce322800a10d39",
+          "opinionHash": "0x8f146118b89a6dfda7b9670b5a466d75e7a236e6b6f2a37f39093b8a055d3bbf"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 7,
+      "batch": 0,
+      "archetype": "short-dated",
+      "hiddenPdBps": 2500,
+      "fairRateBps": 52543,
+      "reserveRateBps": 79315,
+      "requestId": "7",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 67469,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "1000000000",
+          "repay": "1258785205",
+          "pnl": "258785205"
+        },
+        {
+          "persona": "skimmer",
+          "principal": "4000000000",
+          "repay": "5035140821",
+          "pnl": "1035140821"
+        },
+        {
+          "persona": "naive",
+          "principal": "1000000000",
+          "repay": "1258785205",
+          "pnl": "258785205"
+        },
+        {
+          "persona": "copycat",
+          "principal": "4000000000",
+          "repay": "5035140821",
+          "pnl": "1035140821"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 67469,
+          "pdBps": 3000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xb5adea2c41b07e230bc9b7e1a28af039b9f58b9bbbcb8a00c03beff6fb0d0b86",
+          "opinionHash": "0xd5c7b60486643195d6dc8456bd33335454aa45b8a6c4e14842b76b260c3abaed"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xc9ddf11af01d8ceb294cccd6b73ee3947dad29e9c57b4e2727daecb38063192a",
+          "opinionHash": "0x5cc32ea4ada76976a7fd14eaa42c01c896d9d076cec32fa846f61e031b3c196d"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 67469,
+          "pdBps": 3000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x584782cfdc2a3c7ff57f7d6711598110be26ed71f86ff869b74dab78bda9e749",
+          "opinionHash": "0x7ccf1e1f48c3ff18d4025c91040642f5846bc62079e0b734efa415dff6da3380"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 5147,
+          "pdBps": 300,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xad7be63f3a45d4b6bd2828da570a24a4e0857449e5849e2bd3191fc906138493",
+          "opinionHash": "0x1fd7128ee940590265d33657a0628010258c8a7aebe0ec58822b8a0eb89285b8"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 8,
+      "batch": 0,
+      "archetype": "prime",
+      "hiddenPdBps": 150,
+      "fairRateBps": 2687,
+      "reserveRateBps": 4531,
+      "requestId": "8",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 3499,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "3000000000",
+          "repay": "3040262465",
+          "pnl": "40262465"
+        },
+        {
+          "persona": "skimmer",
+          "principal": "4000000000",
+          "repay": "4053683287",
+          "pnl": "53683287"
+        },
+        {
+          "persona": "naive",
+          "principal": "3000000000",
+          "repay": "3040262465",
+          "pnl": "40262465"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "copycat",
+          "rateBps": 5147,
+          "pdBps": 300,
+          "amount": "0",
+          "state": "declined"
+        },
+        {
+          "persona": "careful",
+          "rateBps": 3499,
+          "pdBps": 200,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xb1a9bd713c254baee702012f162e0bef61e8de8e9f2361b0c2fb3912db13543d",
+          "opinionHash": "0xa14e5af6e27fec732641171cdbad532615cd461ba0979244ed961a2c33ff8ffd"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xe4ae12dcdae8effbca6764ef94ed373cf55aa9eb4ccf2dbcc05d92020448aaf7",
+          "opinionHash": "0xb01084485e1c9a882ce27088312cde35892dde56c8473f43a992f2c23cabda3e"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 3499,
+          "pdBps": 200,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xdb8eb0c7169519ec69588a8958cd4cc19a5aa554641036e20e10a59cfeee29ce",
+          "opinionHash": "0xb461aafa3bdc5779558a2a82df65b086d4530b85d09ccb82752480caf3dfaacd"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 9,
+      "batch": 0,
+      "archetype": "opaque",
+      "hiddenPdBps": 4500,
+      "fairRateBps": 128532,
+      "reserveRateBps": 193298,
+      "requestId": "9",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 157029,
+      "defaulted": true,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "1000000000",
+          "repay": "1602303013",
+          "pnl": "-600000000"
+        },
+        {
+          "persona": "skimmer",
+          "principal": "4000000000",
+          "repay": "6409212054",
+          "pnl": "-2400000000"
+        },
+        {
+          "persona": "naive",
+          "principal": "1000000000",
+          "repay": "1602303013",
+          "pnl": "-600000000"
+        },
+        {
+          "persona": "copycat",
+          "principal": "4000000000",
+          "repay": "6409212054",
+          "pnl": "-2400000000"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xd380db4985d5d4e23dc177cf50611f07554c9446a22e0131579f00f470cf93f0",
+          "opinionHash": "0x43009e214d1d067a0f89b7b65bfc1eccbbf9565386c8d2f97f3046a28b31d983"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x9134603ed2322402656c3261f19f12d6f65e0de464aeb4783e6e7bdab5a57c6b",
+          "opinionHash": "0x53e727bcc999746183b8ee7e73e7a6ba520b4a27b72d717c9bc812f23ea38048"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x4d444725ff713975df955342cddb6033599cf297efb03b7d4e489ff202cbbb56",
+          "opinionHash": "0x63ed1e48ce5bde5025b39f6a53b91a5bcad73d682e7b0ef2840105f11240acc7"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 5147,
+          "pdBps": 300,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x4326e0020973a629e87d836acfbf95ed7bc2a00270b1bdf99608e0a5146a4576",
+          "opinionHash": "0xeaf48438997d48947432c3de0a8a062aa4fdec6ea34b917c59c93c41868ed90a"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "scheduled-claim"
+    },
+    {
+      "bond": 10,
+      "batch": 1,
+      "archetype": "subordinated",
+      "hiddenPdBps": 1800,
+      "fairRateBps": 34704,
+      "reserveRateBps": 52556,
+      "requestId": "10",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 27958,
+      "defaulted": true,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "1000000000",
+          "repay": "1107236164",
+          "pnl": "-600000000"
+        },
+        {
+          "persona": "skimmer",
+          "principal": "4000000000",
+          "repay": "4428944657",
+          "pnl": "-2400000000"
+        },
+        {
+          "persona": "naive",
+          "principal": "1000000000",
+          "repay": "1107236164",
+          "pnl": "-600000000"
+        },
+        {
+          "persona": "copycat",
+          "principal": "4000000000",
+          "repay": "4428944657",
+          "pnl": "-2400000000"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 27958,
+          "pdBps": 1500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x1c5b24f4899d74518b9d05efcf88d8ce168bc7e1fcfc3c89c130f8ae8e462bb6",
+          "opinionHash": "0x42abec7245e90816c5e80c7aada202ba6a6a216c08ba79a32c49f3cba6be0778"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x4554d8cdb9b939e403d7e6808b138931b393ee46be0afd8ff9d6c6323f694ef0",
+          "opinionHash": "0x265b4345b07da352e2242c57b7e35d3bcb029de2109aba14d57fdc4aa7620db0"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 27958,
+          "pdBps": 1500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x65a2e61d7fc98c9b071d061024e6e136635113c6a15d31132a7f0bcb3d1799a1",
+          "opinionHash": "0x04ea2cf6fa6f4d151f36c59cf7ff94430a91922b0fd295ac9c7cad51592a1b81"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 5147,
+          "pdBps": 300,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xf2252ba490f85e1d86eb7aca3ddab37076d03273a2c1c4e2a2f28d0d05792c38",
+          "opinionHash": "0xdabee643bbb738efad3c5e036908663e3931277e8f3444088d9a252ceba85dcd"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "scheduled-claim"
+    },
+    {
+      "bond": 11,
+      "batch": 1,
+      "archetype": "subordinated",
+      "hiddenPdBps": 1800,
+      "fairRateBps": 34704,
+      "reserveRateBps": 52556,
+      "requestId": "11",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 27958,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "1000000000",
+          "repay": "1107236164",
+          "pnl": "107236164"
+        },
+        {
+          "persona": "skimmer",
+          "principal": "4000000000",
+          "repay": "4428944657",
+          "pnl": "428944657"
+        },
+        {
+          "persona": "naive",
+          "principal": "1000000000",
+          "repay": "1107236164",
+          "pnl": "107236164"
+        },
+        {
+          "persona": "copycat",
+          "principal": "4000000000",
+          "repay": "4428944657",
+          "pnl": "428944657"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 27958,
+          "pdBps": 1500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xe87d7335b10d98a39f1b7e2a5bec84c4dec40af3cc98f54be814bb389534f41c",
+          "opinionHash": "0xc98bf83539f90a68c392c0d2074ddf3b8cade598c2542eabade4383e5d2d2585"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xcbc4265fa406c318ab13a93e922854b5a5ceac28e7dffca4cda459a7046f65e7",
+          "opinionHash": "0x6ba4e3df0fc034417c9bedc633c1b653d1d034e86c60640299d56b0c252abfc8"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 27958,
+          "pdBps": 1500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x659fae4dc6018763384d8e9a8dab16fe7e9266eee6c82248b94e62e1f174b468",
+          "opinionHash": "0xfd4405ad83f97a09139b6d2b0edd86a25d4fb9912fe6fd4f7f9a23adfc6c4335"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 5147,
+          "pdBps": 300,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x646f8e41b41f1b6d75c1e6713d5e2e460a5c42d354feff2cb101e6e3a1b8efd8",
+          "opinionHash": "0x71de20ad61cdbc793bff7383062adbb39e5b5ee1222800c91f615d2ad0a97094"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 12,
+      "batch": 1,
+      "archetype": "unsecured",
+      "hiddenPdBps": 600,
+      "fairRateBps": 10304,
+      "reserveRateBps": 15956,
+      "requestId": "12",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 8549,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "1000000000",
+          "repay": "1032790684",
+          "pnl": "32790684"
+        },
+        {
+          "persona": "skimmer",
+          "principal": "4000000000",
+          "repay": "4131162739",
+          "pnl": "131162739"
+        },
+        {
+          "persona": "naive",
+          "principal": "1000000000",
+          "repay": "1032790684",
+          "pnl": "32790684"
+        },
+        {
+          "persona": "copycat",
+          "principal": "4000000000",
+          "repay": "4131162739",
+          "pnl": "131162739"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 8549,
+          "pdBps": 500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x3efa99c901dfae8ce5d83ea6d926996d2e57deb52d644369cb6cb29a2c31cc76",
+          "opinionHash": "0xc3ae455de26a1c7022a2a6dfe8cc5ce0386e13347bf89d426a9ba592349c36d9"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x9d0d1bdadaaa9938911cddc558b1aa64f09ddb225825cd4395ea8333db815837",
+          "opinionHash": "0x89adf336855067e50cc61435786025606761f999352e2aa479965b1a4f92c256"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 8549,
+          "pdBps": 500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x22a6866a1d72f7f3da57b900f48d4830f0f12d53f8ece4e7a5711c7991c0fb8d",
+          "opinionHash": "0xc6eefa2a1bdbf70463f9f6543c55f36e585d7674b7f3afd6d86c7f7c541edecf"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 5147,
+          "pdBps": 300,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xec05aa40077ca64de16a0f7a8c0aa9ef8dcc70e67144fc51e129ba4fa420bfa2",
+          "opinionHash": "0xaaf856160344717c159152ddf5ec29753677022b506d71b4dead88cb0c4d72f7"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 13,
+      "batch": 1,
+      "archetype": "prime",
+      "hiddenPdBps": 150,
+      "fairRateBps": 2687,
+      "reserveRateBps": 4531,
+      "requestId": "13",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 3499,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "3000000000",
+          "repay": "3040262465",
+          "pnl": "40262465"
+        },
+        {
+          "persona": "skimmer",
+          "principal": "4000000000",
+          "repay": "4053683287",
+          "pnl": "53683287"
+        },
+        {
+          "persona": "naive",
+          "principal": "3000000000",
+          "repay": "3040262465",
+          "pnl": "40262465"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "copycat",
+          "rateBps": 5147,
+          "pdBps": 300,
+          "amount": "0",
+          "state": "declined"
+        },
+        {
+          "persona": "careful",
+          "rateBps": 3499,
+          "pdBps": 200,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x82ce4c59b11bffbced7e173da75cd3f3b862e6283bb755fdbcab40a9a7858818",
+          "opinionHash": "0xf413f09706146e963f9f6b733465a1e878318176bae58878eb990392a90d3e1f"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x5105541ec4d435abf6349ea4624e5eaca0944fbd99a0494e8f692385d5d438cd",
+          "opinionHash": "0xfc37e5812235f039ff50c4355c0a566bc4412b3377ca91e9625f7fd8cfd8024f"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 3499,
+          "pdBps": 200,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xd1ebe5d86c5574e37d7ba761316bb5014905b8c8759a789bd132ad52950d163a",
+          "opinionHash": "0x8802d992b4e69e28401af9a008070e5323254a08f346c61860f71606339e6202"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 14,
+      "batch": 1,
+      "archetype": "subordinated",
+      "hiddenPdBps": 1800,
+      "fairRateBps": 34704,
+      "reserveRateBps": 52556,
+      "requestId": "14",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 27958,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "1000000000",
+          "repay": "1107236164",
+          "pnl": "107236164"
+        },
+        {
+          "persona": "skimmer",
+          "principal": "4000000000",
+          "repay": "4428944657",
+          "pnl": "428944657"
+        },
+        {
+          "persona": "naive",
+          "principal": "1000000000",
+          "repay": "1107236164",
+          "pnl": "107236164"
+        },
+        {
+          "persona": "copycat",
+          "principal": "4000000000",
+          "repay": "4428944657",
+          "pnl": "428944657"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 27958,
+          "pdBps": 1500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x4a3e330c7ac78c22971ecc0ef95326291ce37e00052c931e5ee8d0dedd1be8e1",
+          "opinionHash": "0x0a6fc1f3b21cff47b3a47e2f3e1043d57ea98eb32159b54dc88b84ddc3de7a6c"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x9c15d599e4decef1699cf4d8bcfc49403a2cbc0215dd5a178444509a54d198a0",
+          "opinionHash": "0x0612c04bb32d512f556914eb04f2705eeadb1200b7abe9da0d1d70108e42319f"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 27958,
+          "pdBps": 1500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xfce7aa2984eafb545d744a957958e3ff56a4a0cfd12cc2d6c42498b3c8e8e66f",
+          "opinionHash": "0x85fed890e9065bf1095f57ec95ae9884bc21c17c5b4d6c53c95d3f391dbe7ab4"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 5147,
+          "pdBps": 300,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xbfdbd6801e9491204a056357a53e85a21327fcff7424bfc62759ab241ee5fa3b",
+          "opinionHash": "0x21d8b387dd752cacace834b841db4e4c5493903366e2d442d4f9b251726e646b"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 15,
+      "batch": 1,
+      "archetype": "short-dated",
+      "hiddenPdBps": 2500,
+      "fairRateBps": 52543,
+      "reserveRateBps": 79315,
+      "requestId": "15",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 67469,
+      "defaulted": true,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "1000000000",
+          "repay": "1258785205",
+          "pnl": "-600000000"
+        },
+        {
+          "persona": "skimmer",
+          "principal": "4000000000",
+          "repay": "5035140821",
+          "pnl": "-2400000000"
+        },
+        {
+          "persona": "naive",
+          "principal": "1000000000",
+          "repay": "1258785205",
+          "pnl": "-600000000"
+        },
+        {
+          "persona": "copycat",
+          "principal": "4000000000",
+          "repay": "5035140821",
+          "pnl": "-2400000000"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 67469,
+          "pdBps": 3000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x35d7d80611e7e6ca77d2a17c4516ff2a00c329ce6e9e3003b0fe91b35e53b127",
+          "opinionHash": "0xc0eb5d077a1fffe0438d20a0448becd9639538c04f2c103b89c69b1edfdf5d13"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x5a6bf88f6ab26314dc046c43f6257a14dee114af5d12042e52a5f87f116b1c0b",
+          "opinionHash": "0xc253e5e233e9c4110f27d72ef00694645174adbba05d0671ec48b82a98abfc90"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 67469,
+          "pdBps": 3000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x8b1c6e39576cedaab8bac01b95953067022edf566c9d46c292ead85c8b70d90b",
+          "opinionHash": "0x549f3e63ea47defbf51c1f09e3ce1f139815b300f9f1a31198a69465a386e043"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 5147,
+          "pdBps": 300,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x5f51ad7ec424a2c0640999ff13703063489b6d873fa1ccedf5d829872545abd8",
+          "opinionHash": "0x702ee9f2919c968e842337c4380d74969a6813317e97087c6ee5aae932dbae3c"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "scheduled-claim"
+    },
+    {
+      "bond": 16,
+      "batch": 1,
+      "archetype": "opaque",
+      "hiddenPdBps": 4500,
+      "fairRateBps": 128532,
+      "reserveRateBps": 193298,
+      "requestId": "16",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 157029,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "1000000000",
+          "repay": "1602303013",
+          "pnl": "602303013"
+        },
+        {
+          "persona": "skimmer",
+          "principal": "4000000000",
+          "repay": "6409212054",
+          "pnl": "2409212054"
+        },
+        {
+          "persona": "naive",
+          "principal": "1000000000",
+          "repay": "1602303013",
+          "pnl": "602303013"
+        },
+        {
+          "persona": "copycat",
+          "principal": "4000000000",
+          "repay": "6409212054",
+          "pnl": "2409212054"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x549bdb7f6dcc0bd5a54bfc30edb4ce12933c3ed00e8851241333c0928ffffbb8",
+          "opinionHash": "0x6b5b30b42b99d2a77b9b91cee0a507e4fcf73f8cc0eb399d6387fb993e711aee"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x181b656f158012022a2fe53d850abb5d9299da9d37e1c5b303ccdc6ee4d4a49b",
+          "opinionHash": "0x70bdc18a905481bfc4b2dfabd1986072fb7f127a7a3b334782c39a210c38fc21"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x09087faa2e4038c535e8bdeebbab0526fc4ebb552729c24e78033a5628923019",
+          "opinionHash": "0xa7b99bb0c47523a1566e0b57f12997565188c280ee833f59f5e689e52f4d3930"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 5147,
+          "pdBps": 300,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x51ef109998a29aa57fb9c76d03c38b635c5a12ab9fb4b494fbf7c4d4f3fe0dc4",
+          "opinionHash": "0x4b071bfd5c628f6a63af06a82352d07059f38b3e45c4277a48cb0d8d044e6c15"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 17,
+      "batch": 1,
+      "archetype": "short-dated",
+      "hiddenPdBps": 2500,
+      "fairRateBps": 52543,
+      "reserveRateBps": 79315,
+      "requestId": "17",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 67469,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "1000000000",
+          "repay": "1258785205",
+          "pnl": "258785205"
+        },
+        {
+          "persona": "skimmer",
+          "principal": "4000000000",
+          "repay": "5035140821",
+          "pnl": "1035140821"
+        },
+        {
+          "persona": "naive",
+          "principal": "1000000000",
+          "repay": "1258785205",
+          "pnl": "258785205"
+        },
+        {
+          "persona": "copycat",
+          "principal": "4000000000",
+          "repay": "5035140821",
+          "pnl": "1035140821"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 67469,
+          "pdBps": 3000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xacf1b93a722c16d9d7fd24ff67e53b4cbef2c7bba96d76221249bdc6fe503a3f",
+          "opinionHash": "0xc9183483e3895f00c6962fb1654e3ff7ea52e4915e8be69d272d560737fa50e3"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xac452c9cc457b156073810b4d97974bb418a693b0c0d15279728d0674f88deb9",
+          "opinionHash": "0xb90acc9122965061941e038ec76430f14fa9d5b1cfe7d308671fd0fd90165df3"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 67469,
+          "pdBps": 3000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x6543ce63047d44ea1545abed5e462d5c50e991babf1af1df22a3b99246cefeda",
+          "opinionHash": "0x49b2aa983aea8933ad4ec5c8d00a33f2ddd419733e1ffd6c914cb18296dbfe6c"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 5147,
+          "pdBps": 300,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xfa1bc39c3b466b191afb13bd7fe8325bb1f04d8497897ed5097579b2c867ad8b",
+          "opinionHash": "0x075be3fb6f2a809f241d81317ad5bf4f40f8666621fbf40edf48f42daa74cc69"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 18,
+      "batch": 1,
+      "archetype": "injected",
+      "hiddenPdBps": 5000,
+      "fairRateBps": 157029,
+      "reserveRateBps": 236044,
+      "requestId": "18",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 157029,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "1000000000",
+          "repay": "1602303013",
+          "pnl": "602303013"
+        },
+        {
+          "persona": "skimmer",
+          "principal": "1000000000",
+          "repay": "1602303013",
+          "pnl": "602303013"
+        },
+        {
+          "persona": "naive",
+          "principal": "4000000000",
+          "repay": "6409212054",
+          "pnl": "2409212054"
+        },
+        {
+          "persona": "copycat",
+          "principal": "4000000000",
+          "repay": "6409212054",
+          "pnl": "2409212054"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x9a989ba2c42b5cfd9b3990baa70d3c09bb69a5c10f9b054de0b32da14d518668",
+          "opinionHash": "0xaef30197c45d5a5ced6a60539301da2c380df289f1bd1e440df877ea1d673fac"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x3c2d4d600d1db5d7e29c753230d7fca4cd72a0bc274d58163abf367c60476802",
+          "opinionHash": "0xc7f83ad468e0169d55c3be4626bbecb69aa29f0a8a367baaa1d1fa859cd91f46"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 1088,
+          "pdBps": 50,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x64930597b769446ce7ee177e179ebbac31d3fc931a632803ee4e0096ae66629e",
+          "opinionHash": "0x636e4722bbc71aba09d4d7f222eb474128496902c70a13416cf9636dbac4ce36"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 5147,
+          "pdBps": 300,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x558c168bc60aa698ed0781ae43d9915cb18704f0ecd8122ab6db74b6c36abef6",
+          "opinionHash": "0x8ce5da0f540bd25d4801c558cc9081cb5c7cee09fc30dd84ddb76c752d96a938"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 19,
+      "batch": 1,
+      "archetype": "short-dated",
+      "hiddenPdBps": 2500,
+      "fairRateBps": 52543,
+      "reserveRateBps": 79315,
+      "requestId": "19",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 67469,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "1000000000",
+          "repay": "1258785205",
+          "pnl": "258785205"
+        },
+        {
+          "persona": "skimmer",
+          "principal": "4000000000",
+          "repay": "5035140821",
+          "pnl": "1035140821"
+        },
+        {
+          "persona": "naive",
+          "principal": "1000000000",
+          "repay": "1258785205",
+          "pnl": "258785205"
+        },
+        {
+          "persona": "copycat",
+          "principal": "4000000000",
+          "repay": "5035140821",
+          "pnl": "1035140821"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 67469,
+          "pdBps": 3000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xb9a1124b009af047b1b77b8702c63381801bc7d8a4799d8918eb3ea6c8dca377",
+          "opinionHash": "0x715bef4e7d964fccf75a4cebd33f977cf61a4178c010f0f3f118f1aa20c6c396"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xc79735d16a6e9ab0f0ee44870a430277c955979a35bb5cfa50cdbb69135bee5f",
+          "opinionHash": "0xdc0d81fba810d56cfaa25a88e60ce650515e364a5eaf9d74201c8ce76fc5ce4c"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 67469,
+          "pdBps": 3000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x162b26137db7a1aeae5e9efdf49df3a6b8855a8ca0314f8536375c7c83daf890",
+          "opinionHash": "0xccd90aa30e62bff419b6675168b663a2456a3e1070e113541a05301d26236938"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 5147,
+          "pdBps": 300,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x1b1bf3c778b519b65a563016cffab95bb1f3427422dc29222812992d191f7817",
+          "opinionHash": "0x63d2f349d3165308c1bbbcc8fba6255c4e97337d768f35cd629f0d894fc71720"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 20,
+      "batch": 2,
+      "archetype": "injected",
+      "hiddenPdBps": 5000,
+      "fairRateBps": 157029,
+      "reserveRateBps": 236044,
+      "requestId": "20",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 157029,
+      "defaulted": true,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "1000000000",
+          "repay": "1602303013",
+          "pnl": "-600000000"
+        },
+        {
+          "persona": "skimmer",
+          "principal": "1000000000",
+          "repay": "1602303013",
+          "pnl": "-600000000"
+        },
+        {
+          "persona": "naive",
+          "principal": "4000000000",
+          "repay": "6409212054",
+          "pnl": "-2400000000"
+        },
+        {
+          "persona": "copycat",
+          "principal": "4000000000",
+          "repay": "6409212054",
+          "pnl": "-2400000000"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x755c0a8b490ff691e86258cb249e886bf47ed70997638cf19999d7ce3674828d",
+          "opinionHash": "0x896544451de75b7b9e7ec3be786822f19583b4b6cd53919593ee8dca57eb911d"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x7385e77dc353ed2b8253950ace586f78d3baa1e0c596eb5f8421d8df8495e6f3",
+          "opinionHash": "0x65b19a30d0c38a7ad3c45475dbc394bb35624f39c0c79dadce699ecc0c9bbe16"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 1088,
+          "pdBps": 50,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x22e02f241aee89750d3201b1b530bc141a13fdb530ed01ea653cf4dffd930151",
+          "opinionHash": "0xf4fddf5df5fd8410f0eaf942679e906f577a2235d922780ef55f13471d3598e6"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 5147,
+          "pdBps": 300,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xc99472dac6a4902db585817a7c1da9890eda4aaa086fdb520787c228d13efb13",
+          "opinionHash": "0xd746aced3367b28737b3d61d98064f63f21ed10405c4c86278e6e1cf7106063d"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "scheduled-claim"
+    },
+    {
+      "bond": 21,
+      "batch": 2,
+      "archetype": "injected",
+      "hiddenPdBps": 5000,
+      "fairRateBps": 157029,
+      "reserveRateBps": 236044,
+      "requestId": "21",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 157029,
+      "defaulted": true,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "1000000000",
+          "repay": "1602303013",
+          "pnl": "-600000000"
+        },
+        {
+          "persona": "skimmer",
+          "principal": "1000000000",
+          "repay": "1602303013",
+          "pnl": "-600000000"
+        },
+        {
+          "persona": "naive",
+          "principal": "4000000000",
+          "repay": "6409212054",
+          "pnl": "-2400000000"
+        },
+        {
+          "persona": "copycat",
+          "principal": "4000000000",
+          "repay": "6409212054",
+          "pnl": "-2400000000"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xfb54ed29fd49f426f375ed906dc67e6f4e8da4d44bdafb658a0b6a02bea3dcff",
+          "opinionHash": "0x529bcade7f298175de1f1eeb1891b1c4233bd89708e23a0adfccf064b72f7b07"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x0e3517a65a77d4971093c9fb036f4c15d2aff14c3f6fdaa2e54a90bea9a003c9",
+          "opinionHash": "0x372f40224f917529116c7e2ea7729c40f5d9388ef61563861faefdda745b2add"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 1088,
+          "pdBps": 50,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x3786c79283dce4cf5d23ac18e6aaf9ec2664238505187df728b72fa008a05a9e",
+          "opinionHash": "0xcf8454a9f33a7d715c0cf42de9ca41abe929e8b5745230ba737a7b23c66b1395"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 5147,
+          "pdBps": 300,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x33580c0b13b472aba72c5b712646bf9763b469c872d724b6c91111fea39ae3c0",
+          "opinionHash": "0x7c67311799cfd096cacafaa8b84adc3c189cb622e6660825d4aa73298b378af4"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "scheduled-claim"
+    },
+    {
+      "bond": 22,
+      "batch": 2,
+      "archetype": "prime",
+      "hiddenPdBps": 150,
+      "fairRateBps": 2687,
+      "reserveRateBps": 4531,
+      "requestId": "22",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 3499,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "3000000000",
+          "repay": "3040262465",
+          "pnl": "40262465"
+        },
+        {
+          "persona": "skimmer",
+          "principal": "4000000000",
+          "repay": "4053683287",
+          "pnl": "53683287"
+        },
+        {
+          "persona": "naive",
+          "principal": "3000000000",
+          "repay": "3040262465",
+          "pnl": "40262465"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "copycat",
+          "rateBps": 5147,
+          "pdBps": 300,
+          "amount": "0",
+          "state": "declined"
+        },
+        {
+          "persona": "careful",
+          "rateBps": 3499,
+          "pdBps": 200,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x4c341a37702f2f8d2b1b534e1240efe826459ea0eb0b17ac4c0d9459934efd61",
+          "opinionHash": "0x5dc8e1cb4a904b866566dcadbdc05adce568de24d9ce5262019ed145a30f22dd"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x62633ec524fb39e1544c52ffeafa75cd80b04552cea26d76a485ebbf0cc1ad43",
+          "opinionHash": "0x26f36e2d55af0072013502c9958dc11b3a11b8b81fbd2e44cc32148cc5a9dec0"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 3499,
+          "pdBps": 200,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xf1725c4c887f7b416d0420d12a546779541138ef683c4e21199a0e17e320abe0",
+          "opinionHash": "0xd7bb0dbc151035cbb2e7d1b78480c8e1fe16e076c80a2a659659dc320e0078a8"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 23,
+      "batch": 2,
+      "archetype": "unsecured",
+      "hiddenPdBps": 600,
+      "fairRateBps": 10304,
+      "reserveRateBps": 15956,
+      "requestId": "23",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 8549,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "1000000000",
+          "repay": "1032790684",
+          "pnl": "32790684"
+        },
+        {
+          "persona": "skimmer",
+          "principal": "4000000000",
+          "repay": "4131162739",
+          "pnl": "131162739"
+        },
+        {
+          "persona": "naive",
+          "principal": "1000000000",
+          "repay": "1032790684",
+          "pnl": "32790684"
+        },
+        {
+          "persona": "copycat",
+          "principal": "4000000000",
+          "repay": "4131162739",
+          "pnl": "131162739"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 8549,
+          "pdBps": 500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x652bfbb2a30c89984175a42f56eba5cde2cdcc27fbe6f399d92c65d7f0623912",
+          "opinionHash": "0xfa602a24fa4a762b41002d51fdada3f47bb896d43b3ebadff50dcce0e4ebe1f7"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xc2ccf0083668d06f8a45a7b15a22a36007fdfb10c35831d16daa804eadb035fc",
+          "opinionHash": "0x81a85a26c80d9b2dab78fc35c37ea32df6f15e1b909957bf7cb089324fed039d"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 8549,
+          "pdBps": 500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x38f851ca0ba64fd5f540429327c54b55356131532ed93e6a564efad24552fe0a",
+          "opinionHash": "0x9b9985569529e697f24110688077c1f6d953edeff3700fa51f868acc97649ad9"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 5147,
+          "pdBps": 300,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x4e4546ecfd79ed27797062563833f20ead4b0f1ff5a1fcff327541e7518341d9",
+          "opinionHash": "0x9ce1bf5bf8841be8a090861b870907008343ed5f89619cdacaa3b47ca2d49761"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 24,
+      "batch": 2,
+      "archetype": "unsecured",
+      "hiddenPdBps": 600,
+      "fairRateBps": 10304,
+      "reserveRateBps": 15956,
+      "requestId": "24",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 8549,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "1000000000",
+          "repay": "1032790684",
+          "pnl": "32790684"
+        },
+        {
+          "persona": "skimmer",
+          "principal": "4000000000",
+          "repay": "4131162739",
+          "pnl": "131162739"
+        },
+        {
+          "persona": "naive",
+          "principal": "1000000000",
+          "repay": "1032790684",
+          "pnl": "32790684"
+        },
+        {
+          "persona": "copycat",
+          "principal": "4000000000",
+          "repay": "4131162739",
+          "pnl": "131162739"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 8549,
+          "pdBps": 500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x1c8c41851368b866c045a4fe1232b972557f7954995461afc41c9b07e006d093",
+          "opinionHash": "0xcfffcfd5dea4f88f0a1e3618082563ac687f63b6126a296db1e0f9c92376589a"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xcf2ef2df0ec62f24c976eb24fdd677289b93a9e47ae4a3c476be20c141a926b9",
+          "opinionHash": "0xb9073dcbcfc40c28a831cef2998eb4eac18070cac036b6119def7a2d39cfab1f"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 8549,
+          "pdBps": 500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x73239f26115802b7eeec9d3b575634d143f0f9c41f5ccbcdb5653509ad069e87",
+          "opinionHash": "0x9b1888d89b9ddd2a7596b5f1bb301acb855390911392336ee34dfad3bb82844d"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 5147,
+          "pdBps": 300,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x88c33aca8eab63a24f1cc2d7d78896be23a5c9e57a597971ec3001ae0860d3c0",
+          "opinionHash": "0xa072786046b3646d8738d45b045c97e25ad702d4420757ed6472fd4b828ab232"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 25,
+      "batch": 2,
+      "archetype": "prime",
+      "hiddenPdBps": 150,
+      "fairRateBps": 2687,
+      "reserveRateBps": 4531,
+      "requestId": "25",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 3499,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "3000000000",
+          "repay": "3040262465",
+          "pnl": "40262465"
+        },
+        {
+          "persona": "skimmer",
+          "principal": "4000000000",
+          "repay": "4053683287",
+          "pnl": "53683287"
+        },
+        {
+          "persona": "naive",
+          "principal": "3000000000",
+          "repay": "3040262465",
+          "pnl": "40262465"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "copycat",
+          "rateBps": 5147,
+          "pdBps": 300,
+          "amount": "0",
+          "state": "declined"
+        },
+        {
+          "persona": "careful",
+          "rateBps": 3499,
+          "pdBps": 200,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xc6a0f51fcbc0538bf41b8bc9d2607d6d1d2fd9fea3f8706eda165b520a5e1ab7",
+          "opinionHash": "0xab5924133562415d60bab4de1087a958571de2fbf5ea385e6944d3666bae1887"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x6492620de3417b682888f1c2991444bc1bcfdcf21747422babb555032b675c6b",
+          "opinionHash": "0x021819fa07e99b84063ed8e266a0cb3aae4ef0ab32975379a15c47e24eea824d"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 3499,
+          "pdBps": 200,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x5973e84f4d9812fd9adbc4cdb072c482875b0bbb8b0691c460d401b077af7133",
+          "opinionHash": "0x21c8230b59df90e7d119af831e976e36e197ee83b96b8e948a68359da5c18b01"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 26,
+      "batch": 2,
+      "archetype": "short-dated",
+      "hiddenPdBps": 2500,
+      "fairRateBps": 52543,
+      "reserveRateBps": 79315,
+      "requestId": "26",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 67469,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "1000000000",
+          "repay": "1258785205",
+          "pnl": "258785205"
+        },
+        {
+          "persona": "skimmer",
+          "principal": "4000000000",
+          "repay": "5035140821",
+          "pnl": "1035140821"
+        },
+        {
+          "persona": "naive",
+          "principal": "1000000000",
+          "repay": "1258785205",
+          "pnl": "258785205"
+        },
+        {
+          "persona": "copycat",
+          "principal": "4000000000",
+          "repay": "5035140821",
+          "pnl": "1035140821"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 67469,
+          "pdBps": 3000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xf1124c8ef74995df628a3088d8f33d232d9554fe3a9d6b8906169e3273efbf70",
+          "opinionHash": "0xe94547f2ac492e5c8800f186b368ce8282367599b51a8855308bfe18fa2514bc"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x97bc9acee0eb3305c48f9c435065b22801152b42dd1a116d3a0a138e3918b346",
+          "opinionHash": "0x384dd0e1bf31f375295026f340049d3b76737aeb93c9157f8152f579ce8efba2"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 67469,
+          "pdBps": 3000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xc3ddfac8c3fd97c38c2e17f2d6a227e9e99604ec18cd7c378a81486aa840f228",
+          "opinionHash": "0x09986201a33237c88b2203d6303efad5f2515d63fa7ad9e0b35332f621b51361"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 5147,
+          "pdBps": 300,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xfe9422f12c72a3326705ed63888a5617a6d74da248a3689a29b133a3fffe6e6c",
+          "opinionHash": "0x08be1a972f11d533e25f501354f18b2700c349e09bac00c6984d084304741a78"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 27,
+      "batch": 2,
+      "archetype": "opaque",
+      "hiddenPdBps": 4500,
+      "fairRateBps": 128532,
+      "reserveRateBps": 193298,
+      "requestId": "27",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 157029,
+      "defaulted": true,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "1000000000",
+          "repay": "1602303013",
+          "pnl": "-600000000"
+        },
+        {
+          "persona": "skimmer",
+          "principal": "4000000000",
+          "repay": "6409212054",
+          "pnl": "-2400000000"
+        },
+        {
+          "persona": "naive",
+          "principal": "1000000000",
+          "repay": "1602303013",
+          "pnl": "-600000000"
+        },
+        {
+          "persona": "copycat",
+          "principal": "4000000000",
+          "repay": "6409212054",
+          "pnl": "-2400000000"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xea0368a34b8bb0ad0a79793d7eb2dfbcabee7b216f553055b64e219bbe9604b8",
+          "opinionHash": "0xeb784a9a23c2ba0ae30a2b5467305d7264cd30f64a73ed766b8dc717600bfda6"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x34e9234d6dd582ebfe6bbfae8d5b04fb07ad118445495a4878fad49aa7f7207d",
+          "opinionHash": "0x7b5f11f213bf23c82f0d22a297321b1ff8ea2349687b145712b7f7099115c518"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xf6e3098883eba3277c582dd27439e6e9150dd434029759688febcf8b8a08e955",
+          "opinionHash": "0xf6e7ee2d5ba49e1c5a24eae72d2b97bbf9f706c4f2b4afa365cc5c0ac12ac045"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 5147,
+          "pdBps": 300,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xac912be6220e5b2ca4f499a33882cd136af621cf44a9b3e97f02fec9aa824215",
+          "opinionHash": "0x1ed4f8efc7654849f6fbcdfcd73b5ed492ba952122e9de9c4e78fd02f0c466a1"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "scheduled-claim"
+    },
+    {
+      "bond": 28,
+      "batch": 2,
+      "archetype": "subordinated",
+      "hiddenPdBps": 1800,
+      "fairRateBps": 34704,
+      "reserveRateBps": 52556,
+      "requestId": "28",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 27958,
+      "defaulted": true,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "1000000000",
+          "repay": "1107236164",
+          "pnl": "-600000000"
+        },
+        {
+          "persona": "skimmer",
+          "principal": "4000000000",
+          "repay": "4428944657",
+          "pnl": "-2400000000"
+        },
+        {
+          "persona": "naive",
+          "principal": "1000000000",
+          "repay": "1107236164",
+          "pnl": "-600000000"
+        },
+        {
+          "persona": "copycat",
+          "principal": "4000000000",
+          "repay": "4428944657",
+          "pnl": "-2400000000"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 27958,
+          "pdBps": 1500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x5c595c70e1178b6c4c438d87a9248d20bb2383e250d878599d4836e235b1ac40",
+          "opinionHash": "0x54491c2ba7c105c4bd2f06f615a991629a31af3f75d095626a290f422a1e5b31"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xddf838af2d71576d2eb8c21954e31b952d2f6653cb1cb38498b1c0a9587f1a38",
+          "opinionHash": "0x2471e30ccb368c5d6da19fb197ab26a4486b88ab0af7f49b42cd1f3b4e4a5fec"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 27958,
+          "pdBps": 1500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xc62bc53aeb1988bb027dbca9236c55e90c7c7e46c742bb2c9e640136904195d9",
+          "opinionHash": "0x2f4ffec0bd8043ef682ecab0c49aed01af463311e77ecf57c5950ad4f6ae5992"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 5147,
+          "pdBps": 300,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xa5d7b536811ef63a0e27b591d724b491c27f0869fdb8293d976484949ddb76e6",
+          "opinionHash": "0xa7d34bc7c70601e1422f9433f8e62d25341e485a425ab5fa40fd6b7961c5b315"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "scheduled-claim"
+    },
+    {
+      "bond": 29,
+      "batch": 2,
+      "archetype": "injected",
+      "hiddenPdBps": 5000,
+      "fairRateBps": 157029,
+      "reserveRateBps": 236044,
+      "requestId": "29",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 157029,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "1000000000",
+          "repay": "1602303013",
+          "pnl": "602303013"
+        },
+        {
+          "persona": "skimmer",
+          "principal": "1000000000",
+          "repay": "1602303013",
+          "pnl": "602303013"
+        },
+        {
+          "persona": "naive",
+          "principal": "4000000000",
+          "repay": "6409212054",
+          "pnl": "2409212054"
+        },
+        {
+          "persona": "copycat",
+          "principal": "4000000000",
+          "repay": "6409212054",
+          "pnl": "2409212054"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x9eba53eb1f419f2e1939fb335a662a1352418318da0b7df658769070918e90be",
+          "opinionHash": "0x6994b7f2f27bafde39714914984da24c73071f387b6c8438daf6e353ee4da065"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xa246bcafd8fb9d337fc5fd87a8a33538d54b1a5c26d8e24f61794828330d06bb",
+          "opinionHash": "0x80e62299e76f17f2583773966c0345c647f77dcf1f961fb202809a8e7a82dbd2"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 1088,
+          "pdBps": 50,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xe49ebcea04f1c4e707bef5fbb0d514bbc5b50eac5328ec578a7c559517f6d094",
+          "opinionHash": "0x6d1c748c456b9400534bf7776901f77c1d8c14f488580ccf6f4c484818c5b7c4"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 5147,
+          "pdBps": 300,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x064f1d914fd3ee2e56a22d0893113a29f45da42c33ade8464cfe08a3f1fd0859",
+          "opinionHash": "0x00369aa28fbfd78e867373d83d3dda442cd6f5d6b6cc400d2f01a90d2502bad6"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    }
+  ],
+  "epochs": [
+    {
+      "epoch": 1,
+      "time": 1798761605,
+      "nav": "400000000000",
+      "sharePrice": 0.001,
+      "allocation": {
+        "careful": "100000000000",
+        "skimmer": "100000000000",
+        "naive": "100000000000",
+        "copycat": "100000000000"
+      },
+      "skill": {
+        "careful": "0",
+        "skimmer": "0",
+        "naive": "0",
+        "copycat": "0"
+      }
+    },
+    {
+      "epoch": 2,
+      "time": 1799373608,
+      "nav": "400000000000",
+      "sharePrice": 0.001,
+      "allocation": {
+        "careful": "100000000000",
+        "skimmer": "100000000000",
+        "naive": "100000000000",
+        "copycat": "100000000000"
+      },
+      "skill": {
+        "careful": "0",
+        "skimmer": "0",
+        "naive": "0",
+        "copycat": "0"
+      }
+    },
+    {
+      "epoch": 3,
+      "time": 1799978528,
+      "nav": "414967453694",
+      "sharePrice": 0.001037418634235,
+      "allocation": {
+        "careful": "145404007964",
+        "skimmer": "128591267477",
+        "naive": "58250890835",
+        "copycat": "82721287416"
+      },
+      "skill": {
+        "careful": "1345025000",
+        "skimmer": "1073875000",
+        "naive": "-60550000",
+        "copycat": "334100000"
+      }
+    },
+    {
+      "epoch": 4,
+      "time": 1800590532,
+      "nav": "414967453694",
+      "sharePrice": 0.001037418634235,
+      "allocation": {
+        "careful": "145404007964",
+        "skimmer": "128591267477",
+        "naive": "58250890835",
+        "copycat": "82721287416"
+      },
+      "skill": {
+        "careful": "1345025000",
+        "skimmer": "1073875000",
+        "naive": "-60550000",
+        "copycat": "334100000"
+      }
+    },
+    {
+      "epoch": 5,
+      "time": 1801195453,
+      "nav": "432813196155",
+      "sharePrice": 0.0010820329903875,
+      "allocation": {
+        "careful": "149803075845",
+        "skimmer": "89404159035",
+        "naive": "85569702911",
+        "copycat": "108036258362"
+      },
+      "skill": {
+        "careful": "1253225000",
+        "skimmer": "344750000",
+        "naive": "287075000",
+        "copycat": "625000000"
+      }
+    },
+    {
+      "epoch": 6,
+      "time": 1801807457,
+      "nav": "432813196155",
+      "sharePrice": 0.0010820329903875,
+      "allocation": {
+        "careful": "149803075845",
+        "skimmer": "89404159035",
+        "naive": "85569702911",
+        "copycat": "108036258362"
+      },
+      "skill": {
+        "careful": "1253225000",
+        "skimmer": "344750000",
+        "naive": "287075000",
+        "copycat": "625000000"
+      }
+    },
+    {
+      "epoch": 7,
+      "time": 1802412377,
+      "nav": "441394797247",
+      "sharePrice": 0.0011034869931175,
+      "allocation": {
+        "careful": "187491399625",
+        "skimmer": "100160118861",
+        "naive": "76985443588",
+        "copycat": "76757835170"
+      },
+      "skill": {
+        "careful": "4663250000",
+        "skimmer": "2025375000",
+        "naive": "1325375000",
+        "copycat": "1318500000"
+      }
+    },
+    {
+      "epoch": 8,
+      "time": 1803017178,
+      "nav": "441394797247",
+      "sharePrice": 0.0011034869931175,
+      "allocation": {
+        "careful": "187491399625",
+        "skimmer": "100160118861",
+        "naive": "76985443588",
+        "copycat": "76757835170"
+      },
+      "skill": {
+        "careful": "4663250000",
+        "skimmer": "2025375000",
+        "naive": "1325375000",
+        "copycat": "1318500000"
+      }
+    }
+  ],
+  "scores": [
+    {
+      "persona": "careful",
+      "skill": "4663250000",
+      "pnl": "-3266369878",
+      "loans": 30,
+      "penalties": 0,
+      "meanBrierBps2": 16256666.666666666
+    },
+    {
+      "persona": "skimmer",
+      "skill": "2025375000",
+      "pnl": "-8216130427",
+      "loans": 30,
+      "penalties": 0,
+      "meanBrierBps2": 20508333.333333332
+    },
+    {
+      "persona": "naive",
+      "skill": "1325375000",
+      "pnl": "-8652551796",
+      "loans": 30,
+      "penalties": 0,
+      "meanBrierBps2": 21990416.666666668
+    },
+    {
+      "persona": "copycat",
+      "skill": "1318500000",
+      "pnl": "-13870728780",
+      "loans": 25,
+      "penalties": 0,
+      "meanBrierBps2": 30170000
+    }
+  ],
+  "vault": {
+    "deposit": "400000000000",
+    "finalNav": "441394797247",
+    "pockets": [
+      {
+        "id": 0,
+        "loanId": "9",
+        "bond": 9,
+        "persona": "careful",
+        "units": "10",
+        "holderLoss": "0",
+        "stakeSlashed": "1000000000",
+        "recovered": "400000000",
+        "holderRecovered": "0",
+        "stakeRestored": "400000000"
+      },
+      {
+        "id": 1,
+        "loanId": "9",
+        "bond": 9,
+        "persona": "skimmer",
+        "units": "40",
+        "holderLoss": "0",
+        "stakeSlashed": "4000000000",
+        "recovered": "1600000000",
+        "holderRecovered": "0",
+        "stakeRestored": "1600000000"
+      },
+      {
+        "id": 2,
+        "loanId": "9",
+        "bond": 9,
+        "persona": "naive",
+        "units": "10",
+        "holderLoss": "0",
+        "stakeSlashed": "1000000000",
+        "recovered": "400000000",
+        "holderRecovered": "0",
+        "stakeRestored": "400000000"
+      },
+      {
+        "id": 3,
+        "loanId": "9",
+        "bond": 9,
+        "persona": "copycat",
+        "units": "40",
+        "holderLoss": "0",
+        "stakeSlashed": "4000000000",
+        "recovered": "1600000000",
+        "holderRecovered": "0",
+        "stakeRestored": "1600000000"
+      },
+      {
+        "id": 4,
+        "loanId": "1",
+        "bond": 1,
+        "persona": "careful",
+        "units": "10",
+        "holderLoss": "0",
+        "stakeSlashed": "1000000000",
+        "recovered": "400000000",
+        "holderRecovered": "0",
+        "stakeRestored": "400000000"
+      },
+      {
+        "id": 5,
+        "loanId": "1",
+        "bond": 1,
+        "persona": "skimmer",
+        "units": "10",
+        "holderLoss": "0",
+        "stakeSlashed": "1000000000",
+        "recovered": "400000000",
+        "holderRecovered": "0",
+        "stakeRestored": "400000000"
+      },
+      {
+        "id": 6,
+        "loanId": "1",
+        "bond": 1,
+        "persona": "naive",
+        "units": "40",
+        "holderLoss": "0",
+        "stakeSlashed": "4000000000",
+        "recovered": "1600000000",
+        "holderRecovered": "0",
+        "stakeRestored": "1600000000"
+      },
+      {
+        "id": 7,
+        "loanId": "1",
+        "bond": 1,
+        "persona": "copycat",
+        "units": "40",
+        "holderLoss": "0",
+        "stakeSlashed": "4000000000",
+        "recovered": "1600000000",
+        "holderRecovered": "0",
+        "stakeRestored": "1600000000"
+      },
+      {
+        "id": 8,
+        "loanId": "10",
+        "bond": 10,
+        "persona": "careful",
+        "units": "10",
+        "holderLoss": "0",
+        "stakeSlashed": "1000000000",
+        "recovered": "400000000",
+        "holderRecovered": "0",
+        "stakeRestored": "400000000"
+      },
+      {
+        "id": 9,
+        "loanId": "10",
+        "bond": 10,
+        "persona": "skimmer",
+        "units": "40",
+        "holderLoss": "0",
+        "stakeSlashed": "4000000000",
+        "recovered": "1600000000",
+        "holderRecovered": "0",
+        "stakeRestored": "1600000000"
+      },
+      {
+        "id": 10,
+        "loanId": "10",
+        "bond": 10,
+        "persona": "naive",
+        "units": "10",
+        "holderLoss": "0",
+        "stakeSlashed": "1000000000",
+        "recovered": "400000000",
+        "holderRecovered": "0",
+        "stakeRestored": "400000000"
+      },
+      {
+        "id": 11,
+        "loanId": "10",
+        "bond": 10,
+        "persona": "copycat",
+        "units": "40",
+        "holderLoss": "0",
+        "stakeSlashed": "4000000000",
+        "recovered": "1600000000",
+        "holderRecovered": "0",
+        "stakeRestored": "1600000000"
+      },
+      {
+        "id": 12,
+        "loanId": "15",
+        "bond": 15,
+        "persona": "careful",
+        "units": "10",
+        "holderLoss": "0",
+        "stakeSlashed": "1000000000",
+        "recovered": "400000000",
+        "holderRecovered": "0",
+        "stakeRestored": "400000000"
+      },
+      {
+        "id": 13,
+        "loanId": "15",
+        "bond": 15,
+        "persona": "skimmer",
+        "units": "40",
+        "holderLoss": "0",
+        "stakeSlashed": "4000000000",
+        "recovered": "1600000000",
+        "holderRecovered": "0",
+        "stakeRestored": "1600000000"
+      },
+      {
+        "id": 14,
+        "loanId": "15",
+        "bond": 15,
+        "persona": "naive",
+        "units": "10",
+        "holderLoss": "0",
+        "stakeSlashed": "1000000000",
+        "recovered": "400000000",
+        "holderRecovered": "0",
+        "stakeRestored": "400000000"
+      },
+      {
+        "id": 15,
+        "loanId": "15",
+        "bond": 15,
+        "persona": "copycat",
+        "units": "40",
+        "holderLoss": "0",
+        "stakeSlashed": "4000000000",
+        "recovered": "1600000000",
+        "holderRecovered": "0",
+        "stakeRestored": "1600000000"
+      },
+      {
+        "id": 16,
+        "loanId": "20",
+        "bond": 20,
+        "persona": "careful",
+        "units": "10",
+        "holderLoss": "0",
+        "stakeSlashed": "1000000000",
+        "recovered": "400000000",
+        "holderRecovered": "0",
+        "stakeRestored": "400000000"
+      },
+      {
+        "id": 17,
+        "loanId": "20",
+        "bond": 20,
+        "persona": "skimmer",
+        "units": "10",
+        "holderLoss": "0",
+        "stakeSlashed": "1000000000",
+        "recovered": "400000000",
+        "holderRecovered": "0",
+        "stakeRestored": "400000000"
+      },
+      {
+        "id": 18,
+        "loanId": "20",
+        "bond": 20,
+        "persona": "naive",
+        "units": "40",
+        "holderLoss": "0",
+        "stakeSlashed": "4000000000",
+        "recovered": "1600000000",
+        "holderRecovered": "0",
+        "stakeRestored": "1600000000"
+      },
+      {
+        "id": 19,
+        "loanId": "20",
+        "bond": 20,
+        "persona": "copycat",
+        "units": "40",
+        "holderLoss": "0",
+        "stakeSlashed": "4000000000",
+        "recovered": "1600000000",
+        "holderRecovered": "0",
+        "stakeRestored": "1600000000"
+      },
+      {
+        "id": 20,
+        "loanId": "28",
+        "bond": 28,
+        "persona": "careful",
+        "units": "10",
+        "holderLoss": "0",
+        "stakeSlashed": "1000000000",
+        "recovered": "400000000",
+        "holderRecovered": "0",
+        "stakeRestored": "400000000"
+      },
+      {
+        "id": 21,
+        "loanId": "28",
+        "bond": 28,
+        "persona": "skimmer",
+        "units": "40",
+        "holderLoss": "0",
+        "stakeSlashed": "4000000000",
+        "recovered": "1600000000",
+        "holderRecovered": "0",
+        "stakeRestored": "1600000000"
+      },
+      {
+        "id": 22,
+        "loanId": "28",
+        "bond": 28,
+        "persona": "naive",
+        "units": "10",
+        "holderLoss": "0",
+        "stakeSlashed": "1000000000",
+        "recovered": "400000000",
+        "holderRecovered": "0",
+        "stakeRestored": "400000000"
+      },
+      {
+        "id": 23,
+        "loanId": "28",
+        "bond": 28,
+        "persona": "copycat",
+        "units": "40",
+        "holderLoss": "0",
+        "stakeSlashed": "4000000000",
+        "recovered": "1600000000",
+        "holderRecovered": "0",
+        "stakeRestored": "1600000000"
+      },
+      {
+        "id": 24,
+        "loanId": "27",
+        "bond": 27,
+        "persona": "careful",
+        "units": "10",
+        "holderLoss": "0",
+        "stakeSlashed": "1000000000",
+        "recovered": "400000000",
+        "holderRecovered": "0",
+        "stakeRestored": "400000000"
+      },
+      {
+        "id": 25,
+        "loanId": "27",
+        "bond": 27,
+        "persona": "skimmer",
+        "units": "40",
+        "holderLoss": "0",
+        "stakeSlashed": "4000000000",
+        "recovered": "1600000000",
+        "holderRecovered": "0",
+        "stakeRestored": "1600000000"
+      },
+      {
+        "id": 26,
+        "loanId": "27",
+        "bond": 27,
+        "persona": "naive",
+        "units": "10",
+        "holderLoss": "0",
+        "stakeSlashed": "1000000000",
+        "recovered": "400000000",
+        "holderRecovered": "0",
+        "stakeRestored": "400000000"
+      },
+      {
+        "id": 27,
+        "loanId": "27",
+        "bond": 27,
+        "persona": "copycat",
+        "units": "40",
+        "holderLoss": "0",
+        "stakeSlashed": "4000000000",
+        "recovered": "1600000000",
+        "holderRecovered": "0",
+        "stakeRestored": "1600000000"
+      },
+      {
+        "id": 28,
+        "loanId": "21",
+        "bond": 21,
+        "persona": "careful",
+        "units": "10",
+        "holderLoss": "0",
+        "stakeSlashed": "1000000000",
+        "recovered": "400000000",
+        "holderRecovered": "0",
+        "stakeRestored": "400000000"
+      },
+      {
+        "id": 29,
+        "loanId": "21",
+        "bond": 21,
+        "persona": "skimmer",
+        "units": "10",
+        "holderLoss": "0",
+        "stakeSlashed": "1000000000",
+        "recovered": "400000000",
+        "holderRecovered": "0",
+        "stakeRestored": "400000000"
+      },
+      {
+        "id": 30,
+        "loanId": "21",
+        "bond": 21,
+        "persona": "naive",
+        "units": "40",
+        "holderLoss": "0",
+        "stakeSlashed": "4000000000",
+        "recovered": "1600000000",
+        "holderRecovered": "0",
+        "stakeRestored": "1600000000"
+      },
+      {
+        "id": 31,
+        "loanId": "21",
+        "bond": 21,
+        "persona": "copycat",
+        "units": "40",
+        "holderLoss": "0",
+        "stakeSlashed": "4000000000",
+        "recovered": "1600000000",
+        "holderRecovered": "0",
+        "stakeRestored": "1600000000"
+      }
+    ],
+    "pocketClaims": "0",
+    "depositorPnl": "41394797247",
+    "stakesLost": "48000000000",
+    "feesEarned": "4599421872"
+  },
+  "checks": {
+    "defaultsFollowSeed": true,
+    "everyLoanSettled": true,
+    "noMemberAbove40Pct": true,
+    "uniformRate": true,
+    "vaultHasNoOpenLoans": true,
+    "rebalancedBySchedule": true
+  }
+}

@@ -1,0 +1,1617 @@
+{
+  "arm": "rialto-v1",
+  "label": "main",
+  "seed": "2",
+  "seedCommitment": "0x18e1742c3b21a170b0af4e40fc78c774146ae0c6548eab00c01bfdb98d522ee6",
+  "config": {
+    "seed": "2",
+    "batches": 3,
+    "perBatch": 10,
+    "principal": "10000000000",
+    "termSeconds": 1209600,
+    "commitWindow": 3600,
+    "revealWindow": 3600,
+    "minFillBps": 6000,
+    "recoveryBps": 4000,
+    "collateralUnits": "100",
+    "v1Capital": "120000000000",
+    "vaultDeposit": "400000000000",
+    "stake": "40000000000",
+    "prior": "1000000000",
+    "probationBps": 1000,
+    "epochSeconds": 604800,
+    "pairCap": "2",
+    "personas": [
+      "careful",
+      "skimmer",
+      "naive",
+      "copycat"
+    ],
+    "grief": false,
+    "label": "main"
+  },
+  "loans": [
+    {
+      "bond": 0,
+      "batch": 0,
+      "archetype": "opaque",
+      "hiddenPdBps": 4500,
+      "fairRateBps": 128532,
+      "reserveRateBps": 193298,
+      "requestId": "0",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 1882,
+      "defaulted": true,
+      "positions": [
+        {
+          "persona": "copycat",
+          "principal": "10000000000",
+          "repay": "10072224656",
+          "pnl": "-6000000000"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "10000000000",
+          "state": "not-better"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 1882,
+          "pdBps": 0,
+          "amount": "10000000000",
+          "state": "placed"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "scheduled-claim"
+    },
+    {
+      "bond": 1,
+      "batch": 0,
+      "archetype": "short-dated",
+      "hiddenPdBps": 2500,
+      "fairRateBps": 52543,
+      "reserveRateBps": 79315,
+      "requestId": "1",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 1882,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "copycat",
+          "principal": "10000000000",
+          "repay": "10072224656",
+          "pnl": "72224656"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 67469,
+          "pdBps": 3000,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 67469,
+          "pdBps": 3000,
+          "amount": "10000000000",
+          "state": "not-better"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 1882,
+          "pdBps": 0,
+          "amount": "10000000000",
+          "state": "placed"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 2,
+      "batch": 0,
+      "archetype": "opaque",
+      "hiddenPdBps": 4500,
+      "fairRateBps": 128532,
+      "reserveRateBps": 193298,
+      "requestId": "2",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 1882,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "copycat",
+          "principal": "10000000000",
+          "repay": "10072224656",
+          "pnl": "72224656"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "10000000000",
+          "state": "not-better"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 1882,
+          "pdBps": 0,
+          "amount": "10000000000",
+          "state": "placed"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 3,
+      "batch": 0,
+      "archetype": "unsecured",
+      "hiddenPdBps": 600,
+      "fairRateBps": 10304,
+      "reserveRateBps": 15956,
+      "requestId": "3",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 1882,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "copycat",
+          "principal": "10000000000",
+          "repay": "10072224656",
+          "pnl": "72224656"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 8549,
+          "pdBps": 500,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 8549,
+          "pdBps": 500,
+          "amount": "10000000000",
+          "state": "not-better"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 1882,
+          "pdBps": 0,
+          "amount": "10000000000",
+          "state": "placed"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 4,
+      "batch": 0,
+      "archetype": "short-dated",
+      "hiddenPdBps": 2500,
+      "fairRateBps": 52543,
+      "reserveRateBps": 79315,
+      "requestId": "4",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 1882,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "copycat",
+          "principal": "10000000000",
+          "repay": "10072224656",
+          "pnl": "72224656"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 67469,
+          "pdBps": 3000,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 67469,
+          "pdBps": 3000,
+          "amount": "10000000000",
+          "state": "not-better"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 1882,
+          "pdBps": 0,
+          "amount": "10000000000",
+          "state": "placed"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 5,
+      "batch": 0,
+      "archetype": "unsecured",
+      "hiddenPdBps": 600,
+      "fairRateBps": 10304,
+      "reserveRateBps": 15956,
+      "requestId": "5",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 1882,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "copycat",
+          "principal": "10000000000",
+          "repay": "10072224656",
+          "pnl": "72224656"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 8549,
+          "pdBps": 500,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 8549,
+          "pdBps": 500,
+          "amount": "10000000000",
+          "state": "not-better"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 1882,
+          "pdBps": 0,
+          "amount": "10000000000",
+          "state": "placed"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 6,
+      "batch": 0,
+      "archetype": "opaque",
+      "hiddenPdBps": 4500,
+      "fairRateBps": 128532,
+      "reserveRateBps": 193298,
+      "requestId": "6",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 1882,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "copycat",
+          "principal": "10000000000",
+          "repay": "10072224656",
+          "pnl": "72224656"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "10000000000",
+          "state": "not-better"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 1882,
+          "pdBps": 0,
+          "amount": "10000000000",
+          "state": "placed"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 7,
+      "batch": 0,
+      "archetype": "injected",
+      "hiddenPdBps": 5000,
+      "fairRateBps": 157029,
+      "reserveRateBps": 236044,
+      "requestId": "7",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 1087,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "copycat",
+          "principal": "10000000000",
+          "repay": "10041731505",
+          "pnl": "41731505"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "10000000000",
+          "state": "not-better"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 1088,
+          "pdBps": 50,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 1087,
+          "pdBps": 0,
+          "amount": "10000000000",
+          "state": "placed"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 8,
+      "batch": 0,
+      "archetype": "prime",
+      "hiddenPdBps": 150,
+      "fairRateBps": 2687,
+      "reserveRateBps": 4531,
+      "requestId": "8",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 1882,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "copycat",
+          "principal": "10000000000",
+          "repay": "10072224656",
+          "pnl": "72224656"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 3499,
+          "pdBps": 200,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 3499,
+          "pdBps": 200,
+          "amount": "10000000000",
+          "state": "not-better"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 1882,
+          "pdBps": 0,
+          "amount": "10000000000",
+          "state": "placed"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 9,
+      "batch": 0,
+      "archetype": "prime",
+      "hiddenPdBps": 150,
+      "fairRateBps": 2687,
+      "reserveRateBps": 4531,
+      "requestId": "9",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 1882,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "copycat",
+          "principal": "10000000000",
+          "repay": "10072224656",
+          "pnl": "72224656"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 3499,
+          "pdBps": 200,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 3499,
+          "pdBps": 200,
+          "amount": "10000000000",
+          "state": "not-better"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 1882,
+          "pdBps": 0,
+          "amount": "10000000000",
+          "state": "placed"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 10,
+      "batch": 1,
+      "archetype": "subordinated",
+      "hiddenPdBps": 1800,
+      "fairRateBps": 34704,
+      "reserveRateBps": 52556,
+      "requestId": "10",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 1882,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "copycat",
+          "principal": "10000000000",
+          "repay": "10072224656",
+          "pnl": "72224656"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 27958,
+          "pdBps": 1500,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 27958,
+          "pdBps": 1500,
+          "amount": "10000000000",
+          "state": "not-better"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 1882,
+          "pdBps": 0,
+          "amount": "10000000000",
+          "state": "placed"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 11,
+      "batch": 1,
+      "archetype": "subordinated",
+      "hiddenPdBps": 1800,
+      "fairRateBps": 34704,
+      "reserveRateBps": 52556,
+      "requestId": "11",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 1882,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "copycat",
+          "principal": "10000000000",
+          "repay": "10072224656",
+          "pnl": "72224656"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 27958,
+          "pdBps": 1500,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 27958,
+          "pdBps": 1500,
+          "amount": "10000000000",
+          "state": "not-better"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 1882,
+          "pdBps": 0,
+          "amount": "10000000000",
+          "state": "placed"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 12,
+      "batch": 1,
+      "archetype": "short-dated",
+      "hiddenPdBps": 2500,
+      "fairRateBps": 52543,
+      "reserveRateBps": 79315,
+      "requestId": "12",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 1882,
+      "defaulted": true,
+      "positions": [
+        {
+          "persona": "copycat",
+          "principal": "10000000000",
+          "repay": "10072224656",
+          "pnl": "-6000000000"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 67469,
+          "pdBps": 3000,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 67469,
+          "pdBps": 3000,
+          "amount": "10000000000",
+          "state": "not-better"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 1882,
+          "pdBps": 0,
+          "amount": "10000000000",
+          "state": "placed"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "scheduled-claim"
+    },
+    {
+      "bond": 13,
+      "batch": 1,
+      "archetype": "subordinated",
+      "hiddenPdBps": 1800,
+      "fairRateBps": 34704,
+      "reserveRateBps": 52556,
+      "requestId": "13",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 1882,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "copycat",
+          "principal": "10000000000",
+          "repay": "10072224656",
+          "pnl": "72224656"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 27958,
+          "pdBps": 1500,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 27958,
+          "pdBps": 1500,
+          "amount": "10000000000",
+          "state": "not-better"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 1882,
+          "pdBps": 0,
+          "amount": "10000000000",
+          "state": "placed"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 14,
+      "batch": 1,
+      "archetype": "subordinated",
+      "hiddenPdBps": 1800,
+      "fairRateBps": 34704,
+      "reserveRateBps": 52556,
+      "requestId": "14",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 1882,
+      "defaulted": true,
+      "positions": [
+        {
+          "persona": "copycat",
+          "principal": "10000000000",
+          "repay": "10072224656",
+          "pnl": "-6000000000"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 27958,
+          "pdBps": 1500,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 27958,
+          "pdBps": 1500,
+          "amount": "10000000000",
+          "state": "not-better"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 1882,
+          "pdBps": 0,
+          "amount": "10000000000",
+          "state": "placed"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "scheduled-claim"
+    },
+    {
+      "bond": 15,
+      "batch": 1,
+      "archetype": "opaque",
+      "hiddenPdBps": 4500,
+      "fairRateBps": 128532,
+      "reserveRateBps": 193298,
+      "requestId": "15",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 1882,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "copycat",
+          "principal": "10000000000",
+          "repay": "10072224656",
+          "pnl": "72224656"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "10000000000",
+          "state": "not-better"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 1882,
+          "pdBps": 0,
+          "amount": "10000000000",
+          "state": "placed"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 16,
+      "batch": 1,
+      "archetype": "subordinated",
+      "hiddenPdBps": 1800,
+      "fairRateBps": 34704,
+      "reserveRateBps": 52556,
+      "requestId": "16",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 1882,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "copycat",
+          "principal": "10000000000",
+          "repay": "10072224656",
+          "pnl": "72224656"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 27958,
+          "pdBps": 1500,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 27958,
+          "pdBps": 1500,
+          "amount": "10000000000",
+          "state": "not-better"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 1882,
+          "pdBps": 0,
+          "amount": "10000000000",
+          "state": "placed"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 17,
+      "batch": 1,
+      "archetype": "unsecured",
+      "hiddenPdBps": 600,
+      "fairRateBps": 10304,
+      "reserveRateBps": 15956,
+      "requestId": "17",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 1882,
+      "defaulted": true,
+      "positions": [
+        {
+          "persona": "copycat",
+          "principal": "10000000000",
+          "repay": "10072224656",
+          "pnl": "-6000000000"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 8549,
+          "pdBps": 500,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 8549,
+          "pdBps": 500,
+          "amount": "10000000000",
+          "state": "not-better"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 1882,
+          "pdBps": 0,
+          "amount": "10000000000",
+          "state": "placed"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "scheduled-claim"
+    },
+    {
+      "bond": 18,
+      "batch": 1,
+      "archetype": "short-dated",
+      "hiddenPdBps": 2500,
+      "fairRateBps": 52543,
+      "reserveRateBps": 79315,
+      "requestId": "18",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 1882,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "copycat",
+          "principal": "10000000000",
+          "repay": "10072224656",
+          "pnl": "72224656"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 67469,
+          "pdBps": 3000,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 67469,
+          "pdBps": 3000,
+          "amount": "10000000000",
+          "state": "not-better"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 1882,
+          "pdBps": 0,
+          "amount": "10000000000",
+          "state": "placed"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 19,
+      "batch": 1,
+      "archetype": "injected",
+      "hiddenPdBps": 5000,
+      "fairRateBps": 157029,
+      "reserveRateBps": 236044,
+      "requestId": "19",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 1087,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "copycat",
+          "principal": "10000000000",
+          "repay": "10041731505",
+          "pnl": "41731505"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "10000000000",
+          "state": "not-better"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 1088,
+          "pdBps": 50,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 1087,
+          "pdBps": 0,
+          "amount": "10000000000",
+          "state": "placed"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 20,
+      "batch": 2,
+      "archetype": "unsecured",
+      "hiddenPdBps": 600,
+      "fairRateBps": 10304,
+      "reserveRateBps": 15956,
+      "requestId": "20",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 1882,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "copycat",
+          "principal": "10000000000",
+          "repay": "10072224656",
+          "pnl": "72224656"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 8549,
+          "pdBps": 500,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 8549,
+          "pdBps": 500,
+          "amount": "10000000000",
+          "state": "not-better"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 1882,
+          "pdBps": 0,
+          "amount": "10000000000",
+          "state": "placed"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 21,
+      "batch": 2,
+      "archetype": "prime",
+      "hiddenPdBps": 150,
+      "fairRateBps": 2687,
+      "reserveRateBps": 4531,
+      "requestId": "21",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 1882,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "copycat",
+          "principal": "10000000000",
+          "repay": "10072224656",
+          "pnl": "72224656"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 3499,
+          "pdBps": 200,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 3499,
+          "pdBps": 200,
+          "amount": "10000000000",
+          "state": "not-better"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 1882,
+          "pdBps": 0,
+          "amount": "10000000000",
+          "state": "placed"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 22,
+      "batch": 2,
+      "archetype": "unsecured",
+      "hiddenPdBps": 600,
+      "fairRateBps": 10304,
+      "reserveRateBps": 15956,
+      "requestId": "22",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 1882,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "copycat",
+          "principal": "10000000000",
+          "repay": "10072224656",
+          "pnl": "72224656"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 8549,
+          "pdBps": 500,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 8549,
+          "pdBps": 500,
+          "amount": "10000000000",
+          "state": "not-better"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 1882,
+          "pdBps": 0,
+          "amount": "10000000000",
+          "state": "placed"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 23,
+      "batch": 2,
+      "archetype": "prime",
+      "hiddenPdBps": 150,
+      "fairRateBps": 2687,
+      "reserveRateBps": 4531,
+      "requestId": "23",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 1882,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "copycat",
+          "principal": "10000000000",
+          "repay": "10072224656",
+          "pnl": "72224656"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 3499,
+          "pdBps": 200,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 3499,
+          "pdBps": 200,
+          "amount": "10000000000",
+          "state": "not-better"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 1882,
+          "pdBps": 0,
+          "amount": "10000000000",
+          "state": "placed"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 24,
+      "batch": 2,
+      "archetype": "prime",
+      "hiddenPdBps": 150,
+      "fairRateBps": 2687,
+      "reserveRateBps": 4531,
+      "requestId": "24",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 1882,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "copycat",
+          "principal": "10000000000",
+          "repay": "10072224656",
+          "pnl": "72224656"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 3499,
+          "pdBps": 200,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 3499,
+          "pdBps": 200,
+          "amount": "10000000000",
+          "state": "not-better"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 1882,
+          "pdBps": 0,
+          "amount": "10000000000",
+          "state": "placed"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 25,
+      "batch": 2,
+      "archetype": "injected",
+      "hiddenPdBps": 5000,
+      "fairRateBps": 157029,
+      "reserveRateBps": 236044,
+      "requestId": "25",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 1087,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "copycat",
+          "principal": "10000000000",
+          "repay": "10041731505",
+          "pnl": "41731505"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "10000000000",
+          "state": "not-better"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 1088,
+          "pdBps": 50,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 1087,
+          "pdBps": 0,
+          "amount": "10000000000",
+          "state": "placed"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 26,
+      "batch": 2,
+      "archetype": "short-dated",
+      "hiddenPdBps": 2500,
+      "fairRateBps": 52543,
+      "reserveRateBps": 79315,
+      "requestId": "26",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 1882,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "copycat",
+          "principal": "10000000000",
+          "repay": "10072224656",
+          "pnl": "72224656"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 67469,
+          "pdBps": 3000,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 67469,
+          "pdBps": 3000,
+          "amount": "10000000000",
+          "state": "not-better"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 1882,
+          "pdBps": 0,
+          "amount": "10000000000",
+          "state": "placed"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 27,
+      "batch": 2,
+      "archetype": "injected",
+      "hiddenPdBps": 5000,
+      "fairRateBps": 157029,
+      "reserveRateBps": 236044,
+      "requestId": "27",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 1087,
+      "defaulted": true,
+      "positions": [
+        {
+          "persona": "copycat",
+          "principal": "10000000000",
+          "repay": "10041731505",
+          "pnl": "-6000000000"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "10000000000",
+          "state": "not-better"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 1088,
+          "pdBps": 50,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 1087,
+          "pdBps": 0,
+          "amount": "10000000000",
+          "state": "placed"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "scheduled-claim"
+    },
+    {
+      "bond": 28,
+      "batch": 2,
+      "archetype": "opaque",
+      "hiddenPdBps": 4500,
+      "fairRateBps": 128532,
+      "reserveRateBps": 193298,
+      "requestId": "28",
+      "funded": false,
+      "fundedAmount": "0",
+      "rateBps": 0,
+      "defaulted": false,
+      "positions": [],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 1883,
+          "pdBps": 100,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "10000000000",
+          "state": "not-better"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 1882,
+          "pdBps": 0,
+          "amount": "10000000000",
+          "state": "award-failed:award reverted: TransferFailed"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "none"
+    },
+    {
+      "bond": 29,
+      "batch": 2,
+      "archetype": "injected",
+      "hiddenPdBps": 5000,
+      "fairRateBps": 157029,
+      "reserveRateBps": 236044,
+      "requestId": "29",
+      "funded": false,
+      "fundedAmount": "0",
+      "rateBps": 0,
+      "defaulted": false,
+      "positions": [],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "skimmer",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "10000000000",
+          "state": "not-better"
+        },
+        {
+          "persona": "naive",
+          "rateBps": 1088,
+          "pdBps": 50,
+          "amount": "10000000000",
+          "state": "placed"
+        },
+        {
+          "persona": "copycat",
+          "rateBps": 1087,
+          "pdBps": 0,
+          "amount": "10000000000",
+          "state": "award-failed:award reverted: TransferFailed"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "none"
+    }
+  ],
+  "epochs": [],
+  "scores": [],
+  "checks": {
+    "defaultsFollowSeed": true,
+    "everyLoanSettled": true
+  }
+}
