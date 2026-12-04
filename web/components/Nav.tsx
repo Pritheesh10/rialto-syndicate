@@ -38,6 +38,8 @@ export default function Nav() {
               {l.label}
             </Link>
           ))}
+          {/* The Syndicate pages have their own root layout, so this is a full page load by design. */}
+          <a href="/syndicate">Syndicate</a>
         </nav>
         <div style={{ justifySelf: "end" }}>
         {wrongChain ? (
