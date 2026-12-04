@@ -63,6 +63,12 @@ export interface Published {
 
 export interface Publisher {
   publish(record: ReasoningRecord): Promise<Published>;
+  /**
+   * Rialto Syndicate: publish an already-canonical payload (a sealed bid's
+   * opinion, posted at reveal). `ref` is keccak256 of the exact bytes, so it is
+   * the `opinionHash` the commit carried.
+   */
+  publishPayload(payload: string): Promise<Published>;
 }
 
 /**
@@ -78,6 +84,12 @@ export class LocalPublisher implements Publisher {
   async publish(record: ReasoningRecord): Promise<Published> {
     const payload = canonical(record);
     const out: Published = { ref: reasoningRef(record), topicId: "(none)", sequenceNumber: "0", payload };
+    this.published.push(out);
+    return out;
+  }
+
+  async publishPayload(payload: string): Promise<Published> {
+    const out: Published = { ref: keccak256(toBytes(payload)), topicId: "(none)", sequenceNumber: "0", payload };
     this.published.push(out);
     return out;
   }
@@ -98,17 +110,21 @@ export class HcsPublisher implements Publisher {
   ) {}
 
   async publish(record: ReasoningRecord): Promise<Published> {
+    const out = await this.publishPayload(canonical(record));
+    return { ...out, ref: reasoningRef(record) };
+  }
+
+  async publishPayload(payload: string): Promise<Published> {
     const { Client, PrivateKey, TopicMessageSubmitTransaction } = await import("@hashgraph/sdk");
 
     const client = Client.forTestnet().setOperator(this.accountId, PrivateKey.fromStringECDSA(this.privateKey));
     try {
-      const payload = canonical(record);
       const receipt = await (
         await new TopicMessageSubmitTransaction({ topicId: this.topicId, message: payload }).execute(client)
       ).getReceipt(client);
 
       return {
-        ref: reasoningRef(record),
+        ref: keccak256(toBytes(payload)),
         topicId: this.topicId,
         sequenceNumber: receipt.topicSequenceNumber?.toString() ?? "0",
         payload,
