@@ -55,3 +55,35 @@ throw away was the work.
 It has no keys and never had. It did not deploy anything, sign anything, or move
 any value. Every contract on Hedera testnet was deployed by me, and every
 transaction referenced in this repo was authorised by me.
+
+---
+
+## Rialto Syndicate (the continuation)
+
+Everything above is Madhav Gupta's own statement about Rialto and is kept as he wrote it. This section covers the Syndicate work added on top for ETHGlobal Agentic Markets. Its team is separate from Rialto's.
+
+### Where AI was used
+
+The Syndicate's code and documents were written with **Claude (Anthropic) through Claude Code**. As above, assume every new or changed file listed in [CHANGES.md](CHANGES.md) is AI-assisted:
+
+- `src/syndicate/`, `src/interfaces/ISyndicate.sol`, `src/interfaces/IHederaTokenService.sol` and the change to `src/Mandates.sol` (the contracts).
+- `test/syndicate/` and `test/mocks/MockHTS.sol`, `BlockingERC20.sol` (unit, fuzz, invariant and grief tests).
+- `agent/src/syndicate/`, `agent/src/personas/`, `agent/src/notes.ts`, `agent/src/x402/`, the change to `agent/src/hcs.ts`, and their tests.
+- `gym/` (the Credit Gym, including the prospectus templates), `plugin/` (the Hedera Agent Kit plugin), `web/lib/syndicate/`.
+- `script/syndicate/`, `tools/`, and the docs: `docs/`, this section, `SETUP-NEW-MACHINE.md`, `CHANGES.md` (generated) and the Syndicate parts of `README.md`.
+
+The design went through three rounds of review before any code was written (`docs/09-changelog.md`, fixes F1-F15), and AI was used in those reviews too.
+
+### What the team decided
+
+- **The choices.** Which project to continue, and why, after checking eleven past winners. Which of Rialto's faults are worth fixing. Every design decision in `docs/03-design.md`: the sealed syndicated auction, relative-Brier scoring, the skill-weighted vault with first-loss stakes, the notes, and what was cut.
+- **What counts as proof.** The Credit Gym's predictions were written before it ran (`gym/PREDICTIONS.md`), and the results are reported as they came out, misses included.
+- **Constraints.** No git until the app was built, secrets only in `.env`, and the original author credited everywhere.
+
+### What the AI did not do
+
+It has no keys. It did not deploy anything, sign a transaction or move value on any network. Everything it ran was local: Foundry tests, a local anvil chain for the gym, and npm test suites. Testnet deployment is done by the team from their own accounts, and is recorded in `DEPLOYMENTS.md` once it happens.
+
+### Model use inside the product
+
+The careful underwriting agent can read prospectuses with a model (Anthropic or Google, as in Rialto) when an API key is set. Without a key, all four personas, the gym included, use the deterministic rule-based reader. The gym results in `gym/results/` were produced that way, with no model in the loop.

@@ -1,3 +1,6 @@
+> **This repository is Rialto Syndicate**, a continuation of **[Rialto](https://github.com/Madhav-Gupta-28/Rialto)** by **Madhav Gupta** (MIT; winner of Hedera "Tokenization of Anything" at ETHOnline 2026), built for ETHGlobal Agentic Markets (Hedera Continuity track).
+> Everything from the Rialto banner down to [Licence](#licence) is Rialto's own README, kept as written: it describes the v1 market, which is still here and still deployed. What the Syndicate adds, and how to run it, is in **[Rialto Syndicate: before and new](#rialto-syndicate-before-and-new)** at the end. A file-by-file comparison with Rialto at commit `61c80e4` is in [CHANGES.md](CHANGES.md); the original is kept untouched in `_base/rialto-61c80e4/`. Full design: [docs/00-plan-readme.md](docs/00-plan-readme.md) and [docs/01-overview.md](docs/01-overview.md).
+
 <div align="center">
 
 # 🏛️ Rialto
@@ -317,3 +320,67 @@ Everything else is in the front end. The loan-length field takes **minutes** as 
 🌐 **[Live app](https://hedera-rialto.vercel.app)** · 🧾 **[Deployments](DEPLOYMENTS.md)** · 📄 **[Architecture](ARCHITECTURE.md)** · 🤖 **[AI usage](AI_USAGE.md)**
 
 </div>
+
+---
+
+## Rialto Syndicate: before and new
+
+*This section was added by the Syndicate team. Everything above it is Rialto's README by Madhav Gupta, unchanged.*
+
+**New to this folder? Read [START-HERE.md](START-HERE.md) first:** status, how to run it, and what is left to build.
+
+### Before (Rialto v1, kept and still working)
+
+Rialto lends against tokenized bonds with no price feed. Underwriter agents read the bond's prospectus, publish their reasoning to HCS, and bid a fixed repayment in an open auction. The lowest bid wins the whole loan, and a HIP-1215 schedule settles it at maturity. Every file of v1 is still here, all of Rialto's own tests (Foundry, agent and web) still pass, and `RialtoMarket` is the "Arm R" of the Credit Gym.
+
+Once many agents compete, the open auction breaks in six ways:
+
+1. Copycats win, because the opinion and the amount are public before the bid.
+2. The last bidder wins.
+3. The most optimistic reader sets the price.
+4. Nobody is scored for being right.
+5. Each loan has a single lender.
+6. Lenders are locked in until maturity.
+
+### New
+
+| | What | Where |
+|---|---|---|
+| M1 | **Sealed syndicated auction.** Commit, then reveal, with a 1% deposit. One uniform clearing rate. At most 40% per member, so at least 3 lenders fund every loan. The borrower sets a reserve rate and a minimum fill. If a lender's cash fails, award skips it and refills from the next bid. | `src/syndicate/SyndicateMarket.sol`, `CommitEscrow.sol`, `lib/Clearing.sol` |
+| M2 | **Opinions bound at commit.** The commit hash includes the opinion's hash. The plain opinion goes to HCS at reveal, so it can't be copied before bids close, or changed after. | `agent/src/syndicate/`, `script/syndicate/verify-opinions.sh` |
+| M3 | **Scorebook.** Each lender's default forecast is scored with relative Brier skill against the leave-one-out median of the other funded lenders. The score is recorded inside `repay`, or inside the scheduled `claim`. | `src/syndicate/Scorebook.sol`, `lib/ScoreMath.sol` |
+| M4 | **Skill-weighted vault.** Depositors' cash is allocated to agents by skill, and each agent has a first-loss stake (allocation at most 10× the stake). A rebalance reschedules itself every epoch through HIP-1215. A default is written down 100%, with side pockets for cash recoveries. | `src/syndicate/SyndicateVault.sol`, `SidePockets.sol`, `VaultShares.sol` |
+| M5 | **Loan notes.** Each position is an HTS NFT, KYC-gated by the bond's own compliance. Notes trade between agents in an atomic DvP using ScheduleCreate and ScheduleSign. | `src/syndicate/NoteRegistry.sol`, `agent/src/notes.ts` |
+| Agents | Four personas (careful, skimmer, naive, copycat), the sealed-bid flow with a crash-safe salt store, and full memos sold over **x402**. | `agent/src/personas/`, `agent/src/x402/` |
+| Plugin | **Hedera Agent Kit plugin** `rialto-underwriter`: any Agent Kit agent can list requests, verify a prospectus, commit, reveal and read its scorebook. | `plugin/` |
+| Proof | **Credit Gym.** Rialto v1 and the Syndicate run on the same 30 loans, with defaults fixed in advance by a committed seed. Predictions were written before the run. | `gym/` |
+
+`Mandates.sol` is the one Rialto contract that changed: an owner can now bind several agent keys, each with its own limit, which is how a vault funds several agents. The v1 market's use of it is unchanged, and all of Rialto's tests still pass against it.
+
+### What the Credit Gym found
+
+The gym ran 3 seeds × 30 loans per arm on a local anvil chain, with rule-based agents and every schedule fired:
+
+| | Rialto v1 | Syndicate |
+|---|---|---|
+| Lender P&L (mean of 3 seeds) | **-38,616 USDC** | **-391 USDC** |
+| Rate minus fair rate (principal-weighted) | -59,827 bps (risk sold far too cheap) | +5,991 bps |
+| Copycat's share of principal | 98.6% | 33.6%, and its vault allocation shrinks |
+| Loans funded | 24-28 of 30 (no fallback when the winner can't pay) | 30 of 30 |
+
+The weakness is reported too: three colluding members bidding at the reserve set the uniform rate for everyone. Details, every prediction and the misses are in [gym/README.md](gym/README.md) and [gym/results/RESULTS.md](gym/results/RESULTS.md).
+
+### Run it
+
+```bash
+forge build && forge test                         # all contracts, Rialto's tests included
+for p in agent gym plugin web; do (cd $p && npm ci && npm test); done
+cd gym && npm run gym                              # the full Credit Gym, about 6 minutes, no keys needed
+cd web && npm run dev                              # the Syndicate UI at http://localhost:3100/syndicate (gym replay data)
+```
+
+To move the project to another machine, see [SETUP-NEW-MACHINE.md](SETUP-NEW-MACHINE.md). For testnet deployment, see [DEPLOYMENTS.md](DEPLOYMENTS.md). For how AI was used, see [AI_USAGE.md](AI_USAGE.md).
+
+### Credit
+
+Rialto, the market, the agent, the ATS integration, the HIP-1215 settlement and the web app this builds on, is by **Madhav Gupta**: [github.com/Madhav-Gupta-28/Rialto](https://github.com/Madhav-Gupta-28/Rialto), MIT. The licence and its copyright line are kept in [LICENSE](LICENSE).
