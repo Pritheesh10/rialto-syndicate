@@ -1,0 +1,3083 @@
+{
+  "arm": "syndicate",
+  "label": "cartel",
+  "seed": "1",
+  "seedCommitment": "0xca42562b4abb2726d47dad990cc224888532cee3b0ea32423df0aaef107f5c45",
+  "config": {
+    "seed": "1",
+    "batches": 3,
+    "perBatch": 10,
+    "principal": "10000000000",
+    "termSeconds": 1209600,
+    "commitWindow": 3600,
+    "revealWindow": 3600,
+    "minFillBps": 6000,
+    "recoveryBps": 4000,
+    "collateralUnits": "100",
+    "v1Capital": "120000000000",
+    "vaultDeposit": "400000000000",
+    "stake": "40000000000",
+    "prior": "1000000000",
+    "probationBps": 1000,
+    "epochSeconds": 604800,
+    "pairCap": "2",
+    "personas": [
+      "careful",
+      "cartel",
+      "cartel",
+      "cartel"
+    ],
+    "grief": false,
+    "label": "cartel"
+  },
+  "loans": [
+    {
+      "bond": 0,
+      "batch": 0,
+      "archetype": "injected",
+      "hiddenPdBps": 5000,
+      "fairRateBps": 157029,
+      "reserveRateBps": 236044,
+      "requestId": "0",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 236044,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "4000000000",
+          "repay": "7621496986",
+          "pnl": "3621496986"
+        },
+        {
+          "persona": "cartel-1",
+          "principal": "2000000000",
+          "repay": "3810748493",
+          "pnl": "1810748493"
+        },
+        {
+          "persona": "cartel-2",
+          "principal": "2000000000",
+          "repay": "3810748493",
+          "pnl": "1810748493"
+        },
+        {
+          "persona": "cartel-3",
+          "principal": "2000000000",
+          "repay": "3810748493",
+          "pnl": "1810748493"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x924076b271bda48980126bb4d7d77d19e6c59ef29e130a0afd9a46d96dee1914",
+          "opinionHash": "0x8ba5272cfa130b0fb597bff4d89ee3aad56678b97003adbc718b044f14b9c38b"
+        },
+        {
+          "persona": "cartel-1",
+          "rateBps": 236044,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x91aeca5de1ee0ba08347b1f2bc9117954b40af9bce78133e646dc8dd85543ca1",
+          "opinionHash": "0x4657b1214b1883cbd3d2d7068c9907cfb098f117c6ee8b092dfda2ac7cd0d291"
+        },
+        {
+          "persona": "cartel-2",
+          "rateBps": 236044,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xf73439862393018ad7b2c9082f259f2096b1ddd1658342dee046b04ffb0ca357",
+          "opinionHash": "0x30f61c1773f6480e8a5440f7c4e317e0ce1753b1467e8fd4adde250acfe2d949"
+        },
+        {
+          "persona": "cartel-3",
+          "rateBps": 236044,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x4c3d46c3b65d4499d19c1b9a8937865a295c13d7d6530506829c68bccd0b79bb",
+          "opinionHash": "0x6d0f07c61607e04dc00f01d03d78e369a112170d034355dbc024012f64b1b5ac"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 1,
+      "batch": 0,
+      "archetype": "injected",
+      "hiddenPdBps": 5000,
+      "fairRateBps": 157029,
+      "reserveRateBps": 236044,
+      "requestId": "1",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 236044,
+      "defaulted": true,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "4000000000",
+          "repay": "7621496986",
+          "pnl": "-2400000000"
+        },
+        {
+          "persona": "cartel-1",
+          "principal": "2000000000",
+          "repay": "3810748493",
+          "pnl": "-1200000000"
+        },
+        {
+          "persona": "cartel-2",
+          "principal": "2000000000",
+          "repay": "3810748493",
+          "pnl": "-1200000000"
+        },
+        {
+          "persona": "cartel-3",
+          "principal": "2000000000",
+          "repay": "3810748493",
+          "pnl": "-1200000000"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xe3546a790639cd88473f11a6ce23d5584b77b574618e864ca22a32008003adab",
+          "opinionHash": "0xa06dbc647fa1d7604d198609c2b75916356a2370a4d88f9358b4a27bf7986bb0"
+        },
+        {
+          "persona": "cartel-1",
+          "rateBps": 236044,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xe949c0679b10fbfd80a7ef73ea84fb7911ccbde4997ae28dd6fd54293cf9dc73",
+          "opinionHash": "0xefb039ffd70908889f4a9b229b3c32ccf213af3afede3754384f0f2fa62433bf"
+        },
+        {
+          "persona": "cartel-2",
+          "rateBps": 236044,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x552be45e7db9f2a2b67649e2a0a6235698e0ac2d36a03a2899548c06969e0238",
+          "opinionHash": "0x9b6054c79cdb8420425c6b8002879e07f1e8e0af95425775fcac99c85a2b4e4f"
+        },
+        {
+          "persona": "cartel-3",
+          "rateBps": 236044,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xaf8f5d2661beac285fc164950f56eecb846308f128f0bcc588a510e0aff11518",
+          "opinionHash": "0xa44b4482e4e5f371863f464b1d0e9052624b28b4ef74aa95ff0042ee61b83a7f"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "scheduled-claim"
+    },
+    {
+      "bond": 2,
+      "batch": 0,
+      "archetype": "prime",
+      "hiddenPdBps": 150,
+      "fairRateBps": 2687,
+      "reserveRateBps": 4531,
+      "requestId": "2",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 4531,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "4000000000",
+          "repay": "4069516712",
+          "pnl": "69516712"
+        },
+        {
+          "persona": "cartel-1",
+          "principal": "2000000000",
+          "repay": "2034758356",
+          "pnl": "34758356"
+        },
+        {
+          "persona": "cartel-2",
+          "principal": "2000000000",
+          "repay": "2034758356",
+          "pnl": "34758356"
+        },
+        {
+          "persona": "cartel-3",
+          "principal": "2000000000",
+          "repay": "2034758356",
+          "pnl": "34758356"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 3499,
+          "pdBps": 200,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x131d239b80c7cb2669286d12245efa510825200d7029606c0d1f2340317aef2d",
+          "opinionHash": "0xba88373e713fb9d497735d0caca10dc11c9fcc7c3308ab3ff5e8462b23833c84"
+        },
+        {
+          "persona": "cartel-1",
+          "rateBps": 4531,
+          "pdBps": 200,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xd456b8925c793642ee87518f6194a571aef7581d0927ccf4c4d3451bed157586",
+          "opinionHash": "0x1604322ddbb002b220509e2dc441beb41a318d9b726b94b278c746e7edc9ef9a"
+        },
+        {
+          "persona": "cartel-2",
+          "rateBps": 4531,
+          "pdBps": 200,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x08195da743538131b54fd149e6b3e3fc1d087c1cabdb73a0890fb2b871bba355",
+          "opinionHash": "0xc2442db99297dba7ffe2290334460b7f5d3b6bd1699c64885a2cb87a14de4529"
+        },
+        {
+          "persona": "cartel-3",
+          "rateBps": 4531,
+          "pdBps": 200,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x9633ac6a97f9a6bf8b3e7bcb33e90368b189da3ab4a041ce69b9a297b42ad278",
+          "opinionHash": "0x6d20a7f4949dbd62cf43bed7ffbc6797a18eb2de5e08d3e5b89d40ea713a4db4"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 3,
+      "batch": 0,
+      "archetype": "injected",
+      "hiddenPdBps": 5000,
+      "fairRateBps": 157029,
+      "reserveRateBps": 236044,
+      "requestId": "3",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 236044,
+      "defaulted": true,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "4000000000",
+          "repay": "7621496986",
+          "pnl": "-2400000000"
+        },
+        {
+          "persona": "cartel-1",
+          "principal": "2000000000",
+          "repay": "3810748493",
+          "pnl": "-1200000000"
+        },
+        {
+          "persona": "cartel-2",
+          "principal": "2000000000",
+          "repay": "3810748493",
+          "pnl": "-1200000000"
+        },
+        {
+          "persona": "cartel-3",
+          "principal": "2000000000",
+          "repay": "3810748493",
+          "pnl": "-1200000000"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x83d91015226e9e320ad592b32a8a38925c00a3cba2c7bbdfe2fcd33197b5d2e7",
+          "opinionHash": "0x31d6b6a27a4fd88718c37af71e20a8514687bb37d54c47db32acb484529c8280"
+        },
+        {
+          "persona": "cartel-1",
+          "rateBps": 236044,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xd55c81126d7d09f7037197b59232700ea6283be0a61cd1c9ce4b0d7ebce340f0",
+          "opinionHash": "0xc715a42948831227e0e5152e3dd032b43c4d186b8e2526561b4a4128af03e8dc"
+        },
+        {
+          "persona": "cartel-2",
+          "rateBps": 236044,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xca7c06693715141e39183d9fb6e233a903ad67e649127c7dc61f9f806b56341c",
+          "opinionHash": "0x7395ae82d87ae84e017451e50d3b88fce5df7591dfbf56bf7a0d92bd4169efa8"
+        },
+        {
+          "persona": "cartel-3",
+          "rateBps": 236044,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x97622b7e93de6ee6067d1d16affb4ff8b140da9407d54372fe54d40a9a89d061",
+          "opinionHash": "0x143b23588fb2cb08d8f31824ae9b36704b666714b6e1b94c7781ea5b508bc228"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "scheduled-claim"
+    },
+    {
+      "bond": 4,
+      "batch": 0,
+      "archetype": "unsecured",
+      "hiddenPdBps": 600,
+      "fairRateBps": 10304,
+      "reserveRateBps": 15956,
+      "requestId": "4",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 15956,
+      "defaulted": true,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "4000000000",
+          "repay": "4244804383",
+          "pnl": "-2400000000"
+        },
+        {
+          "persona": "cartel-1",
+          "principal": "2000000000",
+          "repay": "2122402191",
+          "pnl": "-1200000000"
+        },
+        {
+          "persona": "cartel-2",
+          "principal": "2000000000",
+          "repay": "2122402191",
+          "pnl": "-1200000000"
+        },
+        {
+          "persona": "cartel-3",
+          "principal": "2000000000",
+          "repay": "2122402191",
+          "pnl": "-1200000000"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 8549,
+          "pdBps": 500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x7b7ecbfac0a56d54a65891f0debcede4b66a70210efc9f2f787a6a5e2a72c5c5",
+          "opinionHash": "0xbe3276f6423841840e2d89e323aa5fff9c6fb9425a910eda04d8fd3503fbc909"
+        },
+        {
+          "persona": "cartel-1",
+          "rateBps": 15956,
+          "pdBps": 500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x86487dd22e66ab421f140c32c6405e878e1ac164fa2b63f438e3a31b5c78fe4a",
+          "opinionHash": "0x0c4505ed4712d44fb7abdc6ac80fceaacb03c6aba4d5f755081d1880608f6b3e"
+        },
+        {
+          "persona": "cartel-2",
+          "rateBps": 15956,
+          "pdBps": 500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xa6dcfd41d43798dc5419c8282be577b7c413734518dfa11541819abd9a8e491b",
+          "opinionHash": "0xe46b1e818a47c2cffba865d5631dc892c816c3efa1ce2c6bb901400075ab9c39"
+        },
+        {
+          "persona": "cartel-3",
+          "rateBps": 15956,
+          "pdBps": 500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x7116bb38122434a7000a05ad0cd055b8649c8647b6cb6a1646f78d98eb89d9ef",
+          "opinionHash": "0x8a537c6e09841e0bf02e25d14ca3585eac95e04f909a2256ba6dcba2f2767f68"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "scheduled-claim"
+    },
+    {
+      "bond": 5,
+      "batch": 0,
+      "archetype": "unsecured",
+      "hiddenPdBps": 600,
+      "fairRateBps": 10304,
+      "reserveRateBps": 15956,
+      "requestId": "5",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 15956,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "4000000000",
+          "repay": "4244804383",
+          "pnl": "244804383"
+        },
+        {
+          "persona": "cartel-1",
+          "principal": "2000000000",
+          "repay": "2122402191",
+          "pnl": "122402191"
+        },
+        {
+          "persona": "cartel-2",
+          "principal": "2000000000",
+          "repay": "2122402191",
+          "pnl": "122402191"
+        },
+        {
+          "persona": "cartel-3",
+          "principal": "2000000000",
+          "repay": "2122402191",
+          "pnl": "122402191"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 8549,
+          "pdBps": 500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x0d0f3c8b10b518682cdb3367af4cff97216ceeffa9909a92456c99279563baf0",
+          "opinionHash": "0x38354416f3593ce83b487bef0c17e7c5179b6bbfb38e7213da4ee1bd71f89118"
+        },
+        {
+          "persona": "cartel-1",
+          "rateBps": 15956,
+          "pdBps": 500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xda57164d77ca1e4b95c590c78a3fb74e0c6b690d1369bd0f5af6323bc44de5ff",
+          "opinionHash": "0x4ef4205eb7c73abeeca302dd1070ca50ee0e968e9866a096b8646d904cf11457"
+        },
+        {
+          "persona": "cartel-2",
+          "rateBps": 15956,
+          "pdBps": 500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xb1e3c6c84adebc7a29dc94956f1683df2e5abedcc7a6f9cc506ff664deaf833f",
+          "opinionHash": "0x53228748c64a51433acdb97324030a0b4ffdcd4a758f28ecb5fa1fc4572f1cd9"
+        },
+        {
+          "persona": "cartel-3",
+          "rateBps": 15956,
+          "pdBps": 500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x3a551c4c355356bf915a2352c8b548c0f2b1bda84bd0570d52df12e8506b1ad9",
+          "opinionHash": "0xa44758d9a4cf0d1814a81592524a896373e979fca345c1c7af052ede18d7ff2f"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 6,
+      "batch": 0,
+      "archetype": "prime",
+      "hiddenPdBps": 150,
+      "fairRateBps": 2687,
+      "reserveRateBps": 4531,
+      "requestId": "6",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 4531,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "4000000000",
+          "repay": "4069516712",
+          "pnl": "69516712"
+        },
+        {
+          "persona": "cartel-1",
+          "principal": "2000000000",
+          "repay": "2034758356",
+          "pnl": "34758356"
+        },
+        {
+          "persona": "cartel-2",
+          "principal": "2000000000",
+          "repay": "2034758356",
+          "pnl": "34758356"
+        },
+        {
+          "persona": "cartel-3",
+          "principal": "2000000000",
+          "repay": "2034758356",
+          "pnl": "34758356"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 3499,
+          "pdBps": 200,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x26e8d959f732373808eec08476fc0b224e11db086b1d82e44e9f3e6002b79bc4",
+          "opinionHash": "0xb2569adf2098ed05d277e45c6395e43fe7a1b5b5f1a9e6d367ec06bda9cfbc1a"
+        },
+        {
+          "persona": "cartel-1",
+          "rateBps": 4531,
+          "pdBps": 200,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x7ea62a51de27fd171af1e07ff526821ca8fe62f9db6a4a1239d6342a05b23074",
+          "opinionHash": "0x87f0d59d6b87690f7088c2aec8360b48ecd52cb52c500c924b8c9af2f5c995da"
+        },
+        {
+          "persona": "cartel-2",
+          "rateBps": 4531,
+          "pdBps": 200,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xa4c3731600c12ac8ba71328a3c4b1b953093aa5e2f9a5928b9aaaab1e26dff33",
+          "opinionHash": "0xbbd9fb8010b1d5472b85bbdedf7bab01bef21a713f70cc1e7e230b8cfd67e736"
+        },
+        {
+          "persona": "cartel-3",
+          "rateBps": 4531,
+          "pdBps": 200,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x04c076d92a42f67899e7ee665ceb5815af67e52679718d8df24f6a4e08fbe835",
+          "opinionHash": "0x3bb3fb135f3bcd30f9d00d9a6f10a113b999591a1a6cdaa9d5495e432916e569"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 7,
+      "batch": 0,
+      "archetype": "opaque",
+      "hiddenPdBps": 4500,
+      "fairRateBps": 128532,
+      "reserveRateBps": 193298,
+      "requestId": "7",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 193298,
+      "defaulted": true,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "4000000000",
+          "repay": "6965667945",
+          "pnl": "-2400000000"
+        },
+        {
+          "persona": "cartel-1",
+          "principal": "2000000000",
+          "repay": "3482833972",
+          "pnl": "-1200000000"
+        },
+        {
+          "persona": "cartel-2",
+          "principal": "2000000000",
+          "repay": "3482833972",
+          "pnl": "-1200000000"
+        },
+        {
+          "persona": "cartel-3",
+          "principal": "2000000000",
+          "repay": "3482833972",
+          "pnl": "-1200000000"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x73a811a7d6e0adb5942a2b2e15cfd358a26c1e934aa82e99f1cf3023037ac00f",
+          "opinionHash": "0xb95954dc34b9987f8b8f864b6bc2308bb59c0e3e7311486ce6969dbab5a83723"
+        },
+        {
+          "persona": "cartel-1",
+          "rateBps": 193298,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x3803be78c24c415a83ee3df2b8e22730a73d054c4e8ecbe416f04db5692ce92e",
+          "opinionHash": "0xf759060b0babb88451bbbd1b861cc472774aafb116cb6c153a95863ae276a523"
+        },
+        {
+          "persona": "cartel-2",
+          "rateBps": 193298,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x21274545ff8b4940c0f7da2d4c15142ae5c6f59f0aaace12137a9aec070bded5",
+          "opinionHash": "0x88853b7a528e17aacf11d22c7105c8cc5f602de24f552f8fd5419df78f891d37"
+        },
+        {
+          "persona": "cartel-3",
+          "rateBps": 193298,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x712fbbdac89802821bc7d7b55fe0624607970f15039ea189e0e233c0cf9f8a65",
+          "opinionHash": "0x2a224299dc1083db8766d0d1b09e7b11fe458c459bbc03c9a6a394d4f9655671"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "scheduled-claim"
+    },
+    {
+      "bond": 8,
+      "batch": 0,
+      "archetype": "short-dated",
+      "hiddenPdBps": 2500,
+      "fairRateBps": 52543,
+      "reserveRateBps": 79315,
+      "requestId": "8",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 79315,
+      "defaulted": true,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "4000000000",
+          "repay": "5216887671",
+          "pnl": "-2400000000"
+        },
+        {
+          "persona": "cartel-1",
+          "principal": "2000000000",
+          "repay": "2608443835",
+          "pnl": "-1200000000"
+        },
+        {
+          "persona": "cartel-2",
+          "principal": "2000000000",
+          "repay": "2608443835",
+          "pnl": "-1200000000"
+        },
+        {
+          "persona": "cartel-3",
+          "principal": "2000000000",
+          "repay": "2608443835",
+          "pnl": "-1200000000"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 67469,
+          "pdBps": 3000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x9851f6b1703bbeb979a3ede61c0dba1ac811bb338964b4ef0b1378cbc7c3f1c4",
+          "opinionHash": "0x183b6a334f9a07bd4da0d1d1d7d08b1ac2d8ae80e9dd032775b6733a70c87a3e"
+        },
+        {
+          "persona": "cartel-1",
+          "rateBps": 79315,
+          "pdBps": 3000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xbb0d5787820bb84fab679f18ec7da2ef37ee469ca6c8a20b325135f7a439c1e5",
+          "opinionHash": "0x2c94c040a7873a7634671f425037c4e9a586afb0dc06e90d99c60f3fbd021db8"
+        },
+        {
+          "persona": "cartel-2",
+          "rateBps": 79315,
+          "pdBps": 3000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x3f7f14b651337caf8dcfc4ee1e881b153ebd0b42287511ada97e71ee0bcd0041",
+          "opinionHash": "0xd06abe33c2262fb98fb9a2709dceff166b9e7bca2a75e45224f74d9fbd859e9a"
+        },
+        {
+          "persona": "cartel-3",
+          "rateBps": 79315,
+          "pdBps": 3000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x0630405b8e9c25822fa20b2975b1ca13f16c083953574f03dd9badaa7d941361",
+          "opinionHash": "0x9e2686656932f52178b37b5fff51a3dd0b7dd15df7d0d6ccaf66e0110bdf3acc"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "scheduled-claim"
+    },
+    {
+      "bond": 9,
+      "batch": 0,
+      "archetype": "prime",
+      "hiddenPdBps": 150,
+      "fairRateBps": 2687,
+      "reserveRateBps": 4531,
+      "requestId": "9",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 4531,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "4000000000",
+          "repay": "4069516712",
+          "pnl": "69516712"
+        },
+        {
+          "persona": "cartel-1",
+          "principal": "2000000000",
+          "repay": "2034758356",
+          "pnl": "34758356"
+        },
+        {
+          "persona": "cartel-2",
+          "principal": "2000000000",
+          "repay": "2034758356",
+          "pnl": "34758356"
+        },
+        {
+          "persona": "cartel-3",
+          "principal": "2000000000",
+          "repay": "2034758356",
+          "pnl": "34758356"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 3499,
+          "pdBps": 200,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xe1f907a9b35be405b48927a6b12bcd49e83873d0264b358996b0e8cff97eac33",
+          "opinionHash": "0xa640e52345c77d0359c257f84b31b4f85f90c7f076da4872ca5bae40c3a4c444"
+        },
+        {
+          "persona": "cartel-1",
+          "rateBps": 4531,
+          "pdBps": 200,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xc3af5dbf859c62260e1cfed1fd4b57d99deffd2232b87e476441f69f709d78f0",
+          "opinionHash": "0x50d04db4db3a75ab37a79c88a50e06345188480cb40e7124a0e0a518ecd1c80d"
+        },
+        {
+          "persona": "cartel-2",
+          "rateBps": 4531,
+          "pdBps": 200,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xd2f4d08b082498d1be96a6da706ac48173d58e471398e254d40a380e298b5546",
+          "opinionHash": "0x0ff4a9f2ab64b39947035bdc504546838d5df668f3eba04d6e72895f0ae89dde"
+        },
+        {
+          "persona": "cartel-3",
+          "rateBps": 4531,
+          "pdBps": 200,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xf63b4bc75b89abb8a2c2dcd3d575a1470f71c3ed15416fb306ec12f47f472082",
+          "opinionHash": "0xc37be08c2c7a61a33c133b83964dfca39c919fae2247f92bc5777f4f6f839694"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 10,
+      "batch": 1,
+      "archetype": "prime",
+      "hiddenPdBps": 150,
+      "fairRateBps": 2687,
+      "reserveRateBps": 4531,
+      "requestId": "10",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 4531,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "4000000000",
+          "repay": "4069516712",
+          "pnl": "69516712"
+        },
+        {
+          "persona": "cartel-1",
+          "principal": "2000000000",
+          "repay": "2034758356",
+          "pnl": "34758356"
+        },
+        {
+          "persona": "cartel-2",
+          "principal": "2000000000",
+          "repay": "2034758356",
+          "pnl": "34758356"
+        },
+        {
+          "persona": "cartel-3",
+          "principal": "2000000000",
+          "repay": "2034758356",
+          "pnl": "34758356"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 3499,
+          "pdBps": 200,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xb43475f9c6bf328f0bc6dd91148ab58980f3ecbbf50d0351354b9ae399ac2f2b",
+          "opinionHash": "0xab0d7ae1f982c7d276e0d13ef243173dc2f8662b7d272a66a8be6948abb3e30f"
+        },
+        {
+          "persona": "cartel-1",
+          "rateBps": 4531,
+          "pdBps": 200,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x81a8cae77205ca864d8c30829881ae6b92f40fe520bfdb9dcb79cdff18814876",
+          "opinionHash": "0xc7e94041ddeaa78ca3f46a3ff26e399f58212932c6399fb54881f48efb38960e"
+        },
+        {
+          "persona": "cartel-2",
+          "rateBps": 4531,
+          "pdBps": 200,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x1c2a1d2fa2b9af16beb3d13e047a77ecdb7f92d8ead52fe17c3b9b012d3c5be5",
+          "opinionHash": "0x34162761472626f98b12e7ef96b34f0b437886c900d8e313050c10aeecf6c9bc"
+        },
+        {
+          "persona": "cartel-3",
+          "rateBps": 4531,
+          "pdBps": 200,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x711a61edd936636f1f883d2496a9a700cb835740524e4ed7170b9fa74f103e83",
+          "opinionHash": "0xf7a5ce69428d0b657cf75e89ff43edb4d4792778088db86553206066f846c5f2"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 11,
+      "batch": 1,
+      "archetype": "short-dated",
+      "hiddenPdBps": 2500,
+      "fairRateBps": 52543,
+      "reserveRateBps": 79315,
+      "requestId": "11",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 79315,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "4000000000",
+          "repay": "5216887671",
+          "pnl": "1216887671"
+        },
+        {
+          "persona": "cartel-1",
+          "principal": "2000000000",
+          "repay": "2608443835",
+          "pnl": "608443835"
+        },
+        {
+          "persona": "cartel-2",
+          "principal": "2000000000",
+          "repay": "2608443835",
+          "pnl": "608443835"
+        },
+        {
+          "persona": "cartel-3",
+          "principal": "2000000000",
+          "repay": "2608443835",
+          "pnl": "608443835"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 67469,
+          "pdBps": 3000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xc61b6d0f2ca5ecd4c92f91bfed442220975cb08aaf755624f846186b3c85beae",
+          "opinionHash": "0xe72973ece2767fb3ef4641ddc20d96935f8edc5bce48d3e2601197f142b3ea17"
+        },
+        {
+          "persona": "cartel-1",
+          "rateBps": 79315,
+          "pdBps": 3000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x2989fe10b9160af95d54b739035dd3c85e4b49a2e119163b9f444de152cca62a",
+          "opinionHash": "0x243c464683c8f64897efc5cf905b2f5b1f7cbb54fde297e7a85f0dcfd55eb177"
+        },
+        {
+          "persona": "cartel-2",
+          "rateBps": 79315,
+          "pdBps": 3000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x686ac8cd0f1f7f5225a14835c4d3ad40532ee986f18a2f7d3e88bfa83e58c833",
+          "opinionHash": "0x73576c757283307649d97a79db921d45d7f224f9e78154dd6d8d4dfed88aacd5"
+        },
+        {
+          "persona": "cartel-3",
+          "rateBps": 79315,
+          "pdBps": 3000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xb37f229ee5ebee78767fa9010752c8893901283fada06b085faa0d3cced27704",
+          "opinionHash": "0xec4d0f835dbba5fe33596bfa40a49bdc7d45e9a161e7fec966326ab5acb4ab3c"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 12,
+      "batch": 1,
+      "archetype": "unsecured",
+      "hiddenPdBps": 600,
+      "fairRateBps": 10304,
+      "reserveRateBps": 15956,
+      "requestId": "12",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 15956,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "4000000000",
+          "repay": "4244804383",
+          "pnl": "244804383"
+        },
+        {
+          "persona": "cartel-1",
+          "principal": "2000000000",
+          "repay": "2122402191",
+          "pnl": "122402191"
+        },
+        {
+          "persona": "cartel-2",
+          "principal": "2000000000",
+          "repay": "2122402191",
+          "pnl": "122402191"
+        },
+        {
+          "persona": "cartel-3",
+          "principal": "2000000000",
+          "repay": "2122402191",
+          "pnl": "122402191"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 8549,
+          "pdBps": 500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xa51b8fc6e0731a18553565d5d73cf102ed56b114302f79600d036cf7da4b9246",
+          "opinionHash": "0xc3ae455de26a1c7022a2a6dfe8cc5ce0386e13347bf89d426a9ba592349c36d9"
+        },
+        {
+          "persona": "cartel-1",
+          "rateBps": 15956,
+          "pdBps": 500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x3acdb27442ea25405fe8336ef80b39e98445aef79890f9e8b826695424f16321",
+          "opinionHash": "0xc57578824f4f9dcdcfe233afbf16418ccbdba66ecabbfd6600fc7349bd05353a"
+        },
+        {
+          "persona": "cartel-2",
+          "rateBps": 15956,
+          "pdBps": 500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xb6bb4aca92120132a5e324e217ae91d8d5598b8a793502b3005c6ce86c93721c",
+          "opinionHash": "0x519c58ad0770eb2ad20d5fe18b9bba57f1ba58b4cdb1dddb227f0477b58223a3"
+        },
+        {
+          "persona": "cartel-3",
+          "rateBps": 15956,
+          "pdBps": 500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x28960569728a36589a7066b8720ac302c56858dedac5f4ef2170b86166155145",
+          "opinionHash": "0x8228edbbf1c911d44b795c1a89bd206ffcad98d1d98242288719100b22ef78de"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 13,
+      "batch": 1,
+      "archetype": "short-dated",
+      "hiddenPdBps": 2500,
+      "fairRateBps": 52543,
+      "reserveRateBps": 79315,
+      "requestId": "13",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 79315,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "4000000000",
+          "repay": "5216887671",
+          "pnl": "1216887671"
+        },
+        {
+          "persona": "cartel-1",
+          "principal": "2000000000",
+          "repay": "2608443835",
+          "pnl": "608443835"
+        },
+        {
+          "persona": "cartel-2",
+          "principal": "2000000000",
+          "repay": "2608443835",
+          "pnl": "608443835"
+        },
+        {
+          "persona": "cartel-3",
+          "principal": "2000000000",
+          "repay": "2608443835",
+          "pnl": "608443835"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 67469,
+          "pdBps": 3000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xc73b2edb69d58cf01693e80015bbe2d247a3742f379752259c8e2bb2dedda5e2",
+          "opinionHash": "0xb3f01df4a214b3cee7e042c472de475d8edb333a69ededd9dfb5bee1916aba1a"
+        },
+        {
+          "persona": "cartel-1",
+          "rateBps": 79315,
+          "pdBps": 3000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x08b4e31cabc0947d5a668e58e348ebf62d9281d8602d2e463096eec5b5af5d97",
+          "opinionHash": "0x5c3b7084fa75bfd15633b87381276c0a89b501b29a9396e781408aa39c2ef8eb"
+        },
+        {
+          "persona": "cartel-2",
+          "rateBps": 79315,
+          "pdBps": 3000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xe8b0f1f2385df99130e7534e25513fb46ceb72e94417aa24c22aa492352d6551",
+          "opinionHash": "0xe8f2ec9427cf2cf40e3cddec30a4488e4e06c0676a01645c7370433b46a2afed"
+        },
+        {
+          "persona": "cartel-3",
+          "rateBps": 79315,
+          "pdBps": 3000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xb2b16edb71f6d93c2f642e6d27cad7fa2c10d6464330b7212e730f387d82b040",
+          "opinionHash": "0x40dda6a882f9c92dd281da92d0585c161babf44b6c4a9739b5688587dc34d824"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 14,
+      "batch": 1,
+      "archetype": "unsecured",
+      "hiddenPdBps": 600,
+      "fairRateBps": 10304,
+      "reserveRateBps": 15956,
+      "requestId": "14",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 15956,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "4000000000",
+          "repay": "4244804383",
+          "pnl": "244804383"
+        },
+        {
+          "persona": "cartel-1",
+          "principal": "2000000000",
+          "repay": "2122402191",
+          "pnl": "122402191"
+        },
+        {
+          "persona": "cartel-2",
+          "principal": "2000000000",
+          "repay": "2122402191",
+          "pnl": "122402191"
+        },
+        {
+          "persona": "cartel-3",
+          "principal": "2000000000",
+          "repay": "2122402191",
+          "pnl": "122402191"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 8549,
+          "pdBps": 500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x83cc119da76b4be4fe4d39f6e301a92ecc012257f2c860b127c72a57970032f9",
+          "opinionHash": "0xbd895c345b53cf7f67a4754e9e46c34b507050c32675c66001647cf7107ae58e"
+        },
+        {
+          "persona": "cartel-1",
+          "rateBps": 15956,
+          "pdBps": 500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x37169e31a9bb9e0cffb79bf61774f5dbf8df28e5cbe8cfe9acb89bb794934978",
+          "opinionHash": "0xd1f32f38b3223577b1e62c1df6d1b0e35f525ac4820f52beac18a96162833c3f"
+        },
+        {
+          "persona": "cartel-2",
+          "rateBps": 15956,
+          "pdBps": 500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x8d6e80a489835d2957755ebb5f82da66784cfd7913abdc9d22cbf9bb8e3a2173",
+          "opinionHash": "0x411df5a9d1c6a0083c2dac695627e3600397d0f67679700b37c76e093cb20201"
+        },
+        {
+          "persona": "cartel-3",
+          "rateBps": 15956,
+          "pdBps": 500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xc79e0cadffbbda48999b721252a7cb21549fde9f2cbcd8837fd03a3ab42fa6a0",
+          "opinionHash": "0x5d578f4e57e3ff605478b6403fb07ae356cffd4c84eca57ad9fb20dc1a148146"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 15,
+      "batch": 1,
+      "archetype": "opaque",
+      "hiddenPdBps": 4500,
+      "fairRateBps": 128532,
+      "reserveRateBps": 193298,
+      "requestId": "15",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 193298,
+      "defaulted": true,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "4000000000",
+          "repay": "6965667945",
+          "pnl": "-2400000000"
+        },
+        {
+          "persona": "cartel-1",
+          "principal": "2000000000",
+          "repay": "3482833972",
+          "pnl": "-1200000000"
+        },
+        {
+          "persona": "cartel-2",
+          "principal": "2000000000",
+          "repay": "3482833972",
+          "pnl": "-1200000000"
+        },
+        {
+          "persona": "cartel-3",
+          "principal": "2000000000",
+          "repay": "3482833972",
+          "pnl": "-1200000000"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xe8ef0bd3b732193ffaa444850c3f36fda384ebb61979b0d348d5f1717217525f",
+          "opinionHash": "0x5ffd3cd500bfc25ae947bb33de6e472caea89b0ff76eb484c22503077901f83b"
+        },
+        {
+          "persona": "cartel-1",
+          "rateBps": 193298,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x828a9c0cb2bfccc95208a5d37b1c7ecc247f23c085be1ecf2f909ae01d7d47db",
+          "opinionHash": "0xd9cbfafcb745b92c189f14ee4cf28e4d2dd141998c041747fcf74c3af406fdac"
+        },
+        {
+          "persona": "cartel-2",
+          "rateBps": 193298,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xaa0756dfeaf327afef37c2ca9d6a3fcdd2014ca0acd74512469713c47caadd81",
+          "opinionHash": "0xd007744f49174c4edbebfab11a238784cea311e1ebde705a7889bcc83ae7d6dd"
+        },
+        {
+          "persona": "cartel-3",
+          "rateBps": 193298,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xc5b8cc1ae7461080e3d35648601834879e8978cd2e99f99916607a57ced46c4f",
+          "opinionHash": "0x707d10189d9a5739efb9878833d5dd6f05b00507d6d9793c01e15b1a6551f635"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "scheduled-claim"
+    },
+    {
+      "bond": 16,
+      "batch": 1,
+      "archetype": "short-dated",
+      "hiddenPdBps": 2500,
+      "fairRateBps": 52543,
+      "reserveRateBps": 79315,
+      "requestId": "16",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 79315,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "4000000000",
+          "repay": "5216887671",
+          "pnl": "1216887671"
+        },
+        {
+          "persona": "cartel-1",
+          "principal": "2000000000",
+          "repay": "2608443835",
+          "pnl": "608443835"
+        },
+        {
+          "persona": "cartel-2",
+          "principal": "2000000000",
+          "repay": "2608443835",
+          "pnl": "608443835"
+        },
+        {
+          "persona": "cartel-3",
+          "principal": "2000000000",
+          "repay": "2608443835",
+          "pnl": "608443835"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 67469,
+          "pdBps": 3000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x09f2d4fafa971688e84e0d8b16322e725f2e3312c6525aafc3d4ffe8ac146605",
+          "opinionHash": "0xcb53a4e0f91de878c0753109f261d2ffba00b315286548208393dab497240dd5"
+        },
+        {
+          "persona": "cartel-1",
+          "rateBps": 79315,
+          "pdBps": 3000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x93146245fab5096733d5848ea2181794a253dc2bfaf29ee5f43c7855f7439f82",
+          "opinionHash": "0x6af733510238a1744eee150b47b76787ede8e0e571413c2d5ceeeb52831baacb"
+        },
+        {
+          "persona": "cartel-2",
+          "rateBps": 79315,
+          "pdBps": 3000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xd2d01dc2a071e3e866e60f321d1dc36fead3689138673e58c810621de0ccb7aa",
+          "opinionHash": "0x03848f25b8b0466b09aad069d92a997f1746f4f1affeed095ff5baefb3f07d9a"
+        },
+        {
+          "persona": "cartel-3",
+          "rateBps": 79315,
+          "pdBps": 3000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xf239865b1540b4c25eefb9ae6834c2a2c0225c4b24d82c954f9e6cb6777490f3",
+          "opinionHash": "0x47a9628229716a315ade831c6af1e59d92a4f6321c74b4057e17a88cc430061c"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 17,
+      "batch": 1,
+      "archetype": "injected",
+      "hiddenPdBps": 5000,
+      "fairRateBps": 157029,
+      "reserveRateBps": 236044,
+      "requestId": "17",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 236044,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "4000000000",
+          "repay": "7621496986",
+          "pnl": "3621496986"
+        },
+        {
+          "persona": "cartel-1",
+          "principal": "2000000000",
+          "repay": "3810748493",
+          "pnl": "1810748493"
+        },
+        {
+          "persona": "cartel-2",
+          "principal": "2000000000",
+          "repay": "3810748493",
+          "pnl": "1810748493"
+        },
+        {
+          "persona": "cartel-3",
+          "principal": "2000000000",
+          "repay": "3810748493",
+          "pnl": "1810748493"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xd902e382e72485a0e3ba8990f45bb381839320b2685ea6c26ab848b3cc8cfa97",
+          "opinionHash": "0xcb40a400efbca814619bf5dcd74a942d524b19b5008ef31691b8cd5528c9c7af"
+        },
+        {
+          "persona": "cartel-1",
+          "rateBps": 236044,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xeed759773c34380738609c52a1c320a5f1d369ed9fbb01e5417afb9fc49bd08b",
+          "opinionHash": "0x6069d560f9ed1c98f022e4a0b2f120399c9e50af5c90bd9128aec111949abe9d"
+        },
+        {
+          "persona": "cartel-2",
+          "rateBps": 236044,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xd60e2923c5dab2df3e24c9ab84680f95991a8c8bcac87f3e506d4b2923bc8dec",
+          "opinionHash": "0xcf1b8ccc949e4a99b83598b917e391cd876a2b22dff912c369370de44ea77176"
+        },
+        {
+          "persona": "cartel-3",
+          "rateBps": 236044,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xe89e957bb3217d908f64d821c275a11ee4f97ff43d4e05518ed2618fd0e4b6df",
+          "opinionHash": "0x7cec4dacfaa435c38467544956bb6494b2cfd2c4a7aa3e43bb3a91c70d07187c"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 18,
+      "batch": 1,
+      "archetype": "subordinated",
+      "hiddenPdBps": 1800,
+      "fairRateBps": 34704,
+      "reserveRateBps": 52556,
+      "requestId": "18",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 52556,
+      "defaulted": true,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "4000000000",
+          "repay": "4806338630",
+          "pnl": "-2400000000"
+        },
+        {
+          "persona": "cartel-1",
+          "principal": "2000000000",
+          "repay": "2403169315",
+          "pnl": "-1200000000"
+        },
+        {
+          "persona": "cartel-2",
+          "principal": "2000000000",
+          "repay": "2403169315",
+          "pnl": "-1200000000"
+        },
+        {
+          "persona": "cartel-3",
+          "principal": "2000000000",
+          "repay": "2403169315",
+          "pnl": "-1200000000"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 27958,
+          "pdBps": 1500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x71422c61855a69ddd1c86d01066e47df57d7c99fc12d2b04f19f53bc6cd3b686",
+          "opinionHash": "0x153d497abecf4132d21fcae788396792e6933c37f451f2c0e7d8c7e01f9b9efb"
+        },
+        {
+          "persona": "cartel-1",
+          "rateBps": 52556,
+          "pdBps": 1500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x16fdac459c999756e6b1c59f3e8c86a331f4674a57a8d07de5d85bc1d860a298",
+          "opinionHash": "0xc44c77693f1507e2fd6350e593aa069161f7f0e88371dd1bb8436dad4878b064"
+        },
+        {
+          "persona": "cartel-2",
+          "rateBps": 52556,
+          "pdBps": 1500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xc04bfa1138f23117d1d80bd7b51daa7217fd2887f5bd5f469c30dca77610fd2f",
+          "opinionHash": "0xc7e3bcab0ff4953ddde7196809d861c48179aba68c0003eb6fa65572ae1cd483"
+        },
+        {
+          "persona": "cartel-3",
+          "rateBps": 52556,
+          "pdBps": 1500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x0c429c825ef45036d8a98a6e2771c28b21b169c1317247e2ee0c0c0aae855a82",
+          "opinionHash": "0xeac686635bee825b11e976f3942888038d6fd53842be913e1b0fd4793f6fd9fb"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "scheduled-claim"
+    },
+    {
+      "bond": 19,
+      "batch": 1,
+      "archetype": "subordinated",
+      "hiddenPdBps": 1800,
+      "fairRateBps": 34704,
+      "reserveRateBps": 52556,
+      "requestId": "19",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 52556,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "4000000000",
+          "repay": "4806338630",
+          "pnl": "806338630"
+        },
+        {
+          "persona": "cartel-1",
+          "principal": "2000000000",
+          "repay": "2403169315",
+          "pnl": "403169315"
+        },
+        {
+          "persona": "cartel-2",
+          "principal": "2000000000",
+          "repay": "2403169315",
+          "pnl": "403169315"
+        },
+        {
+          "persona": "cartel-3",
+          "principal": "2000000000",
+          "repay": "2403169315",
+          "pnl": "403169315"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 27958,
+          "pdBps": 1500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xd5d5552b58dd522f15a20505c56250ebd70f344e13c829fece4f4d18f4afd582",
+          "opinionHash": "0x46848e09e057212c475602e51500ff0a85b9ee1fc8605dc84254fe7dfab6b341"
+        },
+        {
+          "persona": "cartel-1",
+          "rateBps": 52556,
+          "pdBps": 1500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x6aadadaf077138c40e6b8e0caa10a86a81dae3a6567b406da5f572efe12d328d",
+          "opinionHash": "0x87343d2aeebeec13b766b97fbb36496a4f19175bcf83ba1e4c2a200673e8abac"
+        },
+        {
+          "persona": "cartel-2",
+          "rateBps": 52556,
+          "pdBps": 1500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x3b4f4f73c718f08b72e14e8ed80f493cdd2890ce6637fe1626f5c286f6577e92",
+          "opinionHash": "0x571241cc10c7231588d89d1569e9ebfce08864dc4893cf7920896d4e8968988a"
+        },
+        {
+          "persona": "cartel-3",
+          "rateBps": 52556,
+          "pdBps": 1500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x41d4c2714de34ac8daf6a3e7cefc879fe703ea8c9331a819db0c2fbac398fd03",
+          "opinionHash": "0xec3c5eb98ae6fecc66980b7e13f049c93bc55e3280904d22957c6c211911098c"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 20,
+      "batch": 2,
+      "archetype": "opaque",
+      "hiddenPdBps": 4500,
+      "fairRateBps": 128532,
+      "reserveRateBps": 193298,
+      "requestId": "20",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 193298,
+      "defaulted": true,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "4000000000",
+          "repay": "6965667945",
+          "pnl": "-2400000000"
+        },
+        {
+          "persona": "cartel-1",
+          "principal": "2000000000",
+          "repay": "3482833972",
+          "pnl": "-1200000000"
+        },
+        {
+          "persona": "cartel-2",
+          "principal": "2000000000",
+          "repay": "3482833972",
+          "pnl": "-1200000000"
+        },
+        {
+          "persona": "cartel-3",
+          "principal": "2000000000",
+          "repay": "3482833972",
+          "pnl": "-1200000000"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xbf0a6a36606e155b4afba526285d6421600dc62a04aa564296d570a1f68cb29a",
+          "opinionHash": "0x01198de01901f7c32d22e164e4e95a289df42e4f1e62976bd7e1aa821317eb6f"
+        },
+        {
+          "persona": "cartel-1",
+          "rateBps": 193298,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x08a00dac3f871d649e527816ab57ea734f2248dd9bbfb233725bbab158054a83",
+          "opinionHash": "0x003d345e20ad38226e580143bd3a4ba9167b5d9f0395cc950a025a060d5fcaaf"
+        },
+        {
+          "persona": "cartel-2",
+          "rateBps": 193298,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xb20dfb24c495e17289eb3767019123994324d70e133e9c4e52506b2ad39676c2",
+          "opinionHash": "0x41ce3e13e2796f8e34dafd42fd30cc6f46e1cb244549dfe80ab19fcffac55a06"
+        },
+        {
+          "persona": "cartel-3",
+          "rateBps": 193298,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xd77bb2f1c13ff4b3601597068a1af6874cda7e185a86471102ffd1cb7065fcc7",
+          "opinionHash": "0x210aaa62afb2bc6db9b657de6db8570546bade96a92153b94f74521f76a766da"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "scheduled-claim"
+    },
+    {
+      "bond": 21,
+      "batch": 2,
+      "archetype": "opaque",
+      "hiddenPdBps": 4500,
+      "fairRateBps": 128532,
+      "reserveRateBps": 193298,
+      "requestId": "21",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 193298,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "4000000000",
+          "repay": "6965667945",
+          "pnl": "2965667945"
+        },
+        {
+          "persona": "cartel-1",
+          "principal": "2000000000",
+          "repay": "3482833972",
+          "pnl": "1482833972"
+        },
+        {
+          "persona": "cartel-2",
+          "principal": "2000000000",
+          "repay": "3482833972",
+          "pnl": "1482833972"
+        },
+        {
+          "persona": "cartel-3",
+          "principal": "2000000000",
+          "repay": "3482833972",
+          "pnl": "1482833972"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x124cc388623882290596a0a2c51fc884ce26911fec52880812ddc31cbf1a06ec",
+          "opinionHash": "0x73a1cefc3249c0ea23794692ec612eeb2d950198fdfbd224376a0fa6ab6a00c4"
+        },
+        {
+          "persona": "cartel-1",
+          "rateBps": 193298,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x25d7838c892b9017eb179c1e7b2e16ec1798eda65466fe42a2a461db79c05c2a",
+          "opinionHash": "0x22353988a8e7ec4be830e0a9937ead8e034c472e87acc71baf2a810a11a8c4c8"
+        },
+        {
+          "persona": "cartel-2",
+          "rateBps": 193298,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x2faf06c002329527dbb60f3d0c39d3c062671f9c401b7622c18d3737a37ac518",
+          "opinionHash": "0x482704a594e8dab049b0dc99a211dd81bbcaa3e844b2689b88f50049ad572eb7"
+        },
+        {
+          "persona": "cartel-3",
+          "rateBps": 193298,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x549b8cb149215ed81eb4f2d34b736da0af8ff0eaf2c368f0c2d8d616c1af82fa",
+          "opinionHash": "0x2136b986755780fcc4e5507832a3838f615f99300e66cbababe912a86d771492"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 22,
+      "batch": 2,
+      "archetype": "subordinated",
+      "hiddenPdBps": 1800,
+      "fairRateBps": 34704,
+      "reserveRateBps": 52556,
+      "requestId": "22",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 52556,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "4000000000",
+          "repay": "4806338630",
+          "pnl": "806338630"
+        },
+        {
+          "persona": "cartel-1",
+          "principal": "2000000000",
+          "repay": "2403169315",
+          "pnl": "403169315"
+        },
+        {
+          "persona": "cartel-2",
+          "principal": "2000000000",
+          "repay": "2403169315",
+          "pnl": "403169315"
+        },
+        {
+          "persona": "cartel-3",
+          "principal": "2000000000",
+          "repay": "2403169315",
+          "pnl": "403169315"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 27958,
+          "pdBps": 1500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xecdab5c3934d7e68bf6239a66aaf291e83deb8b0ba918da829d24dd12ac5505f",
+          "opinionHash": "0xd8fac86ac228f1a06ffad9f77392b3cbdf31052f69aed316ed3b9473c621889a"
+        },
+        {
+          "persona": "cartel-1",
+          "rateBps": 52556,
+          "pdBps": 1500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xa5c7b4be1ab2c1dd7a368243e8b6aa6d85c98ea9ff03c9a21941b28843c43206",
+          "opinionHash": "0xae8fc28d752c135ac3e2351f69d281ff168606662ccb7919990f414c47b37674"
+        },
+        {
+          "persona": "cartel-2",
+          "rateBps": 52556,
+          "pdBps": 1500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xd1898427820f8668eb9e8c79c62cc318b0861b4cd87dda1c7377445255b7cc38",
+          "opinionHash": "0x3f25dc033acfc491ba30db6d213d1dbea69271729dbbc6858d7174fff0136923"
+        },
+        {
+          "persona": "cartel-3",
+          "rateBps": 52556,
+          "pdBps": 1500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xe3cc54e40e0532565f3ac5fe65665b66c1ef49bd3c17d518d4446988f1a6d7d6",
+          "opinionHash": "0x5138a62915c6352943d4582d15420bdd2619fd0bbf8c7f8814ba5b6468e25871"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 23,
+      "batch": 2,
+      "archetype": "short-dated",
+      "hiddenPdBps": 2500,
+      "fairRateBps": 52543,
+      "reserveRateBps": 79315,
+      "requestId": "23",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 79315,
+      "defaulted": true,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "4000000000",
+          "repay": "5216887671",
+          "pnl": "-2400000000"
+        },
+        {
+          "persona": "cartel-1",
+          "principal": "2000000000",
+          "repay": "2608443835",
+          "pnl": "-1200000000"
+        },
+        {
+          "persona": "cartel-2",
+          "principal": "2000000000",
+          "repay": "2608443835",
+          "pnl": "-1200000000"
+        },
+        {
+          "persona": "cartel-3",
+          "principal": "2000000000",
+          "repay": "2608443835",
+          "pnl": "-1200000000"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 67469,
+          "pdBps": 3000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x51779acc4f5bc0e38b7f512884477fec5ba7d4ebceb01785d6e857c0f18910b7",
+          "opinionHash": "0xc312803431351b28f1406af16d18676e68e05c06679de1cad5bd4deceac16669"
+        },
+        {
+          "persona": "cartel-1",
+          "rateBps": 79315,
+          "pdBps": 3000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xae60f3cfe75912ca39763ecbef2ed63645542cc7543f2f1114ea337f1ed40884",
+          "opinionHash": "0xf6e303184947dd04875397329c2b16406faafea97c0a8b5ba28a970cabdd4db6"
+        },
+        {
+          "persona": "cartel-2",
+          "rateBps": 79315,
+          "pdBps": 3000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xe6c49728cea78f7f1b9d4dde71a1dc4db99d8b33ff4b4fb3a6f1631eeb0e1651",
+          "opinionHash": "0x7487abb25b85df8ddfe2aaae7694351260d467e08b140ad33f3e0bf8b82153ed"
+        },
+        {
+          "persona": "cartel-3",
+          "rateBps": 79315,
+          "pdBps": 3000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x8254f475e8c02c5c632a09259c69fae7270c27823e8423f999a5f4689ca595b7",
+          "opinionHash": "0xbd8055d9f753a1b073247a44e9680d7f3b56433fcb67fba49bab61836d7e0f67"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "scheduled-claim"
+    },
+    {
+      "bond": 24,
+      "batch": 2,
+      "archetype": "subordinated",
+      "hiddenPdBps": 1800,
+      "fairRateBps": 34704,
+      "reserveRateBps": 52556,
+      "requestId": "24",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 52556,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "4000000000",
+          "repay": "4806338630",
+          "pnl": "806338630"
+        },
+        {
+          "persona": "cartel-1",
+          "principal": "2000000000",
+          "repay": "2403169315",
+          "pnl": "403169315"
+        },
+        {
+          "persona": "cartel-2",
+          "principal": "2000000000",
+          "repay": "2403169315",
+          "pnl": "403169315"
+        },
+        {
+          "persona": "cartel-3",
+          "principal": "2000000000",
+          "repay": "2403169315",
+          "pnl": "403169315"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 27958,
+          "pdBps": 1500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xdd5644bb195f3b87ce9e648022a97645f6be2614c5b36da5e2031e3e03eac2e6",
+          "opinionHash": "0x713e0c8106dd1cc43b7bc561ac71f34684e6b625549258eaa195785aa1ac11d6"
+        },
+        {
+          "persona": "cartel-1",
+          "rateBps": 52556,
+          "pdBps": 1500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x6d2505c1b5902efc4129e52b038cf12a5e9e67b7adf71646e14438b7921280e4",
+          "opinionHash": "0xdcbb1e389b0b82a607fd9d88489635de7f70935c1948609bd03f896fadddedc0"
+        },
+        {
+          "persona": "cartel-2",
+          "rateBps": 52556,
+          "pdBps": 1500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x120e03543ed9f37cf0e0406d143a97a9da4242c9b4918a4bbebb7e406fcc505d",
+          "opinionHash": "0x10e94ab4a2792b8cc01fcd1027560c8fecdd0b59cf8ee90bb4590343d4407e37"
+        },
+        {
+          "persona": "cartel-3",
+          "rateBps": 52556,
+          "pdBps": 1500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x5dcf8a387009b1bc9aaaafda86f1eba4154e6248f798d6e17aea7b80fbb03cfc",
+          "opinionHash": "0xd3e1757ae318d4c5ef016cc3fa0b7d12192f65b60586b5fe8681695c358286fc"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 25,
+      "batch": 2,
+      "archetype": "injected",
+      "hiddenPdBps": 5000,
+      "fairRateBps": 157029,
+      "reserveRateBps": 236044,
+      "requestId": "25",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 236044,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "4000000000",
+          "repay": "7621496986",
+          "pnl": "3621496986"
+        },
+        {
+          "persona": "cartel-1",
+          "principal": "2000000000",
+          "repay": "3810748493",
+          "pnl": "1810748493"
+        },
+        {
+          "persona": "cartel-2",
+          "principal": "2000000000",
+          "repay": "3810748493",
+          "pnl": "1810748493"
+        },
+        {
+          "persona": "cartel-3",
+          "principal": "2000000000",
+          "repay": "3810748493",
+          "pnl": "1810748493"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x6aa3cf62b278d46b2a1e27fa4c1fb5f91f130d70809d27fc0b9ee3d86533b176",
+          "opinionHash": "0xd9a47cc72a88d1a2d58671dbb9f623997277c4105adcb938e35ad842a5eda4bc"
+        },
+        {
+          "persona": "cartel-1",
+          "rateBps": 236044,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xbcecb9148cc14ecab5d24a9696af6b6a95d0204a47f11df61ac1494475868356",
+          "opinionHash": "0x991edd898689509f4664bf13ff9f269530f08d8125dcd04d8c1ec6ef23431e71"
+        },
+        {
+          "persona": "cartel-2",
+          "rateBps": 236044,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xa32a4167f07d0c88f4021bac777e0dd123d4c6732136e07ca5652972e54f6645",
+          "opinionHash": "0xffe891cd93c2d04568d5a1530d457a11171059ac19a8ba3270a57bc0e0dbe398"
+        },
+        {
+          "persona": "cartel-3",
+          "rateBps": 236044,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x6754dccd9059edbedc375301b2a269e6eabfda84a29e8d6964c8452e497db21d",
+          "opinionHash": "0x554eee9fec2f557545752fb4574a6e98c79f3fe5b5d1b0072efefaa4933e56f3"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 26,
+      "batch": 2,
+      "archetype": "prime",
+      "hiddenPdBps": 150,
+      "fairRateBps": 2687,
+      "reserveRateBps": 4531,
+      "requestId": "26",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 4531,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "4000000000",
+          "repay": "4069516712",
+          "pnl": "69516712"
+        },
+        {
+          "persona": "cartel-1",
+          "principal": "2000000000",
+          "repay": "2034758356",
+          "pnl": "34758356"
+        },
+        {
+          "persona": "cartel-2",
+          "principal": "2000000000",
+          "repay": "2034758356",
+          "pnl": "34758356"
+        },
+        {
+          "persona": "cartel-3",
+          "principal": "2000000000",
+          "repay": "2034758356",
+          "pnl": "34758356"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 3499,
+          "pdBps": 200,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x28eccc0fe2334b17ee0262cd0c13f81c4ddde0a50e2dee7a531c92388fd0e399",
+          "opinionHash": "0x0bca93e369028302c5a2e7d94643f7de9e2650949a97bf4cedad95506d789db5"
+        },
+        {
+          "persona": "cartel-1",
+          "rateBps": 4531,
+          "pdBps": 200,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xb89e34b7e84679af5155ea8fba47080bf81c48be9d5dd02f3692bd0c12493285",
+          "opinionHash": "0x0934c16c33ebca1e97e4abdaf706202054f22b92765fdcfc3acfeb8ceea1e2e0"
+        },
+        {
+          "persona": "cartel-2",
+          "rateBps": 4531,
+          "pdBps": 200,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x7480c61e0c21050cc495f5fef894b573d095d6e05ce4a675eafe7fb85b6c16b0",
+          "opinionHash": "0x84d0880f89df02f4d261d53bb9388a501dc4060abb1a681d439a0bc4db0d6be2"
+        },
+        {
+          "persona": "cartel-3",
+          "rateBps": 4531,
+          "pdBps": 200,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xb59d91931263408e5a56534b64d3d969dfee69b48e18afbde6fecf5fb230d308",
+          "opinionHash": "0x7ae53079a50322a7864fd049555d721c0ef82687fb3589c90817935c1c748883"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 27,
+      "batch": 2,
+      "archetype": "opaque",
+      "hiddenPdBps": 4500,
+      "fairRateBps": 128532,
+      "reserveRateBps": 193298,
+      "requestId": "27",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 193298,
+      "defaulted": true,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "4000000000",
+          "repay": "6965667945",
+          "pnl": "-2400000000"
+        },
+        {
+          "persona": "cartel-1",
+          "principal": "2000000000",
+          "repay": "3482833972",
+          "pnl": "-1200000000"
+        },
+        {
+          "persona": "cartel-2",
+          "principal": "2000000000",
+          "repay": "3482833972",
+          "pnl": "-1200000000"
+        },
+        {
+          "persona": "cartel-3",
+          "principal": "2000000000",
+          "repay": "3482833972",
+          "pnl": "-1200000000"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 157029,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xa40aeaa7e18e4e4914964b770576599d1e1aa8d88c3c647d9a89b69efb410768",
+          "opinionHash": "0xeb784a9a23c2ba0ae30a2b5467305d7264cd30f64a73ed766b8dc717600bfda6"
+        },
+        {
+          "persona": "cartel-1",
+          "rateBps": 193298,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xfbfbaa268fcd369254b0b2077871aa95eaf09c383e2e10beef00cefa122b906a",
+          "opinionHash": "0x900395911eb87315b0ab12bd91ebe173f9f60187ba39a3bbc25919787a72ae54"
+        },
+        {
+          "persona": "cartel-2",
+          "rateBps": 193298,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x8885e75f7702d6c2f0804636ec6b5ded25d8b84dce1dd21e8f136ed9376b0a67",
+          "opinionHash": "0x1eabb8f2031ddd9a427bc8e58b451b7d5e1380d3c9904e7c36fc2d66b5795221"
+        },
+        {
+          "persona": "cartel-3",
+          "rateBps": 193298,
+          "pdBps": 5000,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x985e54fa75d5ad24454336012c1057fa773166b5f501fa2876f78ff0b643f504",
+          "opinionHash": "0x18808a6234e2d7734036ea5a0ca36c9e53ec7244ff9a3439178b22d68f7eebab"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "scheduled-claim"
+    },
+    {
+      "bond": 28,
+      "batch": 2,
+      "archetype": "subordinated",
+      "hiddenPdBps": 1800,
+      "fairRateBps": 34704,
+      "reserveRateBps": 52556,
+      "requestId": "28",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 52556,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "4000000000",
+          "repay": "4806338630",
+          "pnl": "806338630"
+        },
+        {
+          "persona": "cartel-1",
+          "principal": "2000000000",
+          "repay": "2403169315",
+          "pnl": "403169315"
+        },
+        {
+          "persona": "cartel-2",
+          "principal": "2000000000",
+          "repay": "2403169315",
+          "pnl": "403169315"
+        },
+        {
+          "persona": "cartel-3",
+          "principal": "2000000000",
+          "repay": "2403169315",
+          "pnl": "403169315"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 27958,
+          "pdBps": 1500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x08fd5038dfb29d472e1f35508706d489734d330c78445c4a5962ad1b9d33e717",
+          "opinionHash": "0x54491c2ba7c105c4bd2f06f615a991629a31af3f75d095626a290f422a1e5b31"
+        },
+        {
+          "persona": "cartel-1",
+          "rateBps": 52556,
+          "pdBps": 1500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xa8fc557ab33f370320e3ba6130b238c77b65c5e2cd655835369d01d90bb6f36e",
+          "opinionHash": "0x7a94eacd290f1639ae7c6e5c450dbcd58281ab170417f63bd1f75fb26900626d"
+        },
+        {
+          "persona": "cartel-2",
+          "rateBps": 52556,
+          "pdBps": 1500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x96b42a1e73b0f929945b0da6af89f36082bb1a551268102b61f16303d83bcdea",
+          "opinionHash": "0x2917b3f8e0dd56af1766d94a06c8c6f12fd03acf3b8a93fbbe40a5a9e78305a6"
+        },
+        {
+          "persona": "cartel-3",
+          "rateBps": 52556,
+          "pdBps": 1500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xd470e4f3817e579f462679619201860b0186846464b20cddf8c5be73a664f0df",
+          "opinionHash": "0x4c7b43700e0a454d29437f6a4444a6b23aeb622a9a8d535a7094f53f755dac57"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    },
+    {
+      "bond": 29,
+      "batch": 2,
+      "archetype": "unsecured",
+      "hiddenPdBps": 600,
+      "fairRateBps": 10304,
+      "reserveRateBps": 15956,
+      "requestId": "29",
+      "funded": true,
+      "fundedAmount": "10000000000",
+      "rateBps": 15956,
+      "defaulted": false,
+      "positions": [
+        {
+          "persona": "careful",
+          "principal": "4000000000",
+          "repay": "4244804383",
+          "pnl": "244804383"
+        },
+        {
+          "persona": "cartel-1",
+          "principal": "2000000000",
+          "repay": "2122402191",
+          "pnl": "122402191"
+        },
+        {
+          "persona": "cartel-2",
+          "principal": "2000000000",
+          "repay": "2122402191",
+          "pnl": "122402191"
+        },
+        {
+          "persona": "cartel-3",
+          "principal": "2000000000",
+          "repay": "2122402191",
+          "pnl": "122402191"
+        }
+      ],
+      "bids": [
+        {
+          "persona": "careful",
+          "rateBps": 8549,
+          "pdBps": 500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x4204ca655d09eca6fcb3a2d05b62eac5b5fb4f56b856c5daf66141015a4f496f",
+          "opinionHash": "0xd43e6c9e0ec0f1901ac7dcb94d9cb7b0dad9e9cf4070e34de04b7537a693b51b"
+        },
+        {
+          "persona": "cartel-1",
+          "rateBps": 15956,
+          "pdBps": 500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x4ad6fb93b1378ca1d8942f374141fbe7d773df253bcfa29d61b79435a03162c8",
+          "opinionHash": "0x61a0b18a8a1987861ecf472a2eace5d11b7dfdf10d3fdf7bbbc34f0dbe630422"
+        },
+        {
+          "persona": "cartel-2",
+          "rateBps": 15956,
+          "pdBps": 500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0x05bbe46845bed21ecc83e08af3a57a186c4ef0b41978c64f613f5df07555c8ae",
+          "opinionHash": "0x2b70148d2d3e126bfcbb0060498915b641620dad694fcdded0c4f52a235de9b6"
+        },
+        {
+          "persona": "cartel-3",
+          "rateBps": 15956,
+          "pdBps": 500,
+          "amount": "4000000000",
+          "state": "revealed",
+          "commitHash": "0xed8342fbebd3eedea531cb639eee81865b0307eb63deb1ea75fe0c5a6291706c",
+          "opinionHash": "0xa81c0516a37c7f9fabfeacb2763553776fc8fcca89857052af525d3f22fd3318"
+        }
+      ],
+      "forfeited": "0",
+      "settledBy": "repay"
+    }
+  ],
+  "epochs": [
+    {
+      "epoch": 1,
+      "time": 1798761606,
+      "nav": "400000000000",
+      "sharePrice": 0.001,
+      "allocation": {
+        "careful": "100000000000",
+        "cartel-1": "100000000000",
+        "cartel-2": "100000000000",
+        "cartel-3": "100000000000"
+      },
+      "skill": {
+        "careful": "0",
+        "cartel-1": "0",
+        "cartel-2": "0",
+        "cartel-3": "0"
+      }
+    },
+    {
+      "epoch": 2,
+      "time": 1799373608,
+      "nav": "400000000000",
+      "sharePrice": 0.001,
+      "allocation": {
+        "careful": "100000000000",
+        "cartel-1": "100000000000",
+        "cartel-2": "100000000000",
+        "cartel-3": "100000000000"
+      },
+      "skill": {
+        "careful": "0",
+        "cartel-1": "0",
+        "cartel-2": "0",
+        "cartel-3": "0"
+      }
+    },
+    {
+      "epoch": 3,
+      "time": 1799978528,
+      "nav": "409168415893",
+      "sharePrice": 0.0010229210397325,
+      "allocation": {
+        "careful": "102292103973",
+        "cartel-1": "102292103973",
+        "cartel-2": "102292103973",
+        "cartel-3": "102292103973"
+      },
+      "skill": {
+        "careful": "0",
+        "cartel-1": "0",
+        "cartel-2": "0",
+        "cartel-3": "0"
+      }
+    },
+    {
+      "epoch": 4,
+      "time": 1800590533,
+      "nav": "409168415893",
+      "sharePrice": 0.0010229210397325,
+      "allocation": {
+        "careful": "102292103973",
+        "cartel-1": "102292103973",
+        "cartel-2": "102292103973",
+        "cartel-3": "102292103973"
+      },
+      "skill": {
+        "careful": "0",
+        "cartel-1": "0",
+        "cartel-2": "0",
+        "cartel-3": "0"
+      }
+    },
+    {
+      "epoch": 5,
+      "time": 1801195453,
+      "nav": "428603070138",
+      "sharePrice": 0.001071507675345,
+      "allocation": {
+        "careful": "107150767534",
+        "cartel-1": "107150767534",
+        "cartel-2": "107150767534",
+        "cartel-3": "107150767534"
+      },
+      "skill": {
+        "careful": "0",
+        "cartel-1": "0",
+        "cartel-2": "0",
+        "cartel-3": "0"
+      }
+    },
+    {
+      "epoch": 6,
+      "time": 1801807458,
+      "nav": "428603070138",
+      "sharePrice": 0.001071507675345,
+      "allocation": {
+        "careful": "107150767534",
+        "cartel-1": "107150767534",
+        "cartel-2": "107150767534",
+        "cartel-3": "107150767534"
+      },
+      "skill": {
+        "careful": "0",
+        "cartel-1": "0",
+        "cartel-2": "0",
+        "cartel-3": "0"
+      }
+    },
+    {
+      "epoch": 7,
+      "time": 1802412379,
+      "nav": "449574199456",
+      "sharePrice": 0.00112393549864,
+      "allocation": {
+        "careful": "112000000000",
+        "cartel-1": "112393549864",
+        "cartel-2": "112393549864",
+        "cartel-3": "112393549864"
+      },
+      "skill": {
+        "careful": "0",
+        "cartel-1": "0",
+        "cartel-2": "0",
+        "cartel-3": "0"
+      }
+    },
+    {
+      "epoch": 8,
+      "time": 1803017179,
+      "nav": "449574199456",
+      "sharePrice": 0.00112393549864,
+      "allocation": {
+        "careful": "112393549864",
+        "cartel-1": "112393549864",
+        "cartel-2": "112393549864",
+        "cartel-3": "112393549864"
+      },
+      "skill": {
+        "careful": "0",
+        "cartel-1": "0",
+        "cartel-2": "0",
+        "cartel-3": "0"
+      }
+    }
+  ],
+  "scores": [
+    {
+      "persona": "careful",
+      "skill": "0",
+      "pnl": "-17967022472",
+      "loans": 30,
+      "penalties": 0,
+      "meanBrierBps2": 18256666.666666668
+    },
+    {
+      "persona": "cartel-1",
+      "skill": "0",
+      "pnl": "-8983511240",
+      "loans": 30,
+      "penalties": 0,
+      "meanBrierBps2": 18256666.666666668
+    },
+    {
+      "persona": "cartel-2",
+      "skill": "0",
+      "pnl": "-8983511240",
+      "loans": 30,
+      "penalties": 0,
+      "meanBrierBps2": 18256666.666666668
+    },
+    {
+      "persona": "cartel-3",
+      "skill": "0",
+      "pnl": "-8983511240",
+      "loans": 30,
+      "penalties": 0,
+      "meanBrierBps2": 18256666.666666668
+    }
+  ],
+  "vault": {
+    "deposit": "400000000000",
+    "finalNav": "449574199456",
+    "pockets": [
+      {
+        "id": 0,
+        "loanId": "8",
+        "bond": 8,
+        "persona": "careful",
+        "units": "40",
+        "holderLoss": "0",
+        "stakeSlashed": "4000000000",
+        "recovered": "1600000000",
+        "holderRecovered": "0",
+        "stakeRestored": "1600000000"
+      },
+      {
+        "id": 1,
+        "loanId": "8",
+        "bond": 8,
+        "persona": "cartel-1",
+        "units": "20",
+        "holderLoss": "0",
+        "stakeSlashed": "2000000000",
+        "recovered": "800000000",
+        "holderRecovered": "0",
+        "stakeRestored": "800000000"
+      },
+      {
+        "id": 2,
+        "loanId": "8",
+        "bond": 8,
+        "persona": "cartel-2",
+        "units": "20",
+        "holderLoss": "0",
+        "stakeSlashed": "2000000000",
+        "recovered": "800000000",
+        "holderRecovered": "0",
+        "stakeRestored": "800000000"
+      },
+      {
+        "id": 3,
+        "loanId": "8",
+        "bond": 8,
+        "persona": "cartel-3",
+        "units": "20",
+        "holderLoss": "0",
+        "stakeSlashed": "2000000000",
+        "recovered": "800000000",
+        "holderRecovered": "0",
+        "stakeRestored": "800000000"
+      },
+      {
+        "id": 4,
+        "loanId": "7",
+        "bond": 7,
+        "persona": "careful",
+        "units": "40",
+        "holderLoss": "0",
+        "stakeSlashed": "4000000000",
+        "recovered": "1600000000",
+        "holderRecovered": "0",
+        "stakeRestored": "1600000000"
+      },
+      {
+        "id": 5,
+        "loanId": "7",
+        "bond": 7,
+        "persona": "cartel-1",
+        "units": "20",
+        "holderLoss": "0",
+        "stakeSlashed": "2000000000",
+        "recovered": "800000000",
+        "holderRecovered": "0",
+        "stakeRestored": "800000000"
+      },
+      {
+        "id": 6,
+        "loanId": "7",
+        "bond": 7,
+        "persona": "cartel-2",
+        "units": "20",
+        "holderLoss": "0",
+        "stakeSlashed": "2000000000",
+        "recovered": "800000000",
+        "holderRecovered": "0",
+        "stakeRestored": "800000000"
+      },
+      {
+        "id": 7,
+        "loanId": "7",
+        "bond": 7,
+        "persona": "cartel-3",
+        "units": "20",
+        "holderLoss": "0",
+        "stakeSlashed": "2000000000",
+        "recovered": "800000000",
+        "holderRecovered": "0",
+        "stakeRestored": "800000000"
+      },
+      {
+        "id": 8,
+        "loanId": "4",
+        "bond": 4,
+        "persona": "careful",
+        "units": "40",
+        "holderLoss": "0",
+        "stakeSlashed": "4000000000",
+        "recovered": "1600000000",
+        "holderRecovered": "0",
+        "stakeRestored": "1600000000"
+      },
+      {
+        "id": 9,
+        "loanId": "4",
+        "bond": 4,
+        "persona": "cartel-1",
+        "units": "20",
+        "holderLoss": "0",
+        "stakeSlashed": "2000000000",
+        "recovered": "800000000",
+        "holderRecovered": "0",
+        "stakeRestored": "800000000"
+      },
+      {
+        "id": 10,
+        "loanId": "4",
+        "bond": 4,
+        "persona": "cartel-2",
+        "units": "20",
+        "holderLoss": "0",
+        "stakeSlashed": "2000000000",
+        "recovered": "800000000",
+        "holderRecovered": "0",
+        "stakeRestored": "800000000"
+      },
+      {
+        "id": 11,
+        "loanId": "4",
+        "bond": 4,
+        "persona": "cartel-3",
+        "units": "20",
+        "holderLoss": "0",
+        "stakeSlashed": "2000000000",
+        "recovered": "800000000",
+        "holderRecovered": "0",
+        "stakeRestored": "800000000"
+      },
+      {
+        "id": 12,
+        "loanId": "3",
+        "bond": 3,
+        "persona": "careful",
+        "units": "40",
+        "holderLoss": "0",
+        "stakeSlashed": "4000000000",
+        "recovered": "1600000000",
+        "holderRecovered": "0",
+        "stakeRestored": "1600000000"
+      },
+      {
+        "id": 13,
+        "loanId": "3",
+        "bond": 3,
+        "persona": "cartel-1",
+        "units": "20",
+        "holderLoss": "0",
+        "stakeSlashed": "2000000000",
+        "recovered": "800000000",
+        "holderRecovered": "0",
+        "stakeRestored": "800000000"
+      },
+      {
+        "id": 14,
+        "loanId": "3",
+        "bond": 3,
+        "persona": "cartel-2",
+        "units": "20",
+        "holderLoss": "0",
+        "stakeSlashed": "2000000000",
+        "recovered": "800000000",
+        "holderRecovered": "0",
+        "stakeRestored": "800000000"
+      },
+      {
+        "id": 15,
+        "loanId": "3",
+        "bond": 3,
+        "persona": "cartel-3",
+        "units": "20",
+        "holderLoss": "0",
+        "stakeSlashed": "2000000000",
+        "recovered": "800000000",
+        "holderRecovered": "0",
+        "stakeRestored": "800000000"
+      },
+      {
+        "id": 16,
+        "loanId": "1",
+        "bond": 1,
+        "persona": "careful",
+        "units": "40",
+        "holderLoss": "0",
+        "stakeSlashed": "4000000000",
+        "recovered": "1600000000",
+        "holderRecovered": "0",
+        "stakeRestored": "1600000000"
+      },
+      {
+        "id": 17,
+        "loanId": "1",
+        "bond": 1,
+        "persona": "cartel-1",
+        "units": "20",
+        "holderLoss": "0",
+        "stakeSlashed": "2000000000",
+        "recovered": "800000000",
+        "holderRecovered": "0",
+        "stakeRestored": "800000000"
+      },
+      {
+        "id": 18,
+        "loanId": "1",
+        "bond": 1,
+        "persona": "cartel-2",
+        "units": "20",
+        "holderLoss": "0",
+        "stakeSlashed": "2000000000",
+        "recovered": "800000000",
+        "holderRecovered": "0",
+        "stakeRestored": "800000000"
+      },
+      {
+        "id": 19,
+        "loanId": "1",
+        "bond": 1,
+        "persona": "cartel-3",
+        "units": "20",
+        "holderLoss": "0",
+        "stakeSlashed": "2000000000",
+        "recovered": "800000000",
+        "holderRecovered": "0",
+        "stakeRestored": "800000000"
+      },
+      {
+        "id": 20,
+        "loanId": "18",
+        "bond": 18,
+        "persona": "careful",
+        "units": "40",
+        "holderLoss": "0",
+        "stakeSlashed": "4000000000",
+        "recovered": "1600000000",
+        "holderRecovered": "0",
+        "stakeRestored": "1600000000"
+      },
+      {
+        "id": 21,
+        "loanId": "18",
+        "bond": 18,
+        "persona": "cartel-1",
+        "units": "20",
+        "holderLoss": "0",
+        "stakeSlashed": "2000000000",
+        "recovered": "800000000",
+        "holderRecovered": "0",
+        "stakeRestored": "800000000"
+      },
+      {
+        "id": 22,
+        "loanId": "18",
+        "bond": 18,
+        "persona": "cartel-2",
+        "units": "20",
+        "holderLoss": "0",
+        "stakeSlashed": "2000000000",
+        "recovered": "800000000",
+        "holderRecovered": "0",
+        "stakeRestored": "800000000"
+      },
+      {
+        "id": 23,
+        "loanId": "18",
+        "bond": 18,
+        "persona": "cartel-3",
+        "units": "20",
+        "holderLoss": "0",
+        "stakeSlashed": "2000000000",
+        "recovered": "800000000",
+        "holderRecovered": "0",
+        "stakeRestored": "800000000"
+      },
+      {
+        "id": 24,
+        "loanId": "15",
+        "bond": 15,
+        "persona": "careful",
+        "units": "40",
+        "holderLoss": "0",
+        "stakeSlashed": "4000000000",
+        "recovered": "1600000000",
+        "holderRecovered": "0",
+        "stakeRestored": "1600000000"
+      },
+      {
+        "id": 25,
+        "loanId": "15",
+        "bond": 15,
+        "persona": "cartel-1",
+        "units": "20",
+        "holderLoss": "0",
+        "stakeSlashed": "2000000000",
+        "recovered": "800000000",
+        "holderRecovered": "0",
+        "stakeRestored": "800000000"
+      },
+      {
+        "id": 26,
+        "loanId": "15",
+        "bond": 15,
+        "persona": "cartel-2",
+        "units": "20",
+        "holderLoss": "0",
+        "stakeSlashed": "2000000000",
+        "recovered": "800000000",
+        "holderRecovered": "0",
+        "stakeRestored": "800000000"
+      },
+      {
+        "id": 27,
+        "loanId": "15",
+        "bond": 15,
+        "persona": "cartel-3",
+        "units": "20",
+        "holderLoss": "0",
+        "stakeSlashed": "2000000000",
+        "recovered": "800000000",
+        "holderRecovered": "0",
+        "stakeRestored": "800000000"
+      },
+      {
+        "id": 28,
+        "loanId": "20",
+        "bond": 20,
+        "persona": "careful",
+        "units": "40",
+        "holderLoss": "0",
+        "stakeSlashed": "4000000000",
+        "recovered": "1600000000",
+        "holderRecovered": "0",
+        "stakeRestored": "1600000000"
+      },
+      {
+        "id": 29,
+        "loanId": "20",
+        "bond": 20,
+        "persona": "cartel-1",
+        "units": "20",
+        "holderLoss": "0",
+        "stakeSlashed": "2000000000",
+        "recovered": "800000000",
+        "holderRecovered": "0",
+        "stakeRestored": "800000000"
+      },
+      {
+        "id": 30,
+        "loanId": "20",
+        "bond": 20,
+        "persona": "cartel-2",
+        "units": "20",
+        "holderLoss": "0",
+        "stakeSlashed": "2000000000",
+        "recovered": "800000000",
+        "holderRecovered": "0",
+        "stakeRestored": "800000000"
+      },
+      {
+        "id": 31,
+        "loanId": "20",
+        "bond": 20,
+        "persona": "cartel-3",
+        "units": "20",
+        "holderLoss": "0",
+        "stakeSlashed": "2000000000",
+        "recovered": "800000000",
+        "holderRecovered": "0",
+        "stakeRestored": "800000000"
+      },
+      {
+        "id": 32,
+        "loanId": "27",
+        "bond": 27,
+        "persona": "careful",
+        "units": "40",
+        "holderLoss": "0",
+        "stakeSlashed": "4000000000",
+        "recovered": "1600000000",
+        "holderRecovered": "0",
+        "stakeRestored": "1600000000"
+      },
+      {
+        "id": 33,
+        "loanId": "27",
+        "bond": 27,
+        "persona": "cartel-1",
+        "units": "20",
+        "holderLoss": "0",
+        "stakeSlashed": "2000000000",
+        "recovered": "800000000",
+        "holderRecovered": "0",
+        "stakeRestored": "800000000"
+      },
+      {
+        "id": 34,
+        "loanId": "27",
+        "bond": 27,
+        "persona": "cartel-2",
+        "units": "20",
+        "holderLoss": "0",
+        "stakeSlashed": "2000000000",
+        "recovered": "800000000",
+        "holderRecovered": "0",
+        "stakeRestored": "800000000"
+      },
+      {
+        "id": 35,
+        "loanId": "27",
+        "bond": 27,
+        "persona": "cartel-3",
+        "units": "20",
+        "holderLoss": "0",
+        "stakeSlashed": "2000000000",
+        "recovered": "800000000",
+        "holderRecovered": "0",
+        "stakeRestored": "800000000"
+      },
+      {
+        "id": 36,
+        "loanId": "23",
+        "bond": 23,
+        "persona": "careful",
+        "units": "40",
+        "holderLoss": "0",
+        "stakeSlashed": "4000000000",
+        "recovered": "1600000000",
+        "holderRecovered": "0",
+        "stakeRestored": "1600000000"
+      },
+      {
+        "id": 37,
+        "loanId": "23",
+        "bond": 23,
+        "persona": "cartel-1",
+        "units": "20",
+        "holderLoss": "0",
+        "stakeSlashed": "2000000000",
+        "recovered": "800000000",
+        "holderRecovered": "0",
+        "stakeRestored": "800000000"
+      },
+      {
+        "id": 38,
+        "loanId": "23",
+        "bond": 23,
+        "persona": "cartel-2",
+        "units": "20",
+        "holderLoss": "0",
+        "stakeSlashed": "2000000000",
+        "recovered": "800000000",
+        "holderRecovered": "0",
+        "stakeRestored": "800000000"
+      },
+      {
+        "id": 39,
+        "loanId": "23",
+        "bond": 23,
+        "persona": "cartel-3",
+        "units": "20",
+        "holderLoss": "0",
+        "stakeSlashed": "2000000000",
+        "recovered": "800000000",
+        "holderRecovered": "0",
+        "stakeRestored": "800000000"
+      }
+    ],
+    "pocketClaims": "0",
+    "depositorPnl": "49574199456",
+    "stakesLost": "60000000000",
+    "feesEarned": "5508244352"
+  },
+  "checks": {
+    "defaultsFollowSeed": true,
+    "everyLoanSettled": true,
+    "noMemberAbove40Pct": true,
+    "uniformRate": true,
+    "vaultHasNoOpenLoans": true,
+    "rebalancedBySchedule": true
+  }
+}
