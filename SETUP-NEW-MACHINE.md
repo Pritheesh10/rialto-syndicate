@@ -1,6 +1,6 @@
 # Moving Rialto Syndicate to another machine
 
-This project has **no git history by design** (see CLAUDE.md, "Hard rule: no git"). You move it by copying the folder. This page lists what to copy, what to leave behind, and how to check that the copy works.
+For a new machine, clone the repository or copy the project folder. This page lists what to copy, what to leave behind, and how to check that the copy works.
 
 ## 1. What to copy
 
@@ -85,6 +85,6 @@ Local work (forge tests, the gym, all npm tests) needs **no accounts and no keys
 
 Put them in `.env` (template: `.env.example`) and nowhere else.
 
-## 6. Git, later
+## 6. Working with Git
 
-When you decide to publish, start git on the new machine. Check `.gitignore` first: it already excludes `.env`, `agent/data/`, `node_modules/` and the build output. Then regenerate `CHANGES.md` with `node tools/changes.mjs`.
+Before committing on a new machine, check `.gitignore` first: it already excludes `.env`, `agent/data/`, `node_modules/` and the build output. Then regenerate `CHANGES.md` with `node tools/changes.mjs`.

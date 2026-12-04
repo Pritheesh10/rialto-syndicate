@@ -40,7 +40,7 @@ Everything that can be built and tested on one laptop is done. What is missing i
 | **Live on Hedera testnet** | 20 | **0** | **Not started.** Needs funded testnet accounts. |
 | **Public repo, demo video, submission** | 10 | **2** | Video script written ([docs/08](docs/08-demo-and-submission.md)); nothing recorded or published. |
 
-Nothing has been deployed, and **there is no git history on purpose** (see section 7).
+Nothing had been deployed at handover. This repository reconstructs the handover in phases. Commit timestamps reflect the reconstruction.
 
 ---
 
@@ -141,7 +141,7 @@ Full instructions: [SETUP-NEW-MACHINE.md](SETUP-NEW-MACHINE.md). Short version:
    If a check fails, record it in PROGRESS.md and DEPLOYMENTS.md rather than hiding it. [docs/05-threat-model.md](docs/05-threat-model.md) lists the designed fallbacks (for example, anyone can call `rebalance()` by hand if the schedule doesn't fire).
 4. **Wire the UI to live data.** Today, setting the `NEXT_PUBLIC_*` addresses only switches the top bar to "live" and enables live offers on Notes; **the pages themselves still read the replay.** The chain-read functions already exist and are tested in `web/lib/syndicate/` (`market.ts`, `scorebook.ts`, `vault.ts`, `notes.ts`). The job is to use them in the page components when an address is configured, keeping the replay as the fallback.
 5. **Post the gym seed commitments to HCS** and rerun the gym, so anyone can re-derive the defaults ([docs/08](docs/08-demo-and-submission.md)).
-6. **Publish the code:** create a git repo and a public GitHub repo (see section 7 first). ETHGlobal needs the repo link.
+6. **Repository for submission:** use [Rialto Syndicate on GitHub](https://github.com/Pritheesh10/rialto-syndicate).
 7. **Record the demo video** (3:45 script in [docs/08](docs/08-demo-and-submission.md)), then **submit** on ETHGlobal. Fill the README's deployment table with the testnet links.
 
 ### B. Not code, but needed
@@ -160,7 +160,7 @@ Full instructions: [SETUP-NEW-MACHINE.md](SETUP-NEW-MACHINE.md). Short version:
 
 ## 7. Rules for whoever continues
 
-- **Git:** the project owner decided **no git and no GitHub until the app was built**, so there is no `.git` folder. Starting git and a public repo is now step A6. Before the first commit, check `.gitignore` (it already excludes `.env`, `node_modules/`, build output and `agent/data/`), then run `node tools/changes.mjs`.
+- **Git:** the first 35 commits reconstruct the handover by implementation phase. Keep credentials and local bid data out of Git. Use the upstream snapshot and CHANGES.md to review differences from Rialto.
 - **Never run `forge install`** (libraries are vendored in `lib/`). `forge init` only with `--no-git`. No git-URL npm dependencies.
 - **Secrets only in `.env`.** Never in code, chat, screenshots or commits.
 - **`SyndicateMarket` is 24,052 bytes; the limit is 24,576.** Any contract addition must stay under it (`via_ir` is off on purpose so Rialto's bytecode is unchanged).

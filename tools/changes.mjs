@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Writes CHANGES.md: every file of this project compared with Rialto as it was
 // at commit 61c80e4 (kept read-only in _base/rialto-61c80e4/). It stands in for
-// a git compare link, since this project keeps no git history (see CLAUDE.md).
+// a git compare link and uses the preserved upstream snapshot.
 //
 //   node tools/changes.mjs
 //
@@ -99,7 +99,7 @@ const md = [
   "",
   `Rialto Syndicate continues **Rialto** by Madhav Gupta (MIT): [${UPSTREAM.replace("https://", "")}](${UPSTREAM}).`,
   "This file compares every file here with Rialto at that commit, kept unmodified in `_base/rialto-61c80e4/`.",
-  "It replaces a git compare link, because this project keeps no git history.",
+  "It compares the workspace files directly with the upstream snapshot.",
   "",
   "| | files |",
   "|---|---|",

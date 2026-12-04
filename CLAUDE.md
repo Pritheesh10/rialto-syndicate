@@ -5,10 +5,10 @@ Continuity entry for ETHGlobal Agentic Markets (Hedera Continuity track; hacking
 - Docs: handover in `START-HERE.md`; start at `README.md`; `docs/01-09` run from basic to advanced; full report (v1.3) in `docs/reports/`; outreach messages in `docs/reference/outreach.md`.
 - Stack (inherited): Solidity 0.8.24, Foundry, TypeScript agent (`@hashgraph/sdk`, viem), Next.js 15 web. New: HTS precompile, HIP-1215 recurring schedule, ScheduleCreate/ScheduleSign DvP, Hedera Agent Kit plugin, x402 (Blocky402).
 
-## Hard rule: no git (user's decision, 4 Dec)
-- No `git init`, clone, commit, push or any GitHub action in this project, and no `.git` folder. The user decides about git/GitHub after the app is built.
+## Repository and vendored dependencies
+- Git history begins with a phased import of the 4 December handover, based on the upstream snapshot.
 - Rialto's source comes in as a downloaded ZIP of commit `61c80e4`, kept read-only in `_base/` as the "before" reference.
-- Avoid tools that use git under the hood: `forge init` only with `--no-git`, never `forge install` (vendor libraries from release archives instead), no git-URL npm dependencies.
+- Keep Solidity dependencies vendored. Avoid `forge install` (vendor libraries from release archives instead), no git-URL npm dependencies.
 
 ## Key decisions
 - Rialto's faults fixed: copycats win (opinion and amount public before the bid), the last bidder wins, the most optimistic agent sets the price, no scoring, a single lender per loan, lenders locked in.
