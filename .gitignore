@@ -14,3 +14,12 @@ node_modules/
 
 # TypeScript incremental build cache
 *.tsbuildinfo
+
+# Rialto Syndicate
+# Sealed-bid salts and x402 memos: private until reveal; copy them by hand with .env.
+agent/data/
+.rialto-bids.json
+# Gym scratch output (the committed results are gym/results/*.json, *.csv, RESULTS.md).
+gym/results/quick/
+gym/results-run.log
+.next/
