@@ -27,6 +27,7 @@ export interface SyndicateOpinion {
   /** keccak256 of the full memo sold over x402, or zero if there is none. */
   memoHash: Hex;
   persona: string;
+  model?: string;
 }
 
 /** Sorted keys, so the same content always gives the same bytes. */

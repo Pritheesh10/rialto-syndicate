@@ -7,6 +7,7 @@ import { readDocument, type Chain } from "./chain.js";
 import { HcsPublisher, LocalPublisher, type Publisher } from "./hcs.js";
 import { ClaudeReasoner } from "./claude.js";
 import { GeminiReasoner } from "./gemini.js";
+import { LocalReasoner } from "./local-reasoner.js";
 import { personaByName, type Persona } from "./personas/index.js";
 import { ModelCarefulPersona } from "./personas/llm.js";
 import { CommitStore } from "./syndicate/commitStore.js";
@@ -52,14 +53,22 @@ function client(): SynClient {
 
 function persona(): Persona {
   const name = process.env.PERSONA ?? "careful";
+  if (name === "careful" && config.localModelUrl) {
+    log("persona: careful, reading with local model", config.localModel);
+    return new ModelCarefulPersona(
+      new LocalReasoner(config.localModelUrl, config.localModel, config.reasonerTimeoutMs),
+      config.localModel,
+    );
+  }
   if (name === "careful" && config.anthropicApiKey) {
     log("persona: careful, reading with Claude", config.model);
-    return new ModelCarefulPersona(new ClaudeReasoner({ apiKey: config.anthropicApiKey, model: config.model, timeoutMs: config.reasonerTimeoutMs }));
+    return new ModelCarefulPersona(new ClaudeReasoner({ apiKey: config.anthropicApiKey, model: config.model, timeoutMs: config.reasonerTimeoutMs }), config.model);
   }
   if (name === "careful" && config.googleApiKey) {
     log("persona: careful, reading with Gemini", config.googleModel);
     return new ModelCarefulPersona(
       new GeminiReasoner({ apiKey: config.googleApiKey, model: config.googleModel, timeoutMs: config.reasonerTimeoutMs, maxTokens: config.googleMaxTokens }),
+      config.googleModel,
     );
   }
   log(`persona: ${name} (rule-based reader; set ANTHROPIC_API_KEY for a model)`);
@@ -102,6 +111,10 @@ export async function tick(c: SynClient, store: CommitStore, p: Persona, pub: Pu
       };
       const a = await p.assess(fetched.text, ctx, { history });
       if (!a) continue;
+      if (p.name === "careful" && config.localModelUrl && !a.model) {
+        log(`#${id} skip: local model did not produce a usable forecast`);
+        continue;
+      }
       if (a.rateBps > r.reserveRateBps) {
         log(`#${id} skip: my rate ${a.rateBps}bps is above the borrower's reserve ${r.reserveRateBps}bps`);
         continue;

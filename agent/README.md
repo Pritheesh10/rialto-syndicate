@@ -54,3 +54,23 @@ npm install
 npm test
 npm start
 ```
+
+## Run the careful agent with a local model
+
+Start llama.cpp with a Qwen2.5 Instruct checkpoint and bind it to loopback:
+
+```text
+llama-server -hf Qwen/Qwen2.5-1.5B-Instruct-GGUF:Q4_K_M --alias qwen2.5-1.5b-instruct --host 127.0.0.1 --port 8090 --ctx-size 4096 --no-webui
+```
+
+Set these values in the project root’s ignored .env and run npm run start:syndicate from agent/:
+
+```dotenv
+PERSONA=careful
+LOCAL_MODEL_URL=http://127.0.0.1:8090/v1
+LOCAL_MODEL_NAME=qwen2.5-1.5b-instruct
+```
+
+The local model forecasts default probability and gives a rationale. The existing rate formula and on-chain mandate determine pricing and spending limits. The opinion binds the configured model name when inference succeeds. The local careful agent skips an auction if the endpoint fails or returns an unusable forecast.
+
+Qwen is a pretrained checkpoint. The Credit Gym remains a rule-based simulation and the local forecasts are for the synthetic demo.

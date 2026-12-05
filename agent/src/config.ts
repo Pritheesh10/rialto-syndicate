@@ -104,6 +104,8 @@ export const config = {
    * demo never depends on a network call and nobody is left guessing which one
    * produced a bid.
    */
+  localModelUrl: process.env.LOCAL_MODEL_URL ?? "",
+  localModel: process.env.LOCAL_MODEL_NAME ?? "qwen2.5-1.5b-instruct",
   anthropicApiKey: process.env.ANTHROPIC_API_KEY ?? "",
   model: process.env.ANTHROPIC_MODEL ?? "claude-sonnet-5",
   googleApiKey: process.env.GOOGLE_API_KEY ?? "",

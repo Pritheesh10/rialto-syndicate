@@ -18,7 +18,7 @@ export class ModelCarefulPersona implements Persona {
   readonly name = "careful";
   readonly description = "Careful underwriter, with a language model reading the prospectus.";
 
-  constructor(private readonly reasoner: Reasoner) {}
+  constructor(private readonly reasoner: Reasoner, private readonly model?: string) {}
 
   async assess(document: string, ctx: BondContext): Promise<Assessment> {
     const system = [
@@ -42,13 +42,18 @@ export class ModelCarefulPersona implements Persona {
       if (typeof o.pdBps !== "number" || !Number.isInteger(o.pdBps) || o.pdBps < 0 || o.pdBps > 10_000) {
         throw new Error("pdBps out of range");
       }
-      const flags = Array.isArray(o.flags) ? o.flags.filter((x): x is string => typeof x === "string") : [];
+      if (typeof o.rationale !== "string" || !o.rationale.trim() || !Array.isArray(o.flags)
+        || !o.flags.every((item): item is string => typeof item === "string")) {
+        throw new Error("forecast rationale or flags are malformed");
+      }
+      const flags = o.flags.slice(0, 8).map((flag) => flag.slice(0, 160));
       return {
         pdBps: o.pdBps,
         rateBps: rateForPd(o.pdBps, ctx.termSeconds),
         amount: ctx.amount,
-        rationale: typeof o.rationale === "string" ? o.rationale.slice(0, 600) : "",
+        rationale: o.rationale.slice(0, 600),
         flags,
+        ...(this.model ? { model: this.model } : {}),
       };
     } catch (e) {
       const f = readFeatures(document);

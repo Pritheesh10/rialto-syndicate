@@ -71,6 +71,7 @@ export function sealBid(
     flags: a.flags,
     memoHash,
     persona,
+    ...(a.model ? { model: a.model } : {}),
   };
   const oh = opinionHash(opinion);
   const salt = newSalt();

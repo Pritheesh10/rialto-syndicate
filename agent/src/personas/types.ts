@@ -31,6 +31,8 @@ export interface Assessment {
   amount: bigint;
   rationale: string;
   flags: string[];
+  /** Set when a language model supplied the parsed forecast. */
+  model?: string;
   /** Rialto v1 only: undercut a visible bid by this exact repayment. */
   repayOverride?: bigint;
 }

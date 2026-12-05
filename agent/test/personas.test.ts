@@ -96,14 +96,17 @@ describe("copycat", () => {
 describe("model-backed careful", () => {
   const fake = (reply: string): Reasoner => ({ think: async () => reply });
   it("uses the model's PD and prices it deterministically", async () => {
-    const p = new ModelCarefulPersona(fake('{"pdBps": 700, "rationale": "thin covenants", "flags": []}'));
+    const p = new ModelCarefulPersona(fake('{"pdBps": 700, "rationale": "thin covenants", "flags": []}'), "qwen-demo");
     const a = await p.assess(unsecured, ctx);
     expect(a.pdBps).toBe(700);
     expect(a.rationale).toBe("thin covenants");
+    expect(a.model).toBe("qwen-demo");
   });
   it("falls back to the rule-based reading on a bad reply", async () => {
-    const p = new ModelCarefulPersona(fake("I cannot help with that"));
-    expect((await p.assess(subordinated, ctx)).pdBps).toBe(1_500);
+    const p = new ModelCarefulPersona(fake("I cannot help with that"), "qwen-demo");
+    const assessment = await p.assess(subordinated, ctx);
+    expect(assessment.pdBps).toBe(1_500);
+    expect(assessment.model).toBeUndefined();
   });
   it("rejects an out-of-range forecast", async () => {
     const p = new ModelCarefulPersona(fake('{"pdBps": 20000, "rationale": "", "flags": []}'));
