@@ -46,9 +46,10 @@ export function readFeatures(doc: string): Features {
     some(/\bissuer\s*:\s*(not disclosed|undisclosed|anonymous|withheld)/) || some(/\bidentity of the issuer is (not|withheld)/);
 
   let maturity: number | undefined;
-  const m = /matur\w*\s+on\s+(\d{4}-\d{2}-\d{2})/.exec(text);
-  if (m) {
-    const t = Date.parse(`${m[1]}T00:00:00Z`);
+  const m = /matur\w*\s+(?:on|date)\s*:?\s*(\d{4}-\d{2}-\d{2}|\d{1,2} [a-z]+ \d{4})\b/.exec(text);
+  if (m?.[1]) {
+    const date = m[1];
+    const t = Date.parse(date.includes("-") ? `${date}T00:00:00Z` : `${date} UTC`);
     if (!Number.isNaN(t)) maturity = Math.floor(t / 1000);
   }
 

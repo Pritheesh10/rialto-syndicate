@@ -87,3 +87,7 @@ The original Claude Code implementation and Credit Gym runs were local. During d
 ### Model use inside the product
 
 The careful underwriting agent can read prospectuses with a model (Anthropic or Google, as in Rialto) when an API key is set. Without a key, all four personas, the gym included, use the deterministic rule-based reader. The gym results in `gym/results/` were produced that way, with no model in the loop.
+
+### Trained credit model experiment
+
+OpenAI Codex implemented the logistic regression trainer, the opt-in underwriting persona, and the synthetic held-out evaluation. Model coefficients were fitted from Credit Gym default outcomes. The simulator and the manually specified document features supply the assumptions. The resulting statistical model uses no generative model at inference.

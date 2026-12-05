@@ -71,7 +71,8 @@ function persona(): Persona {
       config.googleModel,
     );
   }
-  log(`persona: ${name} (rule-based reader; set ANTHROPIC_API_KEY for a model)`);
+  if (name === "trained") log("persona: trained, using the synthetic Credit Gym model");
+  else log(`persona: ${name} (rule-based reader; set ANTHROPIC_API_KEY for a model)`);
   return personaByName(name);
 }
 

@@ -74,3 +74,19 @@ LOCAL_MODEL_NAME=qwen2.5-1.5b-instruct
 The local model forecasts default probability and gives a rationale. The existing rate formula and on-chain mandate determine pricing and spending limits. The opinion binds the configured model name when inference succeeds. The local careful agent skips an auction if the endpoint fails or returns an unusable forecast.
 
 Qwen is a pretrained checkpoint. The Credit Gym remains a rule-based simulation and the local forecasts are for the synthetic demo.
+
+## Trained Rialto credit model
+
+Rialto fits a logistic regression to simulated 14-day default outcomes. It reads six prospectus features, then derives a bid rate with the existing deterministic pricing formula. The fitted forecast requires no inference service or API key. It abstains when a prospectus lacks a supported seniority or maturity, or the proposed term differs from the training horizon.
+
+Train from the repository root with `npm --prefix gym run train:underwriter`. The command regenerates [the model artifact](src/personas/credit-model.generated.ts), which includes the learned coefficients, seed ranges and per-archetype results. Run `npm --prefix agent run forecast:credit -- ../docs/prospectus.txt 2026-12-05` for a read-only forecast. Set `PERSONA=trained` to use the same model in the Syndicate agent. The sealed opinion carries the version of the fitted model.
+
+Training used 7,680 synthetic loans from seeds 1000–1255. Evaluation used 1,920 synthetic loans from disjoint seeds 2000–2063. Seed groups use the same six prospectus templates and the same default simulator.
+
+| Held-out estimator | Brier score | Log loss |
+|---|---:|---:|
+| Trained logistic regression | 0.1520 | 0.4580 |
+| Existing careful rules | 0.1532 | 0.4616 |
+| Constant training default rate | 0.1846 | 0.5560 |
+
+Lower is better for both metrics. These scores describe synthetic loans drawn from the Credit Gym. Real-credit calibration and performance on unfamiliar prospectuses remain unverified.

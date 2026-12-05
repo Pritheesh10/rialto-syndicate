@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit",
     "start": "tsx src/index.ts",
     "start:syndicate": "tsx src/syndicate.ts",
+    "forecast:credit": "tsx scripts/forecast-credit.ts",
     "memo-server": "tsx src/x402/serve.ts"
   },
   "dependencies": {
