@@ -6,7 +6,7 @@ Part 8 of 9 in the Rialto Syndicate documentation. Start at the project's `READM
 
 1. **0:00–0:30 · Credit and continuity.** Open the README and the GitHub comparison. Credit Madhav Gupta’s original Rialto. Explain that v1 picked one lender in an open auction and the new market combines sealed bids into one loan.
 2. **0:30–1:35 · Live testnet auction.** Open the live-loan evidence in DEPLOYMENTS.md. Show the ATS bond, the three commitment and reveal receipts, and the linked HCS opinions. In the award, point to the three allocations and explain that they share one clearing rate.
-3. **1:35–2:20 · Settlement and scoring.** Show the verified schedule and claim receipts in DEPLOYMENTS.md. Point out the Defaulted and three Scored events. Describe the payer-balance failure and manual fallback if showing request #1.
+3. **1:35–2:20 · Settlement and scoring.** Show request #3’s HIP-1215 schedule and successful scheduled claim in DEPLOYMENTS.md. Point out the Defaulted event and the three Scored events from that one transaction. The first run’s payer-balance failure and manual fallback are documented separately as a recovery case.
 4. **2:20–2:55 · Credit Gym.** Open the Syndicate UI’s Gym page. Call it a local replay of simulated loans. Show how syndication changed lender concentration and how the vault’s allocations moved in the simulation.
 5. **2:55–3:20 · What comes next.** Show the roadmap. Prioritize live vault recurrence, HTS note exchange, and wiring all dashboard views to live chain data.
 

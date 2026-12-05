@@ -26,6 +26,18 @@ Testnet demo cash is configured as [0x55e9BAF7dCFe0e2A4E51e1BdeBB4e20d6247e365](
 
 ### Live loan evidence
 
+**Request #3 completed without a manual claim.** The borrower [opened the request](https://hashscan.io/testnet/transaction/0x67229dd6f3d1aef46aa75bb7c727f18fd2e2f4c8f0c71b7b06a9fe97a1005230) against the [testnet ATS bond](https://hashscan.io/testnet/contract/0x2B9131E72C78921Eaf22b567Fd1B5d2bc66406dd). The [award](https://hashscan.io/testnet/transaction/0x171961d97921232219547423d385f3687bf0faccf9a010d7e5e4b512c0be7e86) funded **10 dUSD** from three rule-based agents at the same rate. The clearing rate was about 2.5% over the 50-second synthetic term (157,680,313 annualized basis points).
+
+| Agent | Commitment | Reveal | HCS sequence | Funded |
+|---|---|---|---|---:|
+| careful | [Commit](https://hashscan.io/testnet/transaction/0xf95f43c0298480ef02b9406d36d234ed9dffdc12af261287f6ea590c80829bff) | [Reveal](https://hashscan.io/testnet/transaction/0xcfb802e434473496e490571d26cbf944d6cef5b8dfc2c70385f87c9b9730e274) | [6](https://hashscan.io/testnet/topic/0.0.11739900) | 3.333334 dUSD |
+| skimmer | [Commit](https://hashscan.io/testnet/transaction/0xc0d51ac0cedae66b4bd447ad93cbd9f7c9648429a7eeea0cb16c7da7c38d553d) | [Reveal](https://hashscan.io/testnet/transaction/0xf78ef17ac12c05afdd453b3edd43a33f30b5340d643a19681a88654345bd0529) | [7](https://hashscan.io/testnet/topic/0.0.11739900) | 3.333333 dUSD |
+| naive | [Commit](https://hashscan.io/testnet/transaction/0x52d7164d8e6538971d458eb90981e117c2b5a30ee9be28f041f0f2c4aa821569) | [Reveal](https://hashscan.io/testnet/transaction/0xe1c5f3733063feed554dfc201d013d9b9b6458e2a630cbfd18a97babed33faf7) | [8](https://hashscan.io/testnet/topic/0.0.11739900) | 3.333333 dUSD |
+
+The HCS verifier matched all three opinions against their on-chain hashes. [HIP-1215 schedule 0.0.11747820](https://hashscan.io/testnet/schedule/0.0.11747820) executed successfully. In the [scheduled claim](https://hashscan.io/testnet/transaction/0xf5ce6e26243c467c703cfd2fe970333e9c85c38d8098bb5253aadf05140aea0b), the market defaulted the loan and Scorebook emitted three Scored events and one Recorded event for request #3.
+
+#### Earlier run and payer-balance recovery
+
 - [ATS testnet bond](https://hashscan.io/testnet/contract/0x2B9131E72C78921Eaf22b567Fd1B5d2bc66406dd) and [issuance to borrower](https://hashscan.io/testnet/transaction/0x47db0e714a47af7a347273277717d31c610f3db45f1c1b13e05f861517f41704). The agent checked the offering document against the bond's on-chain Keccak-256 hash.
 - **Request #1** [opened](https://hashscan.io/testnet/transaction/0x1831e9c3ae2e390345f8635ecc94172b4d5eb4ebcbb814c596629b1d88ea2b22) and [awarded](https://hashscan.io/testnet/transaction/0x3281add7011d64515cd4585b6c78c5a8a9e5f0420c50ba46a2f94479fb6c440a). Three rule-based agents funded **10 dUSD** at a uniform rate of **about 2.5% for the 75-second synthetic term** (105,120,313 annualized basis points).
 - All three reveal payloads matched their on-chain opinion hashes in the HCS verifier.
@@ -56,7 +68,7 @@ script/syndicate/open-request.sh             # a borrower opens a request
 These are listed in PROGRESS.md as open items, and each one gets a transaction link here once it has been seen on testnet:
 
 1. A vault `rebalance` fired **by its own HIP-1215 schedule** books the next one, so the schedule recurses from inside a scheduled call.
-2. A scheduled `claim` with `CLAIM_GAS` = 8,000,000 completes a 10-member loan, including `Scorebook.record` and the vault hook.
+2. An 8,000,000-gas scheduled claim is verified for three direct lenders on request #3. The 10-member case and vault hook remain to be verified on testnet.
 3. The HTS precompile accepts `NoteRegistry.createCollection` with the contract as KYC and supply key. `mintNotes` grants KYC and transfers.
 4. A note DvP: ScheduleCreate by the seller and ScheduleSign by the buyer execute both legs together.
 5. x402 through Blocky402: verify and settle a Hedera transfer for a memo.
