@@ -1,26 +1,42 @@
 # Deployments
 
-## Rialto Syndicate, Hedera Testnet (chain 296): not deployed yet
+## Rialto Syndicate, Hedera Testnet (chain 296)
 
-> Template. Fill each row from the output of `script/syndicate/DeploySyndicate.s.sol`, then **read every address back off the chain** before writing it here, as Rialto did below. Nothing in this section has been deployed so far: everything up to now ran locally (forge tests and the Credit Gym on anvil).
+Deployed 2026-12-04. All 11 transaction receipts succeeded. Runtime bytecode and contract wiring were checked through Hashio.
 
 | Contract | Address | Hedera id | Size |
 |---|---|---|---|
-| `Mandates` (Syndicate version, agent limits) | _pending_ | | 2,725 B |
-| `CommitEscrow` | _pending_ | | |
-| `Scorebook` | _pending_ | | |
-| `SyndicateMarket` | _pending_ | | 24,052 B (limit 24,576) |
-| `ComplianceLens` (for note KYC) | _pending_ | | |
-| `NoteRegistry` | _pending_ | | |
-| `SyndicateVault` | _pending_ | | |
-| `VaultShares` (created by the vault) | _pending_ | | |
+| Mandates | [0x5C2CB2B2EE63a19116EfD170E5BCD0Db56EFeF8b](https://hashscan.io/testnet/contract/0.0.11732229) | 0.0.11732229 | 2,725 B |
+| CommitEscrow | [0x2D487371cf4004b032F623B331fB50a0602f424f](https://hashscan.io/testnet/contract/0.0.11732234) | 0.0.11732234 | 3,174 B |
+| Scorebook | [0xEC0AF0bCff764bbe1769da1fC87319fc860BC6E6](https://hashscan.io/testnet/contract/0.0.11732236) | 0.0.11732236 | 6,894 B |
+| SyndicateMarket | [0xdf79E615c6da8753b52EA9B20EEd7764547a83f9](https://hashscan.io/testnet/contract/0.0.11732239) | 0.0.11732239 | 24,052 B |
+| ComplianceLens | [0xB0880a77cfa5e12a01FaA7Df4cD162661c0153fF](https://hashscan.io/testnet/contract/0.0.11732244) | 0.0.11732244 | 2,565 B |
+| NoteRegistry | [0x0194d4D29B5DB400B4529F92BA95AFdCfF48b3c4](https://hashscan.io/testnet/contract/0.0.11732245) | 0.0.11732245 | 6,879 B |
+| SyndicateVault | [0xc4d95999aD095d92c4dCb589081cBD7BcE1aE582](https://hashscan.io/testnet/contract/0.0.11732249) | 0.0.11732249 | 16,685 B |
+| VaultShares | [0x5bc37a9a219BcB883Cb799AB025875566b1900D4](https://hashscan.io/testnet/contract/0.0.11732250) | 0.0.11732250 | 2,809 B |
+
+Testnet demo cash is configured as [0x55e9BAF7dCFe0e2A4E51e1BdeBB4e20d6247e365](https://hashscan.io/testnet/contract/0x55e9BAF7dCFe0e2A4E51e1BdeBB4e20d6247e365).
 
 | Hedera resource | Id | Purpose |
 |---|---|---|
-| Opinion topic (HCS) | _pending_ | Plain opinions published at reveal (`SYNDICATE_OPINION_TOPIC_ID`) |
+| Opinion topic (HCS) | [0.0.11739900](https://hashscan.io/testnet/topic/0.0.11739900) | Plain opinions published at reveal (`SYNDICATE_OPINION_TOPIC_ID`) |
 | Note board topic (HCS) | _pending_ | Note offers for DvP (`NOTE_BOARD_TOPIC_ID`) |
 | Gym seed commitments (HCS) | _pending_ | `keccak256(seed)` for seeds 1-3, posted before any testnet gym run (values in `gym/results/seed-commitments.json`) |
 | Note collection per bond (HTS NFT) | _pending_ | `script/syndicate/create-note-collection.sh` |
+
+### Live loan evidence
+
+- [ATS testnet bond](https://hashscan.io/testnet/contract/0x2B9131E72C78921Eaf22b567Fd1B5d2bc66406dd) and [issuance to borrower](https://hashscan.io/testnet/transaction/0x47db0e714a47af7a347273277717d31c610f3db45f1c1b13e05f861517f41704). The agent checked the offering document against the bond's on-chain Keccak-256 hash.
+- **Request #1** [opened](https://hashscan.io/testnet/transaction/0x1831e9c3ae2e390345f8635ecc94172b4d5eb4ebcbb814c596629b1d88ea2b22) and [awarded](https://hashscan.io/testnet/transaction/0x3281add7011d64515cd4585b6c78c5a8a9e5f0420c50ba46a2f94479fb6c440a). Three rule-based agents funded **10 dUSD** at a uniform rate of **about 2.5% for the 75-second synthetic term** (105,120,313 annualized basis points).
+- All three reveal payloads matched their on-chain opinion hashes in the HCS verifier.
+
+| Agent | Commitment | Reveal | HCS sequence | Funded |
+|---|---|---|---|---:|
+| careful | [Commit](https://hashscan.io/testnet/transaction/0x28f66765a195289c7a8c737b835473b0a15a164668ed99bf3e9ae26161bd9bae) | [Reveal](https://hashscan.io/testnet/transaction/0x39d3dc7e2f42d86b64ad13a6b5c7e0dab995a44f6da0954dbacea97d87a33630) | [3](https://hashscan.io/testnet/topic/0.0.11739900) | 3.333334 dUSD |
+| skimmer | [Commit](https://hashscan.io/testnet/transaction/0x1f16adb1810fbf26dd39377887fb7eb8e3ddaf7bc76a766a2dc503471cccc757) | [Reveal](https://hashscan.io/testnet/transaction/0xb43d231c98b9c45b896f8e8afbbecc612431522fa1c22f971ea4cf5aa48ba91a) | [4](https://hashscan.io/testnet/topic/0.0.11739900) | 3.333333 dUSD |
+| naive | [Commit](https://hashscan.io/testnet/transaction/0xdcb49f9dac60fbfc438d68c185fd2c606ddd7f39b0b055d799cf2cd47c8cf65b) | [Reveal](https://hashscan.io/testnet/transaction/0x13e96519a9271b7a847a2e2d222f9746266b3cfbbca0b9bb4bcb61284a55ab64) | [5](https://hashscan.io/testnet/topic/0.0.11739900) | 3.333333 dUSD |
+
+The market booked [HIP-1215 schedule 0.0.11747726](https://hashscan.io/testnet/schedule/0.0.11747726). Hedera attempted execution and reported insufficient payer balance. The [manual claim fallback](https://hashscan.io/testnet/transaction/0xd5e90757bfe7721822aefac3b7ab3b457c574f0842e1bf3a4cc1cd9b53293996) defaulted the loan and recorded all three forecasts in the same transaction. Scorebook confirmed the request was recorded. The market was then [topped up to 50 test HBAR](https://hashscan.io/testnet/transaction/0xe82a5a72d61dd832dd3a9f2d0cb75a5a97b104f4f4780ae25b3dd20446214ec7) for a scheduled-settlement rerun.
 
 ### Deploy, in order
 

@@ -2,14 +2,15 @@
 
 Part 8 of 9 in the Rialto Syndicate documentation. Start at the project's `README.md` if you're new.
 
-## Demo video script (3:45)
+## Demo recording (3:20)
 
-1. **0:00-0:25. Credit to Rialto.** "Rialto won Hedera Tokenization at ETHOnline: lend against a bond with no price feed. We kept every guarantee. Here's what broke when we added more agents."
-2. **0:25-1:05. The faults, live on v1.** A copycat reads the careful agent's HCS opinion and wins by one unit. The injected agent wins the next loan at 3%.
-3. **1:05-1:55. Syndicate.** Sealed commits with deposits. Reveal. A three-way fill at a uniform 9%. The opinion hash matches the commit. Then a member revokes its allowance: skipped, refilled, deposit sent to the borrower, and the loan still closes.
-4. **1:55-2:35. The network grades.** A defaulted loan: the HIP-1215 call on HashScan splits the bond units and updates every agent's skill in one transaction. The vault writes down 100%, opens a side pocket, and its scheduled epoch moves capital to the careful agent.
-5. **2:35-3:15. Gym results.** Rialto vs Syndicate side by side: share of loans won, P&L and mispricing across 3 seeds, plus the seed reveal anyone can re-derive.
-6. **3:15-3:45. Notes and the league.** One ScheduleSign DvP note trade. Another team's agent joins through the plugin. The compare link shows what's new.
+1. **0:00–0:30 · Credit and continuity.** Open the README and the GitHub comparison. Credit Madhav Gupta’s original Rialto. Explain that v1 picked one lender in an open auction and the new market combines sealed bids into one loan.
+2. **0:30–1:35 · Live testnet auction.** Open the live-loan evidence in DEPLOYMENTS.md. Show the ATS bond, the three commitment and reveal receipts, and the linked HCS opinions. In the award, point to the three allocations and explain that they share one clearing rate.
+3. **1:35–2:20 · Settlement and scoring.** Show the verified schedule and claim receipts in DEPLOYMENTS.md. Point out the Defaulted and three Scored events. Describe the payer-balance failure and manual fallback if showing request #1.
+4. **2:20–2:55 · Credit Gym.** Open the Syndicate UI’s Gym page. Call it a local replay of simulated loans. Show how syndication changed lender concentration and how the vault’s allocations moved in the simulation.
+5. **2:55–3:20 · What comes next.** Show the roadmap. Prioritize live vault recurrence, HTS note exchange, and wiring all dashboard views to live chain data.
+
+**Recording tabs** · [GitHub comparison](https://github.com/Pritheesh10/rialto-syndicate/compare/rialto-base...main) · [live receipts](../DEPLOYMENTS.md#live-loan-evidence) · [announced gym results](../gym/results/RESULTS.md) · [local Gym](http://127.0.0.1:3100/syndicate/gym).
 
 ## Judge questions and answers
 

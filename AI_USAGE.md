@@ -80,9 +80,9 @@ The design went through three rounds of review before any code was written (`doc
 - **What counts as proof.** The Credit Gym's predictions were written before it ran (`gym/PREDICTIONS.md`), and the results are reported as they came out, misses included.
 - **Constraints.** No git until the app was built, secrets only in `.env`, and the original author credited everywhere.
 
-### What the AI did not do
+### Local development and testnet operation
 
-It has no keys. It did not deploy anything, sign a transaction or move value on any network. Everything it ran was local: Foundry tests, a local anvil chain for the gym, and npm test suites. Testnet deployment is done by the team from their own accounts, and is recorded in `DEPLOYMENTS.md` once it happens.
+The original Claude Code implementation and Credit Gym runs were local. During demo setup, OpenAI Codex used the team-authorized Hedera testnet configuration to deploy the ATS demo bond, attach its prospectus, provision demo lenders, run the auction and settlement, and verify the receipts in [DEPLOYMENTS.md](DEPLOYMENTS.md). Signing keys stayed in ignored local configuration files. The live demo lenders used the deterministic personas.
 
 ### Model use inside the product
 
