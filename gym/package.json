@@ -7,7 +7,6 @@
   "scripts": {
     "gym": "tsx src/runner.ts",
     "gym:quick": "tsx src/runner.ts --quick",
-    "train:underwriter": "tsx src/train-underwriter.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },

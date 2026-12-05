@@ -31,7 +31,7 @@ export interface Assessment {
   amount: bigint;
   rationale: string;
   flags: string[];
-  /** Identifies the fitted model or language model that supplied the forecast. */
+  /** Configured model name, present only when it supplied the forecast. */
   model?: string;
   /** Rialto v1 only: undercut a visible bid by this exact repayment. */
   repayOverride?: bigint;

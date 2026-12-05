@@ -55,38 +55,12 @@ npm test
 npm start
 ```
 
-## Run the careful agent with a local model
+## Syndicate model-backed agents
 
-Start llama.cpp with a Qwen2.5 Instruct checkpoint and bind it to loopback:
+The [reference design](../docs/03-design.md) uses Claude with Rialto’s full underwriting brief for the careful agent and a cheaper model restricted to the first two pages for the skimmer.
 
-```text
-llama-server -hf Qwen/Qwen2.5-1.5B-Instruct-GGUF:Q4_K_M --alias qwen2.5-1.5b-instruct --host 127.0.0.1 --port 8090 --ctx-size 4096 --no-webui
-```
+- **Careful.** Set `PERSONA=careful` and `ANTHROPIC_API_KEY` in the repo root’s ignored `.env`. The agent can also use Gemini through the existing `GOOGLE_API_KEY` and `GOOGLE_MODEL` configuration.
+- **Skimmer.** Set `PERSONA=skimmer`, `GOOGLE_API_KEY`, and `SKIMMER_GOOGLE_MODEL` to a lower-cost Gemini model available to your project. The agent sends an excerpt of at most two pages and labels it as incomplete.
+- **Fallback.** With no usable model forecast, each persona uses its existing rule-based reader. Model-supplied forecasts include their configured model name in the HCS opinion bound into the bid.
 
-Set these values in the project root’s ignored .env and run npm run start:syndicate from agent/:
-
-```dotenv
-PERSONA=careful
-LOCAL_MODEL_URL=http://127.0.0.1:8090/v1
-LOCAL_MODEL_NAME=qwen2.5-1.5b-instruct
-```
-
-The local model forecasts default probability and gives a rationale. The existing rate formula and on-chain mandate determine pricing and spending limits. The opinion binds the configured model name when inference succeeds. The local careful agent skips an auction if the endpoint fails or returns an unusable forecast.
-
-Qwen is a pretrained checkpoint. The Credit Gym remains a rule-based simulation and the local forecasts are for the synthetic demo.
-
-## Trained Rialto credit model
-
-Rialto fits a logistic regression to simulated 14-day default outcomes. It reads six prospectus features, then derives a bid rate with the existing deterministic pricing formula. The fitted forecast requires no inference service or API key. It abstains when a prospectus lacks a supported seniority or maturity, or the proposed term differs from the training horizon.
-
-Train from the repository root with `npm --prefix gym run train:underwriter`. The command regenerates [the model artifact](src/personas/credit-model.generated.ts), which includes the learned coefficients, seed ranges and per-archetype results. Run `npm --prefix agent run forecast:credit -- ../docs/prospectus.txt 2026-12-05` for a read-only forecast. Set `PERSONA=trained` to use the same model in the Syndicate agent. The sealed opinion carries the version of the fitted model.
-
-Training used 7,680 synthetic loans from seeds 1000–1255. Evaluation used 1,920 synthetic loans from disjoint seeds 2000–2063. Seed groups use the same six prospectus templates and the same default simulator.
-
-| Held-out estimator | Brier score | Log loss |
-|---|---:|---:|
-| Trained logistic regression | 0.1520 | 0.4580 |
-| Existing careful rules | 0.1532 | 0.4616 |
-| Constant training default rate | 0.1846 | 0.5560 |
-
-Lower is better for both metrics. These scores describe synthetic loans drawn from the Credit Gym. Real-credit calibration and performance on unfamiliar prospectuses remain unverified.
+Run `npm run start:syndicate` from `agent/`. The existing naive and copycat personas retain their reference behavior.

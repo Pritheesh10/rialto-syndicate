@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { CarefulPersona, CopycatPersona, NaivePersona, SkimmerPersona, readFeatures, firstPages } from "../src/personas/index.js";
-import { ModelCarefulPersona } from "../src/personas/llm.js";
+import { ModelCarefulPersona, ModelSkimmerPersona } from "../src/personas/llm.js";
 import type { Reasoner } from "../src/reason.js";
 
 const DAY = 86_400;
@@ -96,17 +96,29 @@ describe("copycat", () => {
 describe("model-backed careful", () => {
   const fake = (reply: string): Reasoner => ({ think: async () => reply });
   it("uses the model's PD and prices it deterministically", async () => {
-    const p = new ModelCarefulPersona(fake('{"pdBps": 700, "rationale": "thin covenants", "flags": []}'), "qwen-demo");
+    const p = new ModelCarefulPersona(fake('{"pdBps": 700, "rationale": "thin covenants", "flags": []}'));
     const a = await p.assess(unsecured, ctx);
     expect(a.pdBps).toBe(700);
     expect(a.rationale).toBe("thin covenants");
-    expect(a.model).toBe("qwen-demo");
   });
   it("falls back to the rule-based reading on a bad reply", async () => {
-    const p = new ModelCarefulPersona(fake("I cannot help with that"), "qwen-demo");
-    const assessment = await p.assess(subordinated, ctx);
-    expect(assessment.pdBps).toBe(1_500);
-    expect(assessment.model).toBeUndefined();
+    const p = new ModelCarefulPersona(fake("I cannot help with that"));
+    expect((await p.assess(subordinated, ctx)).pdBps).toBe(1_500);
+  });
+  it("limits the model-backed skimmer to two pages and records which model supplied the forecast", async () => {
+    const document = "Cover\n=== Page 1 ===\nOverview\n=== Page 2 ===\nTerms\n=== Page 3 ===\nHidden risk";
+    const reasoner: Reasoner = { think: async (_system, instruction, evidence) => {
+      expect(instruction).toContain("two pages");
+      expect(evidence).toContain("Terms");
+      expect(evidence).not.toContain("Hidden risk");
+      return '{"pdBps": 700, "rationale": "thin covenants", "flags": []}';
+    } };
+    const skimmer = new ModelSkimmerPersona(reasoner, "configured-skimmer");
+    await expect(skimmer.assess(document, ctx)).resolves.toMatchObject({ pdBps: 700, model: "configured-skimmer" });
+    const unavailable = new ModelSkimmerPersona(fake("bad reply"), "configured-skimmer");
+    const fallback = await unavailable.assess(document, ctx);
+    expect(fallback.model).toBeUndefined();
+    expect(fallback.rationale).toContain("Read 2 pages");
   });
   it("rejects an out-of-range forecast", async () => {
     const p = new ModelCarefulPersona(fake('{"pdBps": 20000, "rationale": "", "flags": []}'));

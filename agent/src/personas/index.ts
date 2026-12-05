@@ -2,7 +2,6 @@ import { CarefulPersona } from "./careful.js";
 import { CopycatPersona } from "./copycat.js";
 import { NaivePersona } from "./naive.js";
 import { SkimmerPersona } from "./skimmer.js";
-import { TrainedPersona } from "./trained.js";
 import type { Persona } from "./types.js";
 
 export * from "./types.js";
@@ -19,8 +18,6 @@ export function personaByName(name: string): Persona {
       return new NaivePersona();
     case "copycat":
       return new CopycatPersona();
-    case "trained":
-      return new TrainedPersona();
     default:
       throw new Error(`unknown persona: ${name}`);
   }
