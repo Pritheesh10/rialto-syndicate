@@ -17,7 +17,7 @@ DEP_KEY="${DEPOSITOR_KEY:-$PRIVATE_KEY}"
 OP_KEY="${OPERATOR_KEY:-$PRIVATE_KEY}"
 DEPOSIT="${DEPOSIT:-20000000000}"   # 20,000 dUSD (6 decimals)
 STAKE="${STAKE:-1000000000}"        # 1,000 dUSD first-loss stake per agent
-HBAR="${HBAR:-10ether}"
+HBAR="${HBAR:-60ether}"   # a scheduled rebalance reserves 6M gas: ~11 HBAR at 1,830 gwei, paid by the vault
 BOND="${BOND_ADDRESS:?BOND_ADDRESS not set}"
 # Hashio sometimes answers 502 from its mirror node upstream; retry rather than stop half way.
 send () {

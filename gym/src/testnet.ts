@@ -122,30 +122,52 @@ async function main() {
     return hash;
   };
 
+  // Hashio answers eth_call from the mirror node, a few seconds behind consensus:
+  // a read straight after a write can revert or come back stale, so reads retry.
+  const getReq = async (id: bigint): Promise<any> => {
+    for (let k = 0; ; k++) {
+      try {
+        return await pub.readContract({ address: market, abi: marketAbi, functionName: "get", args: [id] });
+      } catch (e) {
+        if (k >= 12) throw e;
+        await sleep(5_000);
+      }
+    }
+  };
+  const existing = arg("existing", "");
+
   const order = bondOrder(seed);
   const rows: Record<string, unknown>[] = [];
-  await send(cash, erc20, "mint", [borrower.address, principal * BigInt(loans)]);
+  if (!existing) await send(cash, erc20, "mint", [borrower.address, principal * BigInt(loans)]);
 
   for (let i = 0; i < loans; i++) {
     const arch = order[i]!;
     const willDefault = defaults(seed, i, arch.hiddenPdBps);
-    await send(bond, erc20, "approve", [market, collateral]);
-    const before = (await pub.readContract({ address: market, abi: marketAbi, functionName: "requests" })) as bigint;
-    const openTx = await send(market, marketAbi, "open", [
-      {
-        collateral: bond, collateralAmount: collateral, cash, principal, term, commitWindow: window, revealWindow: window,
-        reserveRateBps: reserve, minFillBps: 10_000, docName: stringToHex("prospectus", { size: 32 }), fallbackDocHash: `0x${"0".repeat(64)}`,
-      },
-    ]);
-    const id = before;
+    let id: bigint;
+    let openTx: string;
+    if (i === 0 && existing) {
+      // adopt a request this batch already opened (a restart after a crash), rather than open a duplicate
+      id = BigInt(existing);
+      openTx = arg("existing-tx", "(opened before restart)");
+    } else {
+      await send(bond, erc20, "approve", [market, collateral]);
+      const before = (await pub.readContract({ address: market, abi: marketAbi, functionName: "requests" })) as bigint;
+      openTx = await send(market, marketAbi, "open", [
+        {
+          collateral: bond, collateralAmount: collateral, cash, principal, term, commitWindow: window, revealWindow: window,
+          reserveRateBps: reserve, minFillBps: 10_000, docName: stringToHex("prospectus", { size: 32 }), fallbackDocHash: `0x${"0".repeat(64)}`,
+        },
+      ]);
+      id = before;
+    }
     log(`loan ${i} = request #${id} (${arch.key}, hidden PD ${arch.hiddenPdBps / 100}%, ${willDefault ? "borrower will default" : "borrower will repay"}) open ${openTx}`);
 
     // wait for the agents to commit, reveal and award
-    let r = (await pub.readContract({ address: market, abi: marketAbi, functionName: "get", args: [id] })) as any;
+    let r = await getReq(id);
     const awardBy = Number(r.revealDeadline) + 240;
     while (r.status === 0 && Date.now() / 1000 < awardBy) {
       await sleep(10_000);
-      r = await pub.readContract({ address: market, abi: marketAbi, functionName: "get", args: [id] });
+      r = await getReq(id);
     }
     log(`  #${id} ${STATUS[r.status]}: ${r.members} members, clearing ${r.clearingRateBps} bps, repay ${r.repayTotal}`);
 
@@ -158,11 +180,11 @@ async function main() {
       // walk away; the HIP-1215 claim at dueAt + margin settles it
       while (r.status === 1 && Date.now() / 1000 < Number(r.dueAt) + 300) {
         await sleep(15_000);
-        r = await pub.readContract({ address: market, abi: marketAbi, functionName: "get", args: [id] });
+        r = await getReq(id);
       }
       log(`  after due: ${STATUS[r.status]}${r.status === 1 ? " (schedule did not fire; agents will claim)" : " (settled by the network)"}`);
     }
-    r = await pub.readContract({ address: market, abi: marketAbi, functionName: "get", args: [id] });
+    r = await getReq(id);
     rows.push({
       index: i, requestId: id.toString(), archetype: arch.key, hiddenPdBps: arch.hiddenPdBps, rule: willDefault ? "default" : "repay",
       status: STATUS[r.status], members: r.members, clearingRateBps: r.clearingRateBps, funded: r.funded.toString(),
