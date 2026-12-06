@@ -28,18 +28,19 @@ Handover summary for a new reader: [START-HERE.md](START-HERE.md).
 
 ## Blockers and open items (nothing here stops local work)
 
-1. **Testnet behaviour not yet observed.** Each item below is built to Hedera's documented interface and tested against mocks only:
-   - a HIP-1215 rebalance that reschedules itself from inside a scheduled call;
-   - `CLAIM_GAS` = 8M being enough for a 10-member claim;
-   - the HTS precompile struct ABI for `createNonFungibleToken`, with the contract as KYC and supply key;
-   - the x402 `exact` payload for Hedera via Blocky402.
+1. **Testnet behaviour: observed on 6 Dec** (DEPLOYMENTS.md, "Testnet checks, observed on 6 December", has every HashScan link):
+   - HIP-1215 rebalance rescheduling itself from inside scheduled calls (fast vault v2, epochs 1→16 and on);
+   - a default settled by the market's scheduled `claim` (request #10);
+   - HTS notes minted at award and delivered, then sold by ScheduleCreate/ScheduleSign DvP, with repayment going to the buyer;
+   - the Credit Gym seeded batch (#4, #8, #9, #10) settling as committed on HCS;
+   - x402 memo sales settled by Blocky402.
 
-   The checklist is in DEPLOYMENTS.md, "Testnet checks still to do".
+   Still open: a 10-member `CLAIM_GAS` case on testnet (locally 4.12M of 8M); and on testnet every agent read the one ATS bond identically, so testnet skill is 0 for all (persona separation is shown only in the local gym).
 2. **No API keys in this environment.** The careful persona ran rule-based in all gym runs; the model path is unit-tested with a fake model only.
 3. **Gas on keeper calls (found by the gym).** viem's gas estimate starves the best-effort scheduling and hook calls without a revert, so explicit limits are set. On Hedera at least 80% of the gas limit is charged, so the limits (agent `AWARD_GAS` 6M, `SETTLE_GAS` 4M; plugin `GAS`) should be tuned against real receipts on testnet.
 4. **Eligibility.** The Discord question to Hedera about credited forks (sent 4 Dec) is still unanswered. The courtesy message to Madhav is in `docs/reference/outreach.md`.
-5. **UI checked headless only.** SwiftShader in puppeteer-core; not yet seen on a real GPU. The UI pages read the gym replay; wiring them to live chain reads is Next item 3; HTS notes were not exercised in the gym, so the Notes page is labelled a preview: real gym positions drawn as the notes they would mint.
-6. **Git/GitHub.** Deliberately not started (user's decision). SETUP-NEW-MACHINE.md section 6 covers starting git later.
+5. **UI checked headless only.** SwiftShader in puppeteer-core; not yet seen on a real GPU. `/syndicate/live` reads the testnet contracts directly; the other pages show the gym replay and carry a "Simulation replay" banner saying so.
+6. **npm.** The Agent Kit plugin is packed and installs by URL (`plugin/README.md`); the npm registry publish needs the maintainer's login.
 
 ## Next
 

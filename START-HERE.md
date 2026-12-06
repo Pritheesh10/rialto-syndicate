@@ -53,7 +53,7 @@ rialto-syndicate/
 ├── CLAUDE.md                short technical brief: decisions, gotchas, commands
 ├── README.md                Rialto's README (unchanged) + "Rialto Syndicate: before and new" at the end
 ├── SETUP-NEW-MACHINE.md     install and verify on a new computer, step by step
-├── DEPLOYMENTS.md           testnet deploy order + the 6 testnet checks still to do
+├── DEPLOYMENTS.md           testnet addresses + every testnet check, observed, with HashScan links
 ├── CHANGES.md               every file compared with original Rialto (generated; stands in for a git diff)
 ├── AI_USAGE.md              how AI tools were used (ETHGlobal asks for this)
 ├── .env.example             template for secrets; copy to .env (never commit or share .env)
@@ -172,10 +172,10 @@ Full instructions: [SETUP-NEW-MACHINE.md](SETUP-NEW-MACHINE.md). Short version:
 
 ## 8. Known limits (be upfront with judges)
 
-- Hedera-specific features (HIP-1215 self-rescheduling, HTS notes, ScheduleSign DvP, x402 via Blocky402) are built to Hedera's documented interfaces but **not yet observed on testnet**.
+- Hedera-specific features (HIP-1215 self-rescheduling, scheduled default claims, HTS notes, ScheduleSign DvP, x402 via Blocky402) were **observed on testnet on 6 Dec** (DEPLOYMENTS.md). On testnet all agents read one ATS bond and bid identically, so testnet skill scores are 0; persona separation is shown only in the local gym.
 - The gym ran on a local anvil chain with a mock schedule service and **notes switched off** (no HTS on anvil).
 - All agents in the gym were **rule-based**; the model-backed path is unit-tested with a fake model only.
-- The UI shows the **replay**, not live data, until step A4 is done.
+- `/syndicate/live` reads testnet directly; every other page shows the gym **replay** and says so in a banner.
 - The cartel weakness is real and reported in the gym results.
 
 ---
