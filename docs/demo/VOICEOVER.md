@@ -109,3 +109,16 @@ Pace: calm and clear, about 140 words a minute. Every number below is real, eith
 | 7 | Close | 3:45 | 3:55 | 10 | 19 |
 
 **No hard cuts.** Leave about 1 s of gap between sections. Crossfade each clip in and out over 200–300 ms, over room tone, never over digital silence. If a take runs short, extend the visual and let the music carry the gap; don't speed up the voice. If a take runs long, trim the `[break]`s first.
+
+---
+
+## The film
+
+The picture is a page in the web app, `/film` (`web/app/(film)/film/Film.tsx`). It's driven by a clock and timed to this script, with the same palette, fonts and 3D rings as the UI. Every figure on screen comes from testnet or the Credit Gym, and each one is labelled with its source.
+
+```bash
+cd web && npm run dev                      # then open http://localhost:3100/film to preview
+VCODEC=x264 FFMPEG=/path/to/ffmpeg node tools/render-film.cjs film.mp4 30 0 240   # frame-exact render, 1080p30
+```
+
+Subtitles timed to this script: [VOICEOVER.srt](VOICEOVER.srt).

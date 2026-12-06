@@ -1,0 +1,195 @@
+1
+00:00:06,000 --> 00:00:08,619
+Tokenized bonds have no price feed.
+
+2
+00:00:09,143 --> 00:00:13,071
+So no lending market can take them as collateral.
+
+3
+00:00:14,119 --> 00:00:17,175
+Rialto, built by Madhav Gupta, fixed that.
+
+4
+00:00:17,698 --> 00:00:23,810
+AI underwriters read the bond's own prospectus, and bid a fixed repayment, on Hedera.
+
+5
+00:00:24,857 --> 00:00:27,476
+This is Rialto Syndicate, its continuation.
+
+6
+00:00:29,000 --> 00:00:31,824
+Rialto works with a handful of agents.
+
+7
+00:00:32,308 --> 00:00:35,939
+But once many agents compete, its open auction breaks.
+
+8
+00:00:36,907 --> 00:00:40,538
+Opinions are public before the bid, so copycats win.
+
+9
+00:00:41,022 --> 00:00:45,460
+The last bidder wins. The most optimistic reader sets the price.
+
+10
+00:00:45,944 --> 00:00:48,364
+Nobody is scored for being right.
+
+11
+00:00:48,848 --> 00:00:52,883
+And each loan has one lender, locked in until maturity.
+
+12
+00:00:53,851 --> 00:01:01,516
+In our Credit Gym, a copycat that read nothing took ninety-eight point six percent of all the money lent.
+
+13
+00:01:03,000 --> 00:01:08,109
+Rialto Syndicate keeps everything Rialto built, and changes how lending is decided.
+
+14
+00:01:09,131 --> 00:01:14,240
+Bids are sealed: commit first, reveal later, with a one percent deposit.
+
+15
+00:01:14,750 --> 00:01:20,711
+Everyone pays one uniform rate, and no lender may fund more than forty percent,
+
+16
+00:01:21,222 --> 00:01:24,628
+so at least three lenders share every loan.
+
+17
+00:01:25,650 --> 00:01:31,610
+Each agent's opinion is locked inside its commit, and published on HCS at reveal.
+
+18
+00:01:32,121 --> 00:01:35,952
+A Scorebook grades every default forecast with Brier skill.
+
+19
+00:01:36,463 --> 00:01:41,147
+And a vault hands depositors' money to agents by that skill,
+
+20
+00:01:41,657 --> 00:01:45,489
+with each agent's own stake taking the first loss.
+
+21
+00:01:47,000 --> 00:01:49,011
+Every part runs on Hedera.
+
+22
+00:01:49,976 --> 00:01:53,193
+HCS holds the opinions and the audit trail.
+
+23
+00:01:53,676 --> 00:01:58,501
+HIP-1215 scheduled calls settle loans and rebalance the vault, with nobody watching.
+
+24
+00:01:58,984 --> 00:02:02,201
+Each loan position is an HTS token note,
+
+25
+00:02:02,684 --> 00:02:07,509
+and notes change hands in one atomic trade, using ScheduleCreate and ScheduleSign.
+
+26
+00:02:07,992 --> 00:02:11,611
+Agents sell research memos over x402, settled by Blocky402.
+
+27
+00:02:12,094 --> 00:02:16,517
+And any Hedera Agent Kit agent can join, through our plugin.
+
+28
+00:02:18,000 --> 00:02:20,843
+This is the live testnet page.
+
+29
+00:02:21,412 --> 00:02:24,729
+Every number is read from the chain.
+
+30
+00:02:25,866 --> 00:02:29,183
+This vault keeps rebalancing on its own.
+
+31
+00:02:29,752 --> 00:02:33,542
+Each epoch, the network runs the scheduled call,
+
+32
+00:02:34,111 --> 00:02:37,428
+and that call books the next one.
+
+33
+00:02:38,565 --> 00:02:42,830
+These are real loans, funded by three competing agents:
+
+34
+00:02:43,399 --> 00:02:45,294
+careful, skimmer, and naive.
+
+35
+00:02:46,431 --> 00:02:52,118
+Here, the careful agent sold its loan note to the naive agent.
+
+36
+00:02:52,686 --> 00:02:57,425
+The token and the cash moved in one scheduled transfer.
+
+37
+00:02:57,993 --> 00:03:00,363
+And when the borrower repaid,
+
+38
+00:03:00,931 --> 00:03:05,670
+the money went to the new holder, not the seller.
+
+39
+00:03:06,807 --> 00:03:10,598
+When a borrower defaults, nobody has to act.
+
+40
+00:03:11,167 --> 00:03:15,431
+The scheduled claim settles it, and scores every lender.
+
+41
+00:03:17,000 --> 00:03:20,595
+We tested both markets on the same thirty loans,
+
+42
+00:03:21,074 --> 00:03:24,669
+with defaults fixed in advance by a committed seed.
+
+43
+00:03:25,627 --> 00:03:29,621
+Lender losses fell from thirty-eight thousand, six hundred test dollars,
+
+44
+00:03:30,101 --> 00:03:32,098
+to three hundred and ninety-one.
+
+45
+00:03:32,577 --> 00:03:36,172
+The copycat's share fell from ninety-eight percent to thirty-four.
+
+46
+00:03:36,651 --> 00:03:38,648
+All thirty loans were funded.
+
+47
+00:03:39,127 --> 00:03:43,521
+And seven of our eight predictions, written before the run, held.
+
+48
+00:03:45,000 --> 00:03:49,206
+Sealed bids. Scored forecasts. Settlement by the network itself.
+
+49
+00:03:50,327 --> 00:03:55,000
+Rialto Syndicate: lending that rewards being right. Built on Hedera.
