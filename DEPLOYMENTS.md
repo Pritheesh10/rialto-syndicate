@@ -20,9 +20,25 @@ Testnet demo cash is configured as [0x55e9BAF7dCFe0e2A4E51e1BdeBB4e20d6247e365](
 | Hedera resource | Id | Purpose |
 |---|---|---|
 | Opinion topic (HCS) | [0.0.11739900](https://hashscan.io/testnet/topic/0.0.11739900) | Plain opinions published at reveal (`SYNDICATE_OPINION_TOPIC_ID`) |
-| Note board topic (HCS) | _pending_ | Note offers for DvP (`NOTE_BOARD_TOPIC_ID`) |
-| Gym seed commitments (HCS) | _pending_ | `keccak256(seed)` for seeds 1-3, posted before any testnet gym run (values in `gym/results/seed-commitments.json`) |
-| Note collection per bond (HTS NFT) | _pending_ | `script/syndicate/create-note-collection.sh` |
+| Note board topic (HCS) | [0.0.11763246](https://hashscan.io/testnet/topic/0.0.11763246) | Note offers for DvP (`NOTE_BOARD_TOPIC_ID`) |
+| Gym seed commitments (HCS) | [0.0.11762233](https://hashscan.io/testnet/topic/0.0.11762233) | #1-#3: post-hoc anchors for local seeds 1-3; #4: commitment for the testnet batch, posted before its first loan (`gym/results/seed-commitments-hcs.json`) |
+| Note collection, notes stack (HTS NFT) | [0.0.11763020](https://hashscan.io/testnet/token/0.0.11763020) | Notes minted at award and delivered to lenders (see check 3) |
+| Note collection, first registry (HTS NFT) | [0.0.11762324](https://hashscan.io/testnet/token/0.0.11762324) | Created, but no note ever minted: the 128-byte metadata bug (check 3) |
+
+### Contracts added on 6 December
+
+| Contract | Address | Why |
+|---|---|---|
+| Fast-clock SyndicateVault v2 | [0x8d548854627170079DBAbf454dc821dd59CDB516](https://hashscan.io/testnet/contract/0x8d548854627170079DBAbf454dc821dd59CDB516) | 180-second epoch, prior 1,000 dUSD, schedules `nextEpoch + 10 s` (check 1) |
+| Fast-clock SyndicateVault v1 (retired) | [0xFed8aEE6152F198664bd2fF91baCc549867ba4b4](https://hashscan.io/testnet/contract/0xFed8aEE6152F198664bd2fF91baCc549867ba4b4) | Kept as the record of two faults: prior 0, and a schedule booked at exactly `nextEpoch` |
+| Notes stack: Mandates | [0xA9415b967812eB7398d9bd44203CD15A4248d1f5](https://hashscan.io/testnet/contract/0xA9415b967812eB7398d9bd44203CD15A4248d1f5) | Fresh Mandates, so agents lend from their own balances and notes reach their keys |
+| Notes stack: CommitEscrow | [0x48fF78AcD8DEC0A81500182B9943c7C657F4b079](https://hashscan.io/testnet/contract/0x48fF78AcD8DEC0A81500182B9943c7C657F4b079) | |
+| Notes stack: Scorebook | [0xc00D30532FFFB024253095d69495227500Cf41ae](https://hashscan.io/testnet/contract/0xc00D30532FFFB024253095d69495227500Cf41ae) | |
+| Notes stack: SyndicateMarket | [0x96268Ff47D9E82B7F27e973f34a94AECA88512a8](https://hashscan.io/testnet/contract/0x96268Ff47D9E82B7F27e973f34a94AECA88512a8) | Same bytecode as the main market (24,052 B) |
+| Notes stack: ComplianceLens | [0x9939672f3F566DBdC9bC4a83C29701feA3903829](https://hashscan.io/testnet/contract/0x9939672f3F566DBdC9bC4a83C29701feA3903829) | |
+| Notes stack: NoteRegistry (fixed) | [0x87AFE1987708dEA743B3866E358D5dD1ceC12EA8](https://hashscan.io/testnet/contract/0x87AFE1987708dEA743B3866E358D5dD1ceC12EA8) | 38-byte packed metadata |
+
+Agent keys (6 Dec): careful `0x1Aff…4b51` (0.0.11762580), skimmer `0xf752…ECA2` (0.0.11762591), naive `0x12E6…7035` (0.0.11762599), borrower `0x0C1E…7635` (0.0.11762028). The first set of agent keys (`0x9C78…`, `0x599b…`, `0x0B6B…`) stays bound to the retired v1 vault in Mandates.
 
 ### Live loan evidence
 
@@ -79,16 +95,22 @@ script/syndicate/run-agents.sh            # careful, skimmer, naive bid on every
 
 The production vault keeps its 1-day epoch (`epochLength` is immutable); the fast-clock vault exists only so check 1 can be observed in minutes. The web app's `/syndicate/live` page reads all of this from the chain.
 
-### Testnet checks still to do (each is assumed, not yet observed)
+### Testnet checks, observed on 6 December
 
-These are listed in PROGRESS.md as open items, and each one gets a transaction link here once it has been seen on testnet:
-
-1. A vault `rebalance` fired **by its own HIP-1215 schedule** books the next one, so the schedule recurses from inside a scheduled call.
-2. An 8,000,000-gas scheduled claim is verified for three direct lenders on request #3. The 10-member case and vault hook remain to be verified on testnet. **Local measurement (6 Dec, `test/syndicate/ClaimGas.t.sol`):** the worst case (16 commits, 10 members, default, all graded) costs about 4.12M gas, so it fits the 8M budget with a 1.94x margin, short of the design's 2x. The permissionless `claim()` is the backstop.
-3. The HTS precompile accepts `NoteRegistry.createCollection` with the contract as KYC and supply key. `mintNotes` grants KYC and transfers.
-4. A note DvP: ScheduleCreate by the seller and ScheduleSign by the buyer execute both legs together.
-5. x402 through Blocky402: verify and settle a Hedera transfer for a memo.
-6. **Gas limits on keeper calls.** Explicit gas is set on `award`, `claim` and `repay` (agent: `AWARD_GAS`, `SETTLE_GAS`). Gas estimation alone lets the best-effort scheduling and hook calls run out of gas silently. The Credit Gym found this on anvil.
+1. **The vault's HIP-1215 rebalance recurses on its own. Observed.** On the fixed fast vault, the first `rebalance()` was called by hand ([tx](https://hashscan.io/testnet/transaction/0xc26ec1829016e72b426bcb228d1ad0b479b514ed5c3909d5a1e0d062469b5fb0)). The next three ran as scheduled calls by the network, each booking the one after it: epoch 1→2 [0.0.11762741](https://hashscan.io/testnet/schedule/0.0.11762741), 2→3 [0.0.11762780](https://hashscan.io/testnet/schedule/0.0.11762780), 3→4 [0.0.11762834](https://hashscan.io/testnet/schedule/0.0.11762834), and on from there.
+   - **Found on the way:** the v1 vault's scheduled call [0.0.11762426](https://hashscan.io/testnet/schedule/0.0.11762426) ran on time but reverted `TooEarly()` (selector `0x085de625`, 23,502 gas). On Hedera a scheduled call sees `block.timestamp` about one block behind its expiry second, so booking exactly `nextEpoch` fails. The vault now books `nextEpoch + SCHEDULE_MARGIN` (10 s), as the market already did for settlement; `test_rebalance_scheduleSurvivesTheBlockTimestampLag` covers it. Its first schedule, 0.0.11762312, had failed for lack of HBAR (`INSUFFICIENT_PAYER_BALANCE`): a 6M-gas schedule reserves about 11 HBAR.
+   - **Also found:** v1 was deployed with prior 0. After one loan all three agents tied at skill 0, so `max(0, skill + prior)` gave each a zero allocation and every commit reverted `OverAgentLimit`. `DeployFastVault` now defaults to the Credit Gym's prior of 1,000 dUSD.
+2. **A scheduled claim settles a default. Observed** on request #10: the borrower walked away, and the market's HIP-1215 `claim` ran as scheduled transaction `0.0.7314364-1796562887-276483436` (`scheduled: true`). Local worst case (16 commits, 10 members): about 4.12M of 8M gas, a 1.94x margin (`test/syndicate/ClaimGas.t.sol`).
+3. **HTS notes are minted at award and delivered. Observed** on the notes stack. Request #1 ([open](https://hashscan.io/testnet/transaction/0xb38bb109c608391b2b7720e01d64ca20f58e0cdb69ab1cfc1e4ea25b0f9de9e9)) was awarded with one note per position in [0.0.11763020](https://hashscan.io/testnet/token/0.0.11763020), delivered to skimmer (position 0), careful (1) and naive (2).
+   - **Found on the way, part 1:** the first registry never minted. `abi.encode` of four words is 128 bytes, and HTS caps NFT metadata at 100: a throwaway token confirmed that 100 B mints and 128 B returns `METADATA_TOO_LONG`. Metadata is now packed into 38 bytes, and `MockHTS` enforces the limit.
+   - **Found on the way, part 2:** on request #0 the notes were minted but kept in the treasury (`NoteKept`, rc 176 `ACCOUNT_KYC_NOT_GRANTED_FOR_TOKEN`). HTS grants KYC only to an associated account, and auto-association happens at transfer, after the grant. As designed, those positions keep paying their funders. A lender therefore associates the note token and calls the permissionless `approveHolder` before lending.
+4. **Note DvP via ScheduleCreate/ScheduleSign. Observed.** The careful agent sold note serial 5 (request #1, position 1) to the naive agent for 1.00 sdUSD, an HTS cash token [0.0.11763243](https://hashscan.io/testnet/token/0.0.11763243):
+   - The offer was posted to the [note board](https://hashscan.io/testnet/topic/0.0.11763246).
+   - The seller's ScheduleCreate [0.0.11763248](https://hashscan.io/testnet/schedule/0.0.11763248) and the buyer's ScheduleSign executed both legs in one scheduled CRYPTOTRANSFER (`0.0.11762580-1796564840-553634759`): NFT 0.0.11762580→0.0.11762599, and 1,000,000 units 0.0.11762599→0.0.11762580.
+   - `holderOf(1, 1)` then returned the buyer. At [repay](https://hashscan.io/testnet/transaction/0x7c6854f3b499395d8e5842aaafad261ffe94f6a7393df21453761ec2f92f6471), the buyer received 6.83 dUSD (its own position plus the bought one) and the seller received nothing.
+5. **Credit Gym on testnet. Observed.** The seed commitment was posted on HCS (0.0.11762233 #4) before the first loan. Requests #4, #8, #9 and #10 settled default, repay, repay and default, exactly as the committed rule said. See `gym/results/TESTNET.md`, which also records the cancelled #5-#7 and why.
+6. x402 through Blocky402: still to do (needs the facilitator URL).
+7. **Gas limits on keeper calls.** Explicit gas is set on `award`, `claim` and `repay` (agent: `AWARD_GAS`, `SETTLE_GAS`). Gas estimation alone lets the best-effort scheduling and hook calls run out of gas silently. The Credit Gym found this on anvil.
 
 ---
 
