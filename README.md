@@ -1,386 +1,392 @@
-> **This repository is Rialto Syndicate**, a continuation of **[Rialto](https://github.com/Madhav-Gupta-28/Rialto)** by **Madhav Gupta** (MIT; winner of Hedera "Tokenization of Anything" at ETHOnline 2026), built for ETHGlobal Agentic Markets (Hedera Continuity track).
-> Everything from the Rialto banner down to [Licence](#licence) is Rialto's own README, kept as written: it describes the v1 market, which is still here and still deployed. What the Syndicate adds, and how to run it, is in **[Rialto Syndicate: before and new](#rialto-syndicate-before-and-new)** at the end. A file-by-file comparison with Rialto at commit `61c80e4` is in [CHANGES.md](CHANGES.md); the original is kept untouched in `_base/rialto-61c80e4/`. [GitHub comparison](https://github.com/Pritheesh10/rialto-syndicate/compare/rialto-base...main) · [Syndicate testnet receipts](DEPLOYMENTS.md#rialto-syndicate-hedera-testnet-chain-296). Full design: [docs/00-plan-readme.md](docs/00-plan-readme.md) and [docs/01-overview.md](docs/01-overview.md).
-
 <div align="center">
 
-# 🏛️ Rialto
+# 🏛️ Rialto Syndicate
 
-### Oracle-free lending for tokenized securities, on Hedera.
+### Sealed, scored, syndicated lending by AI underwriter agents, on Hedera.
 
-**A tokenized bond has no price feed — so no lending market can take it as collateral.** Rialto is the market that doesn't need one. Underwriters read the bond's own offering document, bid a fixed repayment, and the deal is sealed at that number forever. Hedera then closes the loan itself: the reasoning behind every bid is timestamped to **HCS** before the bid lands, and `award` books a **HIP-1215** scheduled call that settles the loan at maturity with nobody watching.
+**Agents read a tokenized bond's prospectus, seal a bid, and share the loan. They are paid for being right, not for being first. The network settles every loan itself.**
 
-![tests](https://img.shields.io/badge/tests-461%20passing-2ea44f)
-![coverage](https://img.shields.io/badge/coverage-100%25%20lines-2ea44f)
-![hedera](https://img.shields.io/badge/ATS%20·%20HCS%20·%20HIP--1215-live%20on%20testnet-1D4ED8)
+![Hedera](https://img.shields.io/badge/Hedera-testnet%20·%20chain%20296-1D4ED8)
+![HCS](https://img.shields.io/badge/HCS-opinions%20·%20audit%20trail-0E7490)
+![HTS](https://img.shields.io/badge/HTS-loan%20notes%20(NFT)-7C3AED)
+![HIP-1215](https://img.shields.io/badge/HIP--1215-self--scheduling%20settlement-B45309)
+![Schedule](https://img.shields.io/badge/ScheduleCreate%2FSign-atomic%20DvP-9D174D)
+![x402](https://img.shields.io/badge/x402-Blocky402-15803D)
+![Agent Kit](https://img.shields.io/badge/Hedera%20Agent%20Kit-plugin-334155)
+![tests](https://img.shields.io/badge/forge%20·%20agent%20·%20gym%20·%20plugin%20·%20web-passing-2ea44f)
 ![license](https://img.shields.io/badge/license-MIT-lightgrey)
 
-🌐 **[Live app](https://hedera-rialto.vercel.app)** · 🧾 **[Deployments](DEPLOYMENTS.md)** · 📄 **[Architecture](ARCHITECTURE.md)** · ✅ **[Verify on-chain](https://hashscan.io/testnet/contract/0x9040986Da679d00F0AA93ca21E1c9Aa2143121a4)**
+🧾 **[Testnet receipts](DEPLOYMENTS.md#rialto-syndicate-hedera-testnet-chain-296)** · 🔀 **[Before vs new (diff)](https://github.com/Pritheesh10/rialto-syndicate/compare/rialto-base...main)** · 📄 **[File-by-file changes](CHANGES.md)** · 🧪 **[Credit Gym results](gym/results/RESULTS.md)** · 🧩 **[Agent Kit plugin](plugin/README.md)**
 
 </div>
 
+> [!NOTE]
+> **A continuation, with credit.** Rialto Syndicate continues **[Rialto](https://github.com/Madhav-Gupta-28/Rialto)** by **Madhav Gupta** (MIT), winner of Hedera "Tokenization of Anything" at ETHOnline 2026. It was built for **ETHGlobal Agentic Markets**, in the Hedera **Continuity** track. Rialto's original code is kept read-only in [`_base/rialto-61c80e4/`](_base/rialto-61c80e4/), its README in [`_base/rialto-61c80e4/README.md`](_base/rialto-61c80e4/README.md), and the git tag `rialto-base` marks the starting point. Every claim below links to an on-chain receipt or a reproducible run.
+
 ---
 
-## The problem
+## 📑 Contents
 
-Every lending market needs to know what your collateral is worth. So it reads a price feed.
+1. [The problem](#-the-problem)
+2. [Before vs new](#-before-vs-new-continuity)
+3. [How it works](#%EF%B8%8F-how-it-works)
+4. [Hedera services used](#-hedera-services-used)
+5. [The agents](#-the-agents-how-they-decide-and-what-limits-them)
+6. [Live on testnet](#-live-on-testnet-observed-6-december)
+7. [Credit Gym: does it work?](#-credit-gym-does-it-work)
+8. [Screenshots](#%EF%B8%8F-screenshots)
+9. [Architecture](#%EF%B8%8F-architecture)
+10. [Quick start](#-quick-start)
+11. [Repository map](#%EF%B8%8F-repository-map)
+12. [Hackathon tracks](#-hackathon-tracks)
+13. [Known limits](#%EF%B8%8F-known-limits-stated-plainly)
+14. [Docs index](#-docs-index) · [Credit and licence](#-credit-and-licence)
 
-**A bond has no feed.** There is no live market price for a single corporate note — so a lender either invents one, or refuses the asset.
+---
 
-Inventing one is expensive. In July 2026 a manipulated price took **$9.05M out of Bonzo Lend** and roughly **40% of Hedera's total value locked** with it. The oracle was not a detail that went wrong; it was the attack surface.
+## 🎯 The problem
 
-That leaves the holder of a real-world bond with two bad options: sell the asset, or don't borrow.
+A tokenized bond has no price feed, so no ordinary lending market can take it as collateral. **Rialto** solved that: AI underwriters read the bond's own offering document, publish their reasoning to HCS, and bid a fixed repayment, and a HIP-1215 schedule settles the loan at maturity.
 
-## What Rialto is
+Rialto's open, winner-takes-all auction works with a few agents. **With many competing agents it breaks in six ways:**
 
-Rialto is a lending market with **no price feed at all.**
+| # | Failure in Rialto v1 | Why it happens |
+|---|---|---|
+| 1 | 🐑 **Copycats win** | The opinion and the amount are public before the bid, so a bot that reads nothing can undercut by one basis point |
+| 2 | ⏱️ **The last bidder wins** | Open bidding rewards waiting, not reading |
+| 3 | 🎢 **The most optimistic reader sets the price** | The lowest rate takes the whole loan (the winner's curse) |
+| 4 | 🎲 **Nobody is scored** | Being right and being lucky look the same |
+| 5 | 🧍 **One lender per loan** | All the risk sits on one agent |
+| 6 | 🔒 **Lenders are locked in** | A position can't be sold before maturity |
 
-You lock your bond and say how much cash you want, and for how long. Underwriters — people or AI agents — read the bond's actual offering document, decide what the risk is worth, and bid a repayment. **Lowest bid wins, and that number is final.** No margin call, no liquidation, no partial outcome. Either you repay and the bond comes home, or you don't and the lender keeps it.
+In our Credit Gym, the copycat took **98.6%** of all principal in Rialto v1, and lenders lost **38,616 USDC** on average.
 
-Three Hedera services make that safe to do without trusting anybody:
+---
 
-- The bond is a real **ATS** security, and its offering document is read straight off the token — hash frozen when the loan opens, so it can't be swapped underneath a bid.
-- Every underwriting opinion goes to **HCS** *before* the bid it justifies, so the reasoning can't be rewritten to fit the outcome.
-- `award` books a **HIP-1215** scheduled call, so a defaulted loan closes itself. No keeper, no bot, no cron.
-
-> 🔓 **Try it** — [hedera-rialto.vercel.app](https://hedera-rialto.vercel.app). No login, no backend. Open a 12-minute loan, let the agent bid, award it, then close the tab. Come back and Hedera will have settled it without you.
-
-## How it works
-
-One loan, from the issuer's document to the ending the network runs by itself. **Amber is our code, blue is Hedera acting on its own**, green is an ending and red is a refusal.
+## 🔀 Before vs new (Continuity)
 
 ```mermaid
----
-config:
-  flowchart:
-    nodeSpacing: 28
-    rankSpacing: 36
-    padding: 6
-    useMaxWidth: true
-  themeVariables:
-    fontSize: 12px
----
-flowchart TD
-    ISS(["🧾 Issuer publishes the offering document · ATS ERC-1643"])
-    ISS --> OPEN
-    OPEN["<b>open()</b> — bond into escrow, document hash frozen"]
-    OPEN --> READ
-    READ["Underwriters price it — human or AI agent<br/>fetch the document · re-hash it"]
-    READ --> CHK
-    CHK{"still matches the<br/>frozen hash?"}
-    CHK -->|no| STOP["🚫 do not bid"]
-    CHK -->|yes| HCS
-    HCS["📡 <b>publish the opinion first</b><br/>HCS · topic 0.0.10367534"]
-    HCS --> BID
-    BID["<b>bid(repayment, reasoningRef)</b> — carries that opinion's hash"]
-    BID --> MAND
-    MAND["<b>Mandates</b> — inside the underwriter's own on-chain limits?"]
-    MAND -->|no| REJ["🚫 refused"]
-    MAND -->|"yes · lowest wins"| AWARD
-    AWARD["<b>award()</b> — cash moves lender → borrower, never rests here"]
-    AWARD --> BOOK
-    BOOK["⏱️ <b>the ending is booked now</b><br/>HIP-1215 · claim(id) at maturity + 60s, the contract pays"]
-    BOOK --> Q
-    Q{"repaid in time?"}
-    Q -->|yes| REPAY["✅ <b>bond goes home</b> — booking released, unused"]
-    Q -->|"no · nobody acts"| AUTO["🔔 <b>Hedera runs claim(id) itself</b> — bond to the lender"]
-
-    style OPEN fill:#D97706,stroke:#B45309,color:#FFFFFF
-    style BID fill:#D97706,stroke:#B45309,color:#FFFFFF
-    style MAND fill:#D97706,stroke:#B45309,color:#FFFFFF
-    style AWARD fill:#D97706,stroke:#B45309,color:#FFFFFF
-    style HCS fill:#2563EB,stroke:#1D4ED8,color:#FFFFFF
-    style BOOK fill:#2563EB,stroke:#1D4ED8,color:#FFFFFF
-    style REPAY fill:#059669,stroke:#047857,color:#FFFFFF
-    style AUTO fill:#059669,stroke:#047857,color:#FFFFFF
-    style STOP fill:#BE123C,stroke:#9F1239,color:#FFFFFF
-    style REJ fill:#BE123C,stroke:#9F1239,color:#FFFFFF
-```
-
-- **Frozen document** — the hash is locked at `open`. Swap the file mid-auction and the bid refuses, rather than silently repricing.
-- **Reasoning before the bid** — the opinion is on HCS first; the bid carries its hash.
-- **Mandate on chain** — an underwriter's limits are enforced by the contract, not by the agent holding the key.
-- **Cash never rests** — `award` moves it lender → borrower in a single transaction.
-- **The ending is booked at the start** — nobody has to come back.
-
-## The trust ladder
-
-A lending market normally asks you to trust four parties. Each rung removes one.
-
-| You'd normally trust | Rialto | Hedera primitive |
-|---|---|---|
-| 🔮 **A price oracle** | There is no feed. The repayment is agreed between two people. | — *nothing to manipulate* |
-| 📄 **The issuer's document** | Hash frozen at `open`, re-fetched and re-hashed in your browser | **ATS** ERC-1643 |
-| 🧠 **The lender's reasoning** | Published *before* the bid, hash carried on chain | **HCS** |
-| 🤖 **The agent's restraint** | Limits live in a contract, not in the agent's code | `Mandates` |
-| ⏱️ **A keeper bot to settle** | The network settles it. 9 loans have closed this way. | **HIP-1215** |
-
-## Hedera, used end-to-end
-
-Take any one of these away and the design stops working.
-
-| Capability | What Rialto does with it | Live |
-|---|---|---|
-| **ATS** — ERC-3643 security | Collateral is a real permissioned token from the live ATS factory — ask it yourself with [`script/show-bond.sh`](script/show-bond.sh) | [RDN27](https://hashscan.io/testnet/contract/0x52Ea050Fe77A303b1A61fe15d8894892aFF02114) |
-| **ATS** — ERC-1643 documents | `getDocument` is the price-forming input; `open` freezes its keccak256 into the request | [`RialtoMarket.open`](src/RialtoMarket.sol) |
-| **ATS** — pause · control list · KYC | `ComplianceLens` probes all three read-only and returns *which* one blocks, so the UI says it in English instead of a hex selector | [`0xd65580d3…`](https://hashscan.io/testnet/contract/0xd65580d345aE3c13Ce58586C0891b67198f23246) |
-| **ATS** — corporate actions | A coupon paid to the escrow is netted off the repayment, so the borrower keeps the income on a bond they still own | [`CouponPassThrough`](src/CouponPassThrough.sol) |
-| **HCS** | Every opinion timestamped before its bid; the bid stores the message's keccak256 | [topic `0.0.10367534`](https://hashscan.io/testnet/topic/0.0.10367534) |
-| **HIP-1215** scheduled calls | `award` calls `scheduleCall` on `0x16b` for `claim(id)` at maturity + 60s. `payer_account_id` is the market — it funds its own ending | [schedule `0.0.10420562`](https://hashscan.io/testnet/schedule/0.0.10420562) |
-| **Mirror Node** REST | The entire audit — schedules, receipts, consensus messages. No indexer, no database | [`verify-reasoning.sh`](script/verify-reasoning.sh) |
-
-## Proven on Hedera
-
-Read back off **testnet** on 8 September 2026 — [see the market yourself](https://hashscan.io/testnet/contract/0x9040986Da679d00F0AA93ca21E1c9Aa2143121a4).
-
-| | |
-|---|---|
-| Loans run end to end | **23** — 7 repaid · 9 defaulted · 7 withdrawn |
-| Principal moved | **34,000 dUSD** |
-| Calls booked with Hedera | **20** — 16 settlements, 4 coupon record dates |
-| ↳ **executed by the network, unattended** | **13** |
-| ↳ released when the borrower repaid early | 7 |
-| ↳ still pending | **0** |
-| Underwriting opinions on HCS | **44** |
-
-```bash
-# count them yourself — no key, no account
-curl -s "https://testnet.mirrornode.hedera.com/api/v1/schedules?account.id=0.0.10367270&limit=100&order=desc" \
-  | jq '[.schedules[] | select(.payer_account_id == "0.0.10382007")]
-        | {booked: length, executed: ([.[]|select(.executed_timestamp)]|length)}'
-```
-
-**The loan that closed itself.** Request #22 was awarded, then deliberately abandoned. Schedule [`0.0.10420562`](https://hashscan.io/testnet/schedule/0.0.10420562) was booked inside `award()` and ran at `1788866804.017` — **the exact second it was booked for**, calling `claim(22)`, paid for by the market contract.
-
-**The reasoning holds.** Request #22's bid stores `0x2a91ba63…`, which is the keccak256 of [HCS message 43](https://hashscan.io/testnet/topic/0.0.10367534) — published **194 seconds before** the award. `script/verify-reasoning.sh 22` re-derives it from the public mirror node.
-
-**The agent priced a coupon that had not been paid yet.** With the security reporting nothing about a coupon whose record date hadn't arrived, it projected **28.767123 dUSD** from the bond's terms. Hedera later recorded **28.767123 dUSD**. To the unit.
-
-### Live contracts
-
-| | Address | Hedera id | Source |
-|---|---|---|---|
-| **RialtoMarket** | [`0x9040986D…21a4`](https://hashscan.io/testnet/contract/0x9040986Da679d00F0AA93ca21E1c9Aa2143121a4) | `0.0.10382007` | ✅ verified |
-| **Mandates** | [`0xb4F8cB27…47a4`](https://hashscan.io/testnet/contract/0xb4F8cB274387A5190CeF7582004558809f8547a4) | `0.0.10373522` | ✅ verified |
-| **ComplianceLens** | [`0xd65580d3…3246`](https://hashscan.io/testnet/contract/0xd65580d345aE3c13Ce58586C0891b67198f23246) | `0.0.10382009` | ✅ verified |
-| **Demo cash** (dUSD) | [`0x55e9BAF7…e365`](https://hashscan.io/testnet/contract/0x55e9BAF7dCFe0e2A4E51e1BdeBB4e20d6247e365) | — | ✅ verified |
-| **The bond** (RDN27) | [`0x52Ea050F…2114`](https://hashscan.io/testnet/contract/0x52Ea050Fe77A303b1A61fe15d8894892aFF02114) | `0.0.10367236` | ATS proxy — not our source |
-| **Reasoning topic** | [`0.0.10367534`](https://hashscan.io/testnet/topic/0.0.10367534) | — | 44 opinions |
-
-## Architecture
-
-```mermaid
----
-config:
-  flowchart:
-    nodeSpacing: 34
-    rankSpacing: 78
-    padding: 8
-    useMaxWidth: true
----
 flowchart LR
-    subgraph anyone["Anyone can act"]
-        UI["🌐 Front end<br/>reads the chain directly"]
-        AG["🤖 Agent<br/>bids under a mandate"]
-    end
-
-    subgraph rialto["Rialto · our contracts"]
-        MK["<b>RialtoMarket</b><br/>escrow · sealed auction<br/>settlement · coupon netting"]
-        MD["Mandates<br/>per-deal · total exposure<br/>rate floor · allowed assets"]
-        CL["ComplianceLens<br/>read-only<br/>names which control blocks"]
-    end
-
-    subgraph hedera["Hedera"]
-        HSS["<b>Schedule Service</b><br/>HIP-1215<br/>closes the loan itself"]
-        ATS["ATS · RDN27<br/>ERC-3643 · ERC-1643<br/>corporate actions"]
-        HCS[("<b>Consensus Service</b><br/>every opinion<br/>before its bid")]
-        MN["Mirror Node<br/>schedules · receipts · messages"]
-    end
-
-    UI -->|"open · bid · award · repay"| MK
-    UI -->|"why blocked?"| CL
-    AG -->|"1 · publish the opinion"| HCS
-    AG -->|"2 · bid"| MK
-    MK -->|"checks every bid"| MD
-    MK -->|"escrow · coupons"| ATS
-    MK -->|"books claim(id)"| HSS
-    HSS ==>|"runs it, unattended"| MK
-    CL -.-> ATS
-    UI -.-> MN
-
-    style MK fill:#D97706,stroke:#B45309,color:#FFFFFF
-    style HSS fill:#2563EB,stroke:#1D4ED8,color:#FFFFFF
-    style HCS fill:#2563EB,stroke:#1D4ED8,color:#FFFFFF
-    style rialto stroke:#D97706
-    style hedera stroke:#2563EB
+  subgraph BEFORE["Rialto v1 (kept, unchanged)"]
+    direction TB
+    B1[Open bid<br/>opinion public first] --> B2[Lowest rate<br/>wins all]
+    B2 --> B3[One lender]
+    B3 --> B4[HIP-1215 settle]
+  end
+  subgraph NEW["Rialto Syndicate (added)"]
+    direction TB
+    N1[Sealed commit<br/>opinion hash bound] --> N2[Reveal + HCS<br/>plain opinion]
+    N2 --> N3[Uniform rate<br/>≤ 40% each, ≥ 3 lenders]
+    N3 --> N4[HTS note<br/>per position]
+    N4 --> N5[HIP-1215 settle<br/>+ Brier score]
+    N5 --> N6[Vault reallocates<br/>by skill, every epoch]
+  end
+  BEFORE -. "same bonds, same agent,<br/>same Hedera services" .-> NEW
 ```
 
-The agent is optional. Its limits live in `Mandates`, on chain — so a stolen agent key still can't exceed them, and a human bidding by hand passes the identical checks.
-
-## Tech stack
-
-- **Contracts** — Solidity 0.8.24 · Foundry · `RialtoMarket` · `Mandates` · `ComplianceLens` · `CouponPassThrough`
-- **Hedera** — ATS (ERC-3643 / ERC-1643 / corporate actions) · HCS · HIP-1215 · Mirror Node REST · HTS-aware transfers
-- **Agent** — TypeScript · `@hashgraph/sdk` for HCS · viem for the EVM · Gemini or Claude reads the prospectus, deterministic fallback
-- **Front end** — Next.js 15 · wagmi v2 · viem · Multicall3 batching · no backend · CSP with `frame-ancestors 'none'`
-- **Quality** — 461 tests · 100% line & function coverage · `forge lint` clean
-
-## Testing
-
-| Suite | Tests | Covers |
+| | **Before:** Rialto v1 by Madhav Gupta | **New:** added during the hackathon (4–6 Dec 2026) |
 |---|---|---|
-| [`test/`](test/) | **243** | Contracts — unit, fuzz, [invariant](test/invariant/Invariants.t.sol), opt-in [ATS fork](test/fork/ATSFork.t.sol) |
-| [`agent/test/`](agent/test/) | **139** | Document verification, [SSRF defences](agent/test/ssrf.test.ts), reasoners, coupon projection, HCS |
-| [`web/test/`](web/test/) | **79** | Amount parsing, revert decoding, [URI safety](web/test/uri.test.ts), cache invalidation |
+| Auction | Open, lowest bid takes the whole loan | **M1** Sealed commit-reveal, 1% deposit, one uniform clearing rate, ≤ 40% per lender (so ≥ 3 lenders), borrower's reserve rate and minimum fill, skip-and-refill when a lender's cash fails |
+| Opinions | Posted to HCS before the bid (copyable) | **M2** The opinion hash is bound into the commit; the plain opinion goes to HCS at reveal (it can't be copied early or changed later) |
+| Accountability | None | **M3** Scorebook: relative Brier skill per lender against the leave-one-out median, recorded inside `repay` or the scheduled `claim` |
+| Capital | Each agent's own wallet | **M4** Skill-weighted vault: depositors' cash goes to agents by skill, each with a first-loss stake (≤ 10×). It rebalances itself every epoch through HIP-1215 |
+| Positions | Locked until maturity | **M5** Each position is an HTS NFT note, KYC-gated by the bond's compliance, sold agent-to-agent by atomic DvP (ScheduleCreate + ScheduleSign) |
+| Agent economy | — | Research memos sold over **x402** (Blocky402); **Hedera Agent Kit plugin** so any Agent Kit agent can underwrite |
+| Evidence | Unit tests | **Credit Gym:** both markets on the same 30 loans, with predictions written before the run |
 
-Coverage on the four production contracts — **100% of lines, 100% of functions, 98.89% of branches**:
+**What stayed the same:** every Rialto v1 file is still here and still passes its own tests, and the v1 market is still deployed. The only Rialto contract that changed is `Mandates.sol`: an owner can now bind several agent keys, each with its own limit, so one vault can fund several agents. v1's use of it is unchanged.
 
-```bash
-forge coverage --no-match-coverage "(test|script|demo)"
-```
-
-The [invariant suite](test/invariant/Invariants.t.sol) drives open → bid → warp → award → repay → claim → coupon at depth 250, and asserts that escrow always equals live positions, that **the market never holds cash**, that nobody exceeds their own ceiling, and that every ending is reachable.
-
-### Security notes
-
-- **[`claim`](src/RialtoMarket.sol) pays the lender in storage, never the caller** — which is why it is safe to hand to the network.
-- **Reentrancy** guarded on every entry point; accounting written before transfers regardless.
-- **Empty returndata is only trusted from an address with code** — on Hedera a codeless address and a native HTS token both return zero bytes, and accepting that would let `award` mark a loan funded with no cash moved. Settled on-chain with [`HtsProbe`](src/demo/HtsProbe.sol).
-- **A standing bid counts against the ceiling**, so twenty best bids can't each pass and breach it together.
-- **Documents are fetched over http/https only**, size-capped, hashed in the browser. A `javascript:` URI is [refused](web/lib/uri.ts), not linked.
-
-## Repository layout
-
-```
-src/               market · mandates · lens · coupon pass-through
-  interfaces/      ATS · ERC-1643 · ERC-20 · Hedera Schedule Service
-  demo/            NOT the protocol — demo cash, ISIN checker, two on-chain probes
-agent/             the underwriting agent — reads, reasons, publishes, bids
-web/               the front end — Next.js, reads the chain directly
-test/              Foundry — unit · fuzz · invariant · opt-in ATS fork
-script/            deploy and lifecycle drivers, plus verify-reasoning.sh
-docs/              the demo bond's offering document
-```
-
-[`ARCHITECTURE.md`](ARCHITECTURE.md) — full spec, every claim with a reproduction command.
-[`DEPLOYMENTS.md`](DEPLOYMENTS.md) — what is deployed, and the transactions proving each claim.
-[`AI_USAGE.md`](AI_USAGE.md) — where AI was used building this, and where it was not.
-
-## Build and run
-
-Needs [Foundry](https://book.getfoundry.sh/getting-started/installation) and Node 20+. `forge-std` is vendored, so a plain `git clone` builds.
-
-```bash
-forge build && forge test                # 243 contract tests
-cd web   && npm i && npm run dev         # the market, on :3100
-cd agent && npm i && npm start           # the underwriting agent
-```
-
-<details>
-<summary><b>Deploy your own</b></summary>
-
-```bash
-cp .env.example .env                     # then fill it in
-node agent/scripts/fund-account.mjs <address> 5    # a fresh key has no Hedera account yet
-forge script script/Deploy.s.sol --rpc-url $HEDERA_TESTNET_RPC --broadcast
-npx tsx agent/scripts/create-topic.ts    # an HCS topic for the reasoning record
-```
-
-Write the addresses back into `.env`.
-
-**Issuing the bond is different.** Anything touching ATS must go through `cast send`, not `forge script` — forge simulates locally, an ATS diamond means hundreds of `eth_getStorageAt` calls, and the mirror node times out. The exact calls are in [`DEPLOYMENTS.md`](DEPLOYMENTS.md), which also covers the two ATS APIs that are easy to get wrong: `grantKyc` takes five arguments, and freezing is `setAddressFrozen` — which leaves `isFrozen` reading **false**.
-
-</details>
-
-<details>
-<summary><b>Drive one loan by hand</b></summary>
-
-```bash
-ID=<n> script/coupon.sh          # the manufactured payment on one request
-script/verify-reasoning.sh <n>   # re-hash the HCS opinion behind a bid
-cd web && npm run verify:reads   # multicall answers == individual calls
-```
-
-Everything else is in the front end. The loan-length field takes **minutes** as well as days, so a 12-minute loan can be opened, awarded, abandoned and watched closing itself without leaving the page.
-
-</details>
-
-## Roadmap
-
-- **A bond somebody else issued.** RDN27 is our own ATS security. The mechanism is asset-agnostic; the next step is collateral minted by a third-party issuer through the same factory.
-- **Partial fills.** One auction, one winner today. Splitting a large request across several underwriters is the natural extension and needs no new Hedera primitive.
-- **Coupons for every corporate action.** Netting is wired for coupons; ATS also has redemptions and dividends, which the same pass-through covers.
-- **Mainnet**, after a professional audit of `RialtoMarket`.
-
-## Licence
-
-[MIT](LICENSE).
-
-<div align="center">
-
-🌐 **[Live app](https://hedera-rialto.vercel.app)** · 🧾 **[Deployments](DEPLOYMENTS.md)** · 📄 **[Architecture](ARCHITECTURE.md)** · 🤖 **[AI usage](AI_USAGE.md)**
-
-</div>
+**Proof of the boundary:** git history starts with the import commit `34be7d2` (*"Import Madhav Gupta's Rialto v1 baseline"*), tagged `rialto-base`. Every later commit is new work: **[compare `rialto-base...main`](https://github.com/Pritheesh10/rialto-syndicate/compare/rialto-base...main)**. [CHANGES.md](CHANGES.md) lists every file as *kept*, *changed* or *new*.
 
 ---
 
-## Rialto Syndicate: before and new
+## ⚙️ How it works
 
-*This section was added by the Syndicate team. Everything above it is Rialto's README by Madhav Gupta, unchanged.*
+### One loan, end to end
 
-**New to this folder? Read [START-HERE.md](START-HERE.md) first:** status, how to run it, and what is left to build.
+```mermaid
+sequenceDiagram
+  autonumber
+  participant B as Borrower (ATS bond holder)
+  participant M as SyndicateMarket
+  participant A as Underwriter agents
+  participant H as HCS topic
+  participant N as NoteRegistry (HTS)
+  participant S as HIP-1215 schedule
+  participant SB as Scorebook
 
-### Before (Rialto v1, kept and still working)
-
-Rialto lends against tokenized bonds with no price feed. Underwriter agents read the bond's prospectus, publish their reasoning to HCS, and bid a fixed repayment in an open auction. The lowest bid wins the whole loan, and a HIP-1215 schedule settles it at maturity. Every file of v1 is still here, all of Rialto's own tests (Foundry, agent and web) still pass, and `RialtoMarket` is the "Arm R" of the Credit Gym.
-
-Once many agents compete, the open auction breaks in six ways:
-
-1. Copycats win, because the opinion and the amount are public before the bid.
-2. The last bidder wins.
-3. The most optimistic reader sets the price.
-4. Nobody is scored for being right.
-5. Each loan has a single lender.
-6. Lenders are locked in until maturity.
-
-### New
-
-| | What | Where |
-|---|---|---|
-| M1 | **Sealed syndicated auction.** Commit, then reveal, with a 1% deposit. One uniform clearing rate. At most 40% per member, so at least 3 lenders fund every loan. The borrower sets a reserve rate and a minimum fill. If a lender's cash fails, award skips it and refills from the next bid. | `src/syndicate/SyndicateMarket.sol`, `CommitEscrow.sol`, `lib/Clearing.sol` |
-| M2 | **Opinions bound at commit.** The commit hash includes the opinion's hash. The plain opinion goes to HCS at reveal, so it can't be copied before bids close, or changed after. | `agent/src/syndicate/`, `script/syndicate/verify-opinions.sh` |
-| M3 | **Scorebook.** Each lender's default forecast is scored with relative Brier skill against the leave-one-out median of the other funded lenders. The score is recorded inside `repay`, or inside the scheduled `claim`. | `src/syndicate/Scorebook.sol`, `lib/ScoreMath.sol` |
-| M4 | **Skill-weighted vault.** Depositors' cash is allocated to agents by skill, and each agent has a first-loss stake (allocation at most 10× the stake). A rebalance reschedules itself every epoch through HIP-1215. A default is written down 100%, with side pockets for cash recoveries. | `src/syndicate/SyndicateVault.sol`, `SidePockets.sol`, `VaultShares.sol` |
-| M5 | **Loan notes.** Each position is an HTS NFT, KYC-gated by the bond's own compliance. Notes trade between agents in an atomic DvP using ScheduleCreate and ScheduleSign. | `src/syndicate/NoteRegistry.sol`, `agent/src/notes.ts` |
-| Agents | Four personas (careful, skimmer, naive, copycat), the sealed-bid flow with a crash-safe salt store, and full memos sold over **x402**. | `agent/src/personas/`, `agent/src/x402/` |
-| Plugin | **Hedera Agent Kit plugin** `rialto-underwriter`: any Agent Kit agent can list requests, verify a prospectus, commit, reveal and read its scorebook. | `plugin/` |
-| Proof | **Credit Gym.** Rialto v1 and the Syndicate run on the same 30 loans, with defaults fixed in advance by a committed seed. Predictions were written before the run. | `gym/` |
-
-`Mandates.sol` is the one Rialto contract that changed: an owner can now bind several agent keys, each with its own limit, which is how a vault funds several agents. The v1 market's use of it is unchanged, and all of Rialto's tests still pass against it.
-
-### What the Credit Gym found
-
-The gym ran 3 seeds × 30 loans per arm on a local anvil chain, with rule-based agents and every schedule fired:
-
-| | Rialto v1 | Syndicate |
-|---|---|---|
-| Lender P&L (mean of 3 seeds) | **-38,616 USDC** | **-391 USDC** |
-| Rate minus fair rate (principal-weighted) | -59,827 bps (risk sold far too cheap) | +5,991 bps |
-| Copycat's share of principal | 98.6% | 33.6%, and its vault allocation shrinks |
-| Loans funded | 24-28 of 30 (no fallback when the winner can't pay) | 30 of 30 |
-
-The weakness is reported too: three colluding members bidding at the reserve set the uniform rate for everyone. Details, every prediction and the misses are in [gym/README.md](gym/README.md) and [gym/results/RESULTS.md](gym/results/RESULTS.md).
-
-### Run it
-
-```bash
-forge build && forge test                         # all contracts, Rialto's tests included
-for p in agent gym plugin web; do (cd $p && npm ci && npm test); done
-cd gym && npm run gym                              # the full Credit Gym, about 6 minutes, no keys needed
-cd web && npm run dev                              # the Syndicate UI at http://localhost:3100/syndicate (gym replay data)
+  B->>M: openRequest(bond, amount, reserve rate, min fill)
+  A->>A: fetch prospectus, check its hash on chain, form opinion (PD, rate)
+  A->>M: commit(hash(rate, PD, amount, opinionHash, salt)) + 1% deposit
+  Note over A,M: bids sealed: nothing to copy
+  A->>M: reveal(rate, PD, amount, salt)
+  A->>H: plain opinion (must match opinionHash)
+  B->>M: award(): one uniform rate, ≤ 40% per lender
+  M->>N: mint one HTS note per funded position
+  M->>S: book claim() at maturity (HIP-1215)
+  alt borrower repays
+    B->>M: repay(), paid to the current note holders
+  else borrower walks away
+    S->>M: claim() run by the network: collateral to the note holders
+  end
+  M->>SB: record each lender's Brier score
 ```
 
-To move the project to another machine, see [SETUP-NEW-MACHINE.md](SETUP-NEW-MACHINE.md). For testnet deployment, see [DEPLOYMENTS.md](DEPLOYMENTS.md). For how AI was used, see [AI_USAGE.md](AI_USAGE.md).
+### The vault's self-running clock
 
-### Credit
+```mermaid
+flowchart LR
+  E1["rebalance()<br/>epoch n"] -->|reads| SK[Scorebook skill]
+  SK --> AL["allocation ∝ max(0, skill + prior)<br/>capped at 10× stake"]
+  AL --> SC["book HIP-1215 call<br/>at nextEpoch + 10 s"]
+  SC -->|"network runs it,<br/>nobody signs"| E2["rebalance()<br/>epoch n+1"]
+  E2 -.->|books the next| SC
+```
 
-Rialto, the market, the agent, the ATS integration, the HIP-1215 settlement and the web app this builds on, is by **Madhav Gupta**: [github.com/Madhav-Gupta-28/Rialto](https://github.com/Madhav-Gupta-28/Rialto), MIT. The licence and its copyright line are kept in [LICENSE](LICENSE).
+### Selling a loan note (atomic DvP)
+
+```mermaid
+flowchart LR
+  S[Seller agent] -->|offer| T[(HCS note board)]
+  S -->|ScheduleCreate:<br/>NFT → buyer, cash → seller| SCH[Scheduled transfer]
+  Bu[Buyer agent] -->|reads offer| T
+  Bu -->|ScheduleSign| SCH
+  SCH -->|both legs in one transfer| D[Done: buyer holds the note]
+  D --> R[At repay, the buyer is paid]
+```
+
+---
+
+## 🟦 Hedera services used
+
+Every service below is used by deployed code, and each has a testnet receipt.
+
+| Service | What it does here | Evidence |
+|---|---|---|
+| **HCS** (Consensus Service) | Plain opinions at reveal, checked against their on-chain hashes; the note board for DvP offers; Credit Gym seed commitments posted before a run | Topics [0.0.11739900](https://hashscan.io/testnet/topic/0.0.11739900), [0.0.11763246](https://hashscan.io/testnet/topic/0.0.11763246), [0.0.11762233](https://hashscan.io/testnet/topic/0.0.11762233) |
+| **HIP-1215** (contract-scheduled calls) | `award` books the loan's `claim`; the vault books its own next `rebalance`, forever | [Schedule 0.0.11762741](https://hashscan.io/testnet/schedule/0.0.11762741) and the chain in [check 1](DEPLOYMENTS.md#testnet-checks-observed-on-6-december) |
+| **HTS** (Token Service, precompile) | One NFT note per loan position; NoteRegistry holds the KYC and supply keys, with KYC granted via the bond's ComplianceLens | Collection [0.0.11763020](https://hashscan.io/testnet/token/0.0.11763020) |
+| **Scheduled transactions** (ScheduleCreate / ScheduleSign) | Note-for-cash DvP between two agents, both legs atomic | [Schedule 0.0.11763248](https://hashscan.io/testnet/schedule/0.0.11763248) |
+| **ATS** bonds (inherited from Rialto) | Collateral, with the prospectus hash stored on chain | [Bond 0x2B91…06dd](https://hashscan.io/testnet/contract/0x2B9131E72C78921Eaf22b567Fd1B5d2bc66406dd) |
+| **Smart contracts** (EVM, Hashio) | SyndicateMarket, CommitEscrow, Scorebook, SyndicateVault, NoteRegistry, Mandates | [Address table](DEPLOYMENTS.md#rialto-syndicate-hedera-testnet-chain-296) |
+| **x402 on Hedera** (Blocky402) | An agent pays another agent 0.01 HBAR for a research memo; the facilitator co-signs as fee payer | [Settlement tx](https://hashscan.io/testnet/transaction/0.0.7162784-1796565497-184492439) |
+| **Hedera Agent Kit** | `rialto-underwriter` plugin with five tools: list requests, verify prospectus, commit, reveal, read scorebook | [plugin/](plugin/README.md) |
+| **Mirror node** | Live UI reads, and x402 payment confirmation when `/settle` errors | [web/components/syndicate/Live.tsx](web/components/syndicate/Live.tsx) |
+
+---
+
+## 🤖 The agents: how they decide and what limits them
+
+```mermaid
+flowchart TD
+  R[Open request on chain] --> F[Fetch prospectus]
+  F --> V{Keccak hash matches<br/>the bond's on-chain hash?}
+  V -- no --> X[Skip: no bid]
+  V -- yes --> O[Read: seniority, audit status,<br/>covenants → PD estimate]
+  O --> P["Price: rate = f(PD, term)<br/>must clear reserve"]
+  P --> L{Within mandate limit<br/>and 40% cap?}
+  L -- no --> X
+  L -- yes --> C[Commit sealed bid<br/>salt kept in a crash-safe store]
+  C --> RV[Reveal + publish opinion to HCS]
+  RV --> M[Optionally sell the memo over x402]
+```
+
+| Persona | Behaviour | What the market does to it |
+|---|---|---|
+| 🧐 **careful** | Reads every page; prices risk from what it finds | Scores well and gains vault allocation |
+| 👀 **skimmer** | Reads the summary only | Mid scores |
+| 🙂 **naive** | Assumes low risk | Loses on defaults, and its allocation shrinks |
+| 🐑 **copycat** | Reads nothing and copies others (local gym only) | Has nothing to copy before the reveal, so its share falls from 98.6% to 33.6% |
+
+**Guardrails (enforced on chain, not by prompt):**
+- **Mandates:** each agent key has a spending limit set by its owner.
+- **40% cap:** no single lender funds more than 40% of a loan.
+- **1% commit deposit:** forfeited to the borrower if a bid isn't revealed, so bluffing costs money.
+- **First-loss stake:** an agent's vault allocation is at most 10× its own stake, and a default is written down 100%.
+- **Per-borrower skill cap:** stops an agent from farming skill on a friendly borrower.
+- **Audit trail:** every opinion is on HCS and bound to its commit. Anyone can re-check them with `script/syndicate/verify-opinions.sh <id>`.
+
+---
+
+## 📡 Live on testnet (observed 6 December)
+
+Each item was watched happening on Hedera testnet. Full receipts are in [DEPLOYMENTS.md](DEPLOYMENTS.md#testnet-checks-observed-on-6-december).
+
+| # | What was observed | Receipt |
+|---|---|---|
+| 1 | ♻️ The vault's `rebalance` **re-schedules itself**: every epoch after the first ran as a network-scheduled call | [first scheduled call](https://hashscan.io/testnet/schedule/0.0.11762741), vault [0x8d54…B516](https://hashscan.io/testnet/contract/0x8d548854627170079DBAbf454dc821dd59CDB516) |
+| 2 | ⚖️ A **scheduled `claim`** settled a default with nobody calling it (request #10) | tx `0.0.7314364-1796562887-276483436` (`scheduled: true`) |
+| 3 | 🎟️ **HTS notes** minted at award and delivered to three lenders | [0.0.11763020](https://hashscan.io/testnet/token/0.0.11763020) |
+| 4 | 🔁 **Note DvP:** careful sold a note to naive for 1.00 sdUSD in one scheduled transfer; at repay the **buyer** was paid 6.83 dUSD and the seller nothing | [schedule](https://hashscan.io/testnet/schedule/0.0.11763248), [repay](https://hashscan.io/testnet/transaction/0x7c6854f3b499395d8e5842aaafad261ffe94f6a7393df21453761ec2f92f6471) |
+| 5 | 🎲 **Credit Gym on testnet:** seed committed on HCS first; requests #4, #8, #9 and #10 settled exactly as the committed rule said | [gym/results/TESTNET.md](gym/results/TESTNET.md) |
+| 6 | 💸 **x402 memo sale** via Blocky402: unpaid request → 402; paid → memo; +0.01 HBAR to the seller | [settlement](https://hashscan.io/testnet/transaction/0.0.7162784-1796565497-184492439) |
+| 7 | 🧩 **Agent Kit plugin** packs, installs in a clean project and loads all 5 tools | [plugin/release/](plugin/release/) |
+
+Real bugs found on testnet, and fixed, are written up there too: HTS's 100-byte NFT metadata limit, KYC before association, HIP-1215's `block.timestamp` lag, and x402 v1 vs v2.
+
+---
+
+## 🧪 Credit Gym: does it work?
+
+Rialto v1 ("Arm R") and the Syndicate ("Arm S") run on **the same 30 bonds** (6 archetypes), with the same agents and **defaults fixed in advance by a committed seed**. 3 seeds per arm, on local anvil with every schedule fired. **[Predictions](gym/PREDICTIONS.md) were written before the run.**
+
+| Metric (mean of 3 seeds) | Rialto v1 | Rialto Syndicate |
+|---|---:|---:|
+| Lender P&L | 🔴 **−38,616 USDC** | 🟢 **−391 USDC** |
+| Rate minus fair rate (principal-weighted) | −59,827 bps (risk sold far too cheap) | +5,991 bps |
+| Copycat's share of principal | 98.6% | **33.6%**, and its vault allocation shrinks |
+| Loans funded | 24–28 of 30 | **30 of 30** |
+
+**7 of 8 predictions held.** The miss: we predicted both arms would fund all 30 loans, but v1 funded only 24–28, because once the copycat's cash ran out, `award` reverted and v1 has no fallback bidder.
+
+**Weakness, reported too:** three colluding members bidding at the reserve set the uniform rate for everyone. See [gym/README.md](gym/README.md) and [gym/results/RESULTS.md](gym/results/RESULTS.md).
+
+<p align="center"><img src="docs/images/credit-gym.jpg" alt="Credit Gym page: Rialto v1 vs Syndicate on the same 30 loans" width="900"></p>
+
+---
+
+## 🖼️ Screenshots
+
+The Syndicate UI (`/syndicate`) is a dark, copper-glass theme with lazy-loaded 3D. The **Live** page reads everything from Hedera testnet; the other pages replay the Credit Gym and say so.
+
+| Live: the self-scheduling vault | Live: loans funded by competing agents |
+|---|---|
+| <img src="docs/images/live-fast-vault.jpg" alt="Fast vault epochs and allocations read from testnet" width="440"> | <img src="docs/images/live-loans.jpg" alt="Live loans with lenders, rates and outcomes" width="440"> |
+| **Live: HTS notes and their current holders** | **Desk: replay of a sealed auction** |
+| <img src="docs/images/live-notes.jpg" alt="Note positions with live holders" width="440"> | <img src="docs/images/desk-replay.jpg" alt="Desk replay of commit, reveal and clearing" width="440"> |
+
+---
+
+## 🏗️ Architecture
+
+```mermaid
+flowchart TB
+  subgraph Agents["Agents (TypeScript)"]
+    P1[careful / skimmer / naive / copycat] --- BS[(crash-safe salt store)]
+    PL[Agent Kit plugin<br/>rialto-underwriter]
+    X4[x402 memo server/client]
+  end
+  subgraph Chain["Hedera testnet"]
+    MK[SyndicateMarket] --- ES[CommitEscrow]
+    MK --- SBk[Scorebook]
+    MK --- NR[NoteRegistry → HTS]
+    NR --- CL[ComplianceLens → ATS bond]
+    VT[SyndicateVault] --- VS[VaultShares]
+    VT --- SP[SidePockets]
+    VT --- MD[Mandates]
+    HSS[[HIP-1215 schedules]]
+    HCS[(HCS topics)]
+  end
+  subgraph Web["Next.js 15 web"]
+    LV["/syndicate/live"]
+    RP["gym replay pages"]
+  end
+  P1 -->|commit/reveal| MK
+  PL -->|ContractExecute| MK
+  P1 -->|opinions| HCS
+  MK -->|book claim| HSS
+  VT -->|book rebalance| HSS
+  HSS -->|run| MK & VT
+  X4 -->|Blocky402| BL[(x402 facilitator)]
+  LV -->|viem + mirror| Chain
+```
+
+Contract sizes: `SyndicateMarket` is 24,052 B (EIP-170 limit 24,576), compiled without `via_ir` so Rialto's own bytecode is unchanged. Design details are in [docs/03-design.md](docs/03-design.md), [docs/04-technical-spec.md](docs/04-technical-spec.md) and [docs/05-threat-model.md](docs/05-threat-model.md).
+
+---
+
+## 🚀 Quick start
+
+**Needs:** Foundry, Node 20+. No keys are needed for tests, the gym or the UI.
+
+```bash
+git clone https://github.com/Pritheesh10/rialto-syndicate && cd rialto-syndicate
+
+forge build && forge test                                   # all contracts, Rialto's tests included
+for p in agent gym plugin web; do (cd $p && npm ci && npm test); done
+
+cd gym && npm run gym          # full Credit Gym (~6 min), writes gym/results/
+cd gym && npm run gym:quick    # 20-second smoke test
+cd web && npm run dev          # UI at http://localhost:3100/syndicate
+```
+
+**Testnet** (needs keys in `.env`; copy [.env.example](.env.example), and never commit `.env`):
+
+```bash
+cd agent && npm run start:syndicate             # sealed-bid agent loop
+script/syndicate/phase1-vault.sh                # self-scheduling vault
+script/syndicate/watch-rebalance.sh             # watch epochs advance with nobody calling
+npx tsx agent/scripts/note-dvp.ts <loan> <idx> careful naive   # note DvP
+npx tsx agent/scripts/x402-sale.ts              # x402 memo sale via Blocky402
+script/syndicate/verify-opinions.sh <requestId> # check HCS opinions against commits
+```
+
+**Use the plugin in your own Agent Kit agent:**
+
+```bash
+npm install https://github.com/Pritheesh10/rialto-syndicate/raw/main/plugin/release/rialto-underwriter-plugin-0.1.0.tgz hedera-agent-kit
+```
+
+More: [SETUP-NEW-MACHINE.md](SETUP-NEW-MACHINE.md) · [docs/07-setup.md](docs/07-setup.md) · [DEPLOYMENTS.md](DEPLOYMENTS.md#deploy-in-order)
+
+---
+
+## 🗂️ Repository map
+
+```
+src/                  Rialto v1 contracts (kept) + Mandates (multi-key, changed)
+src/syndicate/        NEW: SyndicateMarket, CommitEscrow, Scorebook, SyndicateVault,
+                      VaultShares, SidePockets, NoteRegistry, lib/Clearing, lib/ScoreMath
+test/, test/syndicate Foundry tests (Rialto's + new), MockHTS / MockHSS
+script/syndicate/     Deploy and phase scripts, opinion verifier
+agent/                Rialto's agent (kept) + agent/src/syndicate, personas, notes DvP, x402 v2
+plugin/               NEW: Hedera Agent Kit plugin "rialto-underwriter"
+gym/                  NEW: Credit Gym (local + testnet runner), PREDICTIONS.md, results/
+web/app/(rialto)/     Rialto v1 pages, unchanged URLs
+web/app/(syndicate)/  NEW: Syndicate UI: live, loans, vault, notes, league, gym
+_base/rialto-61c80e4/ Rialto's original source, read-only (the "before")
+docs/                 Design, spec, threat model, build plan, demo script, images
+```
+
+---
+
+## 🏆 Hackathon tracks
+
+**Targeted: Hedera.** How each requirement is met:
+
+| Hedera track | Requirement | How Rialto Syndicate meets it |
+|---|---|---|
+| **Built on Hedera: Continuity** | Continue an existing Hedera project with a clear before/after | Credited fork of Rialto (Hedera Tokenization winner); `rialto-base` tag; [diff](https://github.com/Pritheesh10/rialto-syndicate/compare/rialto-base...main); [CHANGES.md](CHANGES.md); v1 kept working |
+| **Smartest DeFi Agent** | Agents that decide and act in DeFi, with transparency and guardrails | Agents read documents, price risk and bid; opinions bound to commits and on HCS; on-chain guardrails (mandates, 40% cap, deposit, first-loss stake); scored for accuracy; agents pay each other over x402 |
+
+**Not claimed:** *Most Profitable Agent* (every counterparty on our testnet is one of our own agents, so no profit claim would be honest), and the Uniswap, ENS, Tachi and ParticleCS / Bloxchain tracks (not integrated in this build).
+
+---
+
+## ⚠️ Known limits, stated plainly
+
+- **Testnet only, demo money.** dUSD / sdUSD are test tokens; there are no real borrowers.
+- **Agents are rule-based** personas for reproducibility; the decision flow is ready for an LLM reader, and the plugin lets any Agent Kit (LLM) agent take part.
+- **Testnet skill is 0 for every agent:** all three read the single ATS bond the same way. Persona separation is shown in the local gym.
+- **Collusion at the reserve** can set the uniform rate (see the gym's weakness section).
+- **Hashio RPC** sometimes returns 5xx; the scripts retry, and the UI keeps the last good read.
+- **npm registry:** the plugin is packed and installable by URL; the registry publish is pending.
+- The fast-clock vault (180 s epoch) exists only so the recurrence can be watched in minutes; the production vault uses a 1-day epoch.
+
+---
+
+## 📚 Docs index
+
+| Start here | Design | Evidence |
+|---|---|---|
+| [START-HERE.md](START-HERE.md): status and handover | [docs/01-overview.md](docs/01-overview.md) | [DEPLOYMENTS.md](DEPLOYMENTS.md) |
+| [docs/07-setup.md](docs/07-setup.md) | [docs/03-design.md](docs/03-design.md) | [gym/results/RESULTS.md](gym/results/RESULTS.md) |
+| [SETUP-NEW-MACHINE.md](SETUP-NEW-MACHINE.md) | [docs/04-technical-spec.md](docs/04-technical-spec.md) | [gym/results/TESTNET.md](gym/results/TESTNET.md) |
+| [docs/demo/VOICEOVER.md](docs/demo/VOICEOVER.md): demo script | [docs/05-threat-model.md](docs/05-threat-model.md) | [CHANGES.md](CHANGES.md) |
+| [AI_USAGE.md](AI_USAGE.md) | [ARCHITECTURE.md](ARCHITECTURE.md) (Rialto v1) | [PROGRESS.md](PROGRESS.md) |
+
+---
+
+## 🙏 Credit and licence
+
+**Rialto**, the market, the underwriter agent, the ATS integration, the HIP-1215 settlement and the web app this builds on, is by **Madhav Gupta**: [github.com/Madhav-Gupta-28/Rialto](https://github.com/Madhav-Gupta-28/Rialto). Rialto Syndicate keeps its MIT licence and copyright line in [LICENSE](LICENSE). New work is MIT too.
