@@ -83,9 +83,24 @@ async function topicInfo(id: string, label: string): Promise<Topic> {
   return { id, label, messages: m?.sequence_number ?? 0, last: m?.consensus_timestamp };
 }
 
+/** Hashio serves reads from the mirror node and now and then answers 5xx or a bare revert: retry each read. */
+async function retry<T>(f: () => Promise<T>, tries = 4): Promise<T> {
+  for (let k = 0; ; k++) {
+    try {
+      return await f();
+    } catch (e) {
+      if (k + 1 >= tries) throw e;
+      await new Promise((r) => setTimeout(r, 1_500 * (k + 1)));
+    }
+  }
+}
+
 async function load(): Promise<Snapshot> {
-  const c = createPublicClient({ chain: hederaTestnet, transport: http() });
-  const reads = c as unknown as Parameters<typeof readLeague>[0];
+  const c = createPublicClient({ chain: hederaTestnet, transport: http(undefined, { retryCount: 3 }) });
+  const reads = {
+    readContract: (a: Parameters<typeof c.readContract>[0]) => retry(() => c.readContract(a)),
+    multicall: (a: Parameters<typeof c.multicall>[0]) => retry(() => c.multicall(a)),
+  } as unknown as Parameters<typeof readLeague>[0];
   const { market, scorebook, vault, notes } = SYNDICATE;
 
   const recent = isConfigured(market) ? await readRecentRequests(reads, market, 25) : [];
@@ -110,7 +125,7 @@ async function load(): Promise<Snapshot> {
   const collections: Collection[] = isConfigured(notes)
     ? await Promise.all(
         BONDS.map(async (bond) => {
-          const t = (await c.readContract({ address: notes, abi: noteRegistryAbi, functionName: "collectionOf", args: [bond] })) as Address;
+          const t = (await retry(() => c.readContract({ address: notes, abi: noteRegistryAbi, functionName: "collectionOf", args: [bond] }))) as Address;
           return { bond: bond as Address, token: /^0x0{40}$/.test(t) ? null : t };
         }),
       )
@@ -170,7 +185,8 @@ export default function Live() {
       ) : null}
       {err ? (
         <Glass className="live-card" style={{ marginBottom: 16 }}>
-          <span className="chip rose">Testnet RPC error</span> {err}. Retrying in 20 s.
+          <span className="chip rose">Testnet RPC hiccup</span> The latest read failed ({err}); retrying in 5 s.
+          {snap ? <> Showing the last good read, from {snap.at.toLocaleTimeString()}.</> : null}
         </Glass>
       ) : null}
       {configured && !snap && !err ? <p style={{ color: "var(--ink-2)" }}>Reading Hedera testnet…</p> : null}
