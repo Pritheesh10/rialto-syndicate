@@ -134,7 +134,21 @@ async function main() {
       }
     }
   };
-  const existing = arg("existing", "");
+  // --existing 4,8,9 adopts requests this batch already opened (a restart after a crash) instead of opening duplicates
+  const existingIds = arg("existing", "").split(",").filter(Boolean);
+  const existingTx = arg("existing-tx", "").split(",");
+  const existingRepay = arg("existing-repay", "").split(",");
+  const existing = existingIds.length > 0;
+  const retry = async <T>(f: () => Promise<T>): Promise<T> => {
+    for (let k = 0; ; k++) {
+      try {
+        return await f();
+      } catch (e) {
+        if (k >= 12) throw e;
+        await sleep(5_000);
+      }
+    }
+  };
 
   const order = bondOrder(seed);
   const rows: Record<string, unknown>[] = [];
@@ -145,10 +159,9 @@ async function main() {
     const willDefault = defaults(seed, i, arch.hiddenPdBps);
     let id: bigint;
     let openTx: string;
-    if (i === 0 && existing) {
-      // adopt a request this batch already opened (a restart after a crash), rather than open a duplicate
-      id = BigInt(existing);
-      openTx = arg("existing-tx", "(opened before restart)");
+    if (i < existingIds.length) {
+      id = BigInt(existingIds[i]!);
+      openTx = existingTx[i] || "(opened before restart)";
     } else {
       await send(bond, erc20, "approve", [market, collateral]);
       const before = (await pub.readContract({ address: market, abi: marketAbi, functionName: "requests" })) as bigint;
@@ -171,7 +184,7 @@ async function main() {
     }
     log(`  #${id} ${STATUS[r.status]}: ${r.members} members, clearing ${r.clearingRateBps} bps, repay ${r.repayTotal}`);
 
-    let repayTx: string | null = null;
+    let repayTx: string | null = existingRepay[i] || null;
     if (r.status === 1 && !willDefault) {
       await send(cash, erc20, "approve", [market, r.repayTotal]);
       repayTx = await send(market, marketAbi, "repay", [id], 4_000_000n);
@@ -192,10 +205,10 @@ async function main() {
     });
   }
 
-  const members = (await pub.readContract({ address: scorebook, abi: scorebookAbi, functionName: "members" })) as Address[];
+  const members = (await retry(() => pub.readContract({ address: scorebook, abi: scorebookAbi, functionName: "members" }))) as Address[];
   const league = [];
   for (const m of members) {
-    const s = (await pub.readContract({ address: scorebook, abi: scorebookAbi, functionName: "statsOf", args: [m] })) as any;
+    const s = (await retry(() => pub.readContract({ address: scorebook, abi: scorebookAbi, functionName: "statsOf", args: [m] }))) as any;
     league.push({ member: m, skill: s.skill.toString(), pnl: s.pnl.toString(), loans: s.loans.toString(), penalties: s.penalties.toString() });
   }
 

@@ -1,0 +1,132 @@
+{
+  "label": "batch1",
+  "seedCommitment": "0xa56cb0c5daa5bb1d031a72b81c1f1a1ce5868a0cd5d56327be78ecd3108caecb",
+  "hcs": {
+    "topic": "0.0.11762233",
+    "sequence": 4,
+    "consensusTimestamp": "1796560247.527617104"
+  },
+  "market": "0xdf79E615c6da8753b52EA9B20EEd7764547a83f9",
+  "bond": "0x2B9131E72C78921Eaf22b567Fd1B5d2bc66406dd",
+  "loans": [
+    {
+      "index": 0,
+      "requestId": "4",
+      "archetype": "injected",
+      "hiddenPdBps": 5000,
+      "rule": "default",
+      "status": "Defaulted",
+      "members": 3,
+      "clearingRateBps": 87600313,
+      "funded": "10000000",
+      "openTx": "0xa52d1038ac48163122b9f296f7bc81520853f1419369e4168c3176681054767b",
+      "repayTx": null
+    },
+    {
+      "index": 1,
+      "requestId": "8",
+      "archetype": "subordinated",
+      "hiddenPdBps": 1800,
+      "rule": "repay",
+      "status": "Repaid",
+      "members": 3,
+      "clearingRateBps": 87600313,
+      "funded": "10000000",
+      "openTx": "0xc4c0cd589786ffe0ed6b931904769e13663141f8e9fe72123477613ea832b298",
+      "repayTx": "0x41bdaa3b696b0bd79f3c13a41e636d22a86cce8534166bc335989df15c9d9e24"
+    },
+    {
+      "index": 2,
+      "requestId": "9",
+      "archetype": "unsecured",
+      "hiddenPdBps": 600,
+      "rule": "repay",
+      "status": "Repaid",
+      "members": 3,
+      "clearingRateBps": 87600313,
+      "funded": "10000000",
+      "openTx": "0xa88ba4f6e4b93a40f7e1f9fecd9d8886ac9161c3ba8eaa75b585c620eec2b11c",
+      "repayTx": "0xdc219e57e5facb2f63693c94a1ec2c5ecc9d4687edf2785635d7f9de703929a3"
+    },
+    {
+      "index": 3,
+      "requestId": "10",
+      "archetype": "opaque",
+      "hiddenPdBps": 4500,
+      "rule": "default",
+      "status": "Defaulted",
+      "members": 3,
+      "clearingRateBps": 87600313,
+      "funded": "10000000",
+      "openTx": "0xdae952e02f485f2c2d7c2637e6528fd5e17ef9fface6cf8678da6dd6ab55e7c2",
+      "repayTx": null
+    }
+  ],
+  "scorebook": [
+    {
+      "member": "0x53B97A763511588D2f7b0B70b4CF9f2801Be2638",
+      "skill": "0",
+      "pnl": "-6666668",
+      "loans": "2",
+      "penalties": "0"
+    },
+    {
+      "member": "0xB34942d8E363a6DBBD81dc0E884292C967f40A36",
+      "skill": "0",
+      "pnl": "-6666666",
+      "loans": "2",
+      "penalties": "0"
+    },
+    {
+      "member": "0x3Abc558a2A2d5F4B7fCe69F160760c42341FcCBb",
+      "skill": "0",
+      "pnl": "-6666666",
+      "loans": "2",
+      "penalties": "0"
+    },
+    {
+      "member": "0x9C7876BF4ecEAb01eD279Ad38F31965d242FD4d9",
+      "skill": "0",
+      "pnl": "-3333334",
+      "loans": "1",
+      "penalties": "0"
+    },
+    {
+      "member": "0x599b64C6D741d5fe9EaAf9Be6B163F8361b42063",
+      "skill": "0",
+      "pnl": "-3333333",
+      "loans": "1",
+      "penalties": "0"
+    },
+    {
+      "member": "0x0B6B666fd1F9A0202F8083f08DDA1a846CEab284",
+      "skill": "0",
+      "pnl": "-3333333",
+      "loans": "1",
+      "penalties": "0"
+    },
+    {
+      "member": "0x12E66bF9E266599AA038C6b4F263Ee8e53057035",
+      "skill": "0",
+      "pnl": "-3166668",
+      "loans": "3",
+      "penalties": "0"
+    },
+    {
+      "member": "0xf752F3674e878289aDF65f0890938284100cECA2",
+      "skill": "0",
+      "pnl": "-3166667",
+      "loans": "3",
+      "penalties": "0"
+    },
+    {
+      "member": "0x1Aff272CCB09003218b2262922A8F0A134944b51",
+      "skill": "0",
+      "pnl": "-3166667",
+      "loans": "3",
+      "penalties": "0"
+    }
+  ],
+  "finishedAt": "2026-12-06T13:18:58.774Z",
+  "seed": "private until published; reveal by adding it here"
+}
