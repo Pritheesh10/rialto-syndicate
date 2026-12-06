@@ -86,6 +86,7 @@ contract MockHtsNft {
  * checks that the caller holds the relevant key.
  */
 contract MockHTS {
+    int64 public constant METADATA_TOO_LONG = 233;
     int64 public constant SUCCESS = 22;
     int64 public constant INVALID_SIGNATURE = 7;
     int64 public constant ACCOUNT_KYC_NOT_GRANTED = 176;
@@ -120,6 +121,10 @@ contract MockHTS {
         MockHtsNft nft = MockHtsNft(token);
         serials = new int64[](metadata.length);
         if (msg.sender != nft.supplyKey()) return (INVALID_SIGNATURE, nft.totalSupply(), serials);
+        // Hedera rejects NFT metadata over 100 bytes; the mock must too.
+        for (uint256 i = 0; i < metadata.length; i++) {
+            if (metadata[i].length > 100) return (METADATA_TOO_LONG, nft.totalSupply(), new int64[](0));
+        }
         for (uint256 i = 0; i < metadata.length; i++) {
             serials[i] = nft.htsMint(metadata[i]);
         }

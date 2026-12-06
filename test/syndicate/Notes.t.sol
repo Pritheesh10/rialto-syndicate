@@ -50,6 +50,24 @@ contract NotesTest is SyndicateBase {
         assertEq(market.holderOf(id, 0), A);
     }
 
+    /// Hedera rejects NFT metadata over 100 bytes; the first testnet notes failed with METADATA_TOO_LONG.
+    function test_noteMetadata_fitsHtsLimit_andNamesThePosition() public {
+        uint256 id = _workedExample();
+        market.award(id);
+        bytes memory meta = nft.metadataOf(int64(uint64(_serial(id, 2))));
+        assertEq(meta.length, 38, "8 + 2 + 14 + 14 bytes");
+        assertLe(meta.length, 100);
+        uint64 loanId;
+        uint16 idx;
+        assembly {
+            let w := mload(add(meta, 32))
+            loanId := shr(192, w)
+            idx := and(shr(176, w), 0xffff)
+        }
+        assertEq(loanId, id);
+        assertEq(idx, 2);
+    }
+
     function test_soldNote_repaymentGoesToTheBuyer() public {
         uint256 id = _workedExample();
         market.award(id);

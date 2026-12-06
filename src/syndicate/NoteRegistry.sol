@@ -131,7 +131,11 @@ contract NoteRegistry {
 
         for (uint256 i = 0; i < cs.length; i++) {
             if (cs[i].filled == 0) continue;
-            int64 serial = _mint(token, abi.encode(id, i, cs[i].filled, cs[i].repayAmount));
+            // HTS caps NFT metadata at 100 bytes (abi.encode of four words is 128: METADATA_TOO_LONG).
+            // Packed: loan id (8) | position (2) | filled (14) | repay (14) = 38 bytes.
+            int64 serial = _mint(
+                token, abi.encodePacked(uint64(id), uint16(i), uint112(cs[i].filled), uint112(cs[i].repayAmount))
+            );
             if (serial == 0) continue;
             _notes[id][i] = Note({token: token, serial: serial});
 

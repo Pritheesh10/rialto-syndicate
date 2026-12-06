@@ -28,4 +28,4 @@ echo "== recent Rebalanced / RebalanceScheduled contract results"
 curl -s "$MIRROR/contracts/$V/results?order=desc&limit=10" | python -c "
 import sys,json
 for r in json.load(sys.stdin).get('results',[]):
-    print(r['timestamp'], r.get('from'), r['result'], 'https://hashscan.io/testnet/transaction/'+r['timestamp'])"
+    print(r['timestamp'], r.get('from'), r.get('result'), 'https://hashscan.io/testnet/transaction/'+r['timestamp'])"
