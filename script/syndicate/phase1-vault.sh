@@ -68,7 +68,9 @@ if [ ${#AGENTS[@]} -eq 0 ]; then
   mapfile -t AGENTS < <(cast call "$SCOREBOOK_ADDRESS" "members()(address[])" --rpc-url "$RPC" | tr -d '[] ' | tr ',' '\n')
 fi
 for A in "${AGENTS[@]}"; do
-  if [ "$(call "$V" 'agents(address)(address,uint256,uint256,uint256,uint256,uint256,bool)' "$A" | head -1)" != "0x0000000000000000000000000000000000000000" ]; then
+  # A failed read (Hashio 5xx) is not "registered": only a real operator address counts.
+  OPR=$(call "$V" 'agents(address)(address,uint256,uint256,uint256,uint256,uint256,bool)' "$A" 2>/dev/null | head -1 || true)
+  if [[ "$OPR" =~ ^0x[0-9a-fA-F]{40}$ && "$OPR" != "0x0000000000000000000000000000000000000000" ]]; then
     echo "== agent $A already registered"; continue
   fi
   echo "== register agent $A, stake $STAKE (operator $OP_ADDR)"

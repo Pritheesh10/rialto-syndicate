@@ -198,22 +198,22 @@ function Swatches({ loan }: { loan: ReplayLoan }) {
   const items = [
     {
       orb: "copper",
-      name: "Molten Copper",
-      meta: "Fill · funded of principal",
+      name: "Fill",
+      meta: "Outer ring · funded of principal",
       val: `${usd(v.fundedAmount, 0)} of ${usd(replay.config.principal, 0)}`,
       pct: pct(v.fillPct, 0),
     },
     {
       orb: "gold",
-      name: "Champagne Gold",
-      meta: "Price · clearing ÷ reserve",
+      name: "Price",
+      meta: "Middle ring · clearing ÷ reserve",
       val: `${bpsPct(v.rateBps)} of ${bpsPct(v.reserveRateBps)}`,
       pct: pct(v.rateOfReservePct, 0),
     },
     {
       orb: "emerald",
-      name: "Verdigris Emerald",
-      meta: "Discipline · largest member",
+      name: "Concentration",
+      meta: "Inner ring · largest member, capped at 40%",
       val: `${personaOf(v.largestPersona ?? "").label} · cap ${pct(MAX_SHARE, 0)}`,
       pct: pct(v.largestShare, 0),
     },

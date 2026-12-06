@@ -34,12 +34,15 @@ const BONDS = (process.env.NEXT_PUBLIC_BOND_ADDRESSES ?? "0x2B9131E72C78921Eaf22
   .split(",")
   .map((s) => s.trim())
   .filter(isConfigured);
-const FAST_VAULT = process.env.NEXT_PUBLIC_FAST_VAULT_ADDRESS || "0xFed8aEE6152F198664bd2fF91baCc549867ba4b4";
+const FAST_VAULT = process.env.NEXT_PUBLIC_FAST_VAULT_ADDRESS || "0x8d548854627170079DBAbf454dc821dd59CDB516";
+/** First fast vault: deployed with prior 0 and booked its rebalance at exactly nextEpoch, so the
+ *  network's call reverted TooEarly. Kept on the page as the record of that fault; see DEPLOYMENTS.md. */
+const FAST_VAULT_V1 = process.env.NEXT_PUBLIC_FAST_VAULT_V1_ADDRESS || "0xFed8aEE6152F198664bd2fF91baCc549867ba4b4";
 const SEED_TOPIC = process.env.NEXT_PUBLIC_GYM_SEED_TOPIC_ID || "0.0.11762233";
 
 /** Public agent addresses and the persona each one runs, e.g. "careful:0x…,skimmer:0x…". */
 const LABELS: Record<string, string> = Object.fromEntries(
-  (process.env.NEXT_PUBLIC_AGENT_LABELS || "careful:0x9C7876BF4ecEAb01eD279Ad38F31965d242FD4d9,skimmer:0x599b64C6D741d5fe9EaAf9Be6B163F8361b42063,naive:0x0B6B666fd1F9A0202F8083f08DDA1a846CEab284,agent A (5 Dec):0x53B97A763511588D2f7b0B70b4CF9f2801Be2638,agent B (5 Dec):0xB34942d8E363a6DBBD81dc0E884292C967f40A36,agent C (5 Dec):0x3Abc558a2A2d5F4B7fCe69F160760c42341FcCBb")
+  (process.env.NEXT_PUBLIC_AGENT_LABELS || "careful:0x1Aff272CCB09003218b2262922A8F0A134944b51,skimmer:0xf752F3674e878289aDF65f0890938284100cECA2,naive:0x12E66bF9E266599AA038C6b4F263Ee8e53057035,careful (v1 vault):0x9C7876BF4ecEAb01eD279Ad38F31965d242FD4d9,skimmer (v1 vault):0x599b64C6D741d5fe9EaAf9Be6B163F8361b42063,naive (v1 vault):0x0B6B666fd1F9A0202F8083f08DDA1a846CEab284,agent A (5 Dec):0x53B97A763511588D2f7b0B70b4CF9f2801Be2638,agent B (5 Dec):0xB34942d8E363a6DBBD81dc0E884292C967f40A36,agent C (5 Dec):0x3Abc558a2A2d5F4B7fCe69F160760c42341FcCBb")
     .split(",")
     .map((p) => p.split(":"))
     .filter((p) => p.length === 2 && isConfigured(p[1]!.trim()))
@@ -94,6 +97,7 @@ async function load(): Promise<Snapshot> {
   const vaultList = [
     { label: "Fast-clock vault (3-minute epoch, for watching HIP-1215 recurse)", address: FAST_VAULT },
     { label: "Production vault (1-day epoch)", address: vault as string },
+    { label: "Retired fast vault v1 (prior 0; its scheduled call reverted TooEarly)", address: FAST_VAULT_V1 },
   ].filter((v) => isConfigured(v.address)) as { label: string; address: Address }[];
   const vaults = await Promise.all(
     vaultList.map(async (v) => ({
@@ -183,7 +187,7 @@ export default function Live() {
                     ["SyndicateMarket", SYNDICATE.market],
                     ["Scorebook", SYNDICATE.scorebook],
                     ["NoteRegistry", SYNDICATE.notes],
-                    ...snap.vaults.map((v) => [v.address === FAST_VAULT ? "Fast-clock vault" : "Production vault", v.address] as const),
+                    ...snap.vaults.map((v) => [v.address === FAST_VAULT ? "Fast-clock vault" : v.address === FAST_VAULT_V1 ? "Fast vault v1 (retired)" : "Production vault", v.address] as const),
                   ] as const
                 ).map(([n, a]) => (
                   <a key={n} className="chip copper" href={`${SCAN}/contract/${a}`} target="_blank" rel="noreferrer">
