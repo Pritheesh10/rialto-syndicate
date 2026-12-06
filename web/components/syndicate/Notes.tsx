@@ -36,7 +36,8 @@ export default function Notes() {
             <Info />
             <span>
               <b style={{ color: "var(--ink)" }}>Preview.</b> Notes need the HTS precompile, so the Credit Gym (local anvil) ran with notes off. The cards below are the real positions of
-              replay loans drawn as the notes they would mint; live offers appear further down once a note board topic is configured.
+              replay loans drawn as the notes they would mint. On Hedera testnet, notes have been minted, delivered and sold by scheduled DvP: see{" "}
+              <a href="/syndicate/live" style={{ color: "var(--emerald, #5fd3a5)" }}>Live testnet</a>, where each note&apos;s current holder is read from the chain.
             </span>
           </div>
         </Glass>
@@ -141,7 +142,7 @@ export default function Notes() {
 }
 
 function OfferBoard() {
-  const topic = SYNDICATE.noteBoardTopic;
+  const topic = SYNDICATE.noteBoardTopic || "0.0.11763246";
   const [state, setState] = useState<{ kind: "off" } | { kind: "loading" } | { kind: "error"; msg: string } | { kind: "ok"; offers: (NoteOffer & { postedAt: string })[] }>(
     topic ? { kind: "loading" } : { kind: "off" },
   );
@@ -164,7 +165,7 @@ function OfferBoard() {
       <div className="card-head">
         <div>
           <h3>Note board</h3>
-          <div className="sub">Offers posted to an HCS topic, validated before display</div>
+          <div className="sub">Offers posted to HCS topic {topic}, validated, shown until they expire (a settled offer stays listed; Live testnet shows who holds the note)</div>
         </div>
         <span className={`chip ${state.kind === "ok" ? "emerald" : "ghost"}`}>{topic ? `topic ${topic}` : "not configured"}</span>
       </div>
