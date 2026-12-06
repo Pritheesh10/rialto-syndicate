@@ -38,6 +38,10 @@ const FAST_VAULT = process.env.NEXT_PUBLIC_FAST_VAULT_ADDRESS || "0x8d5488546271
 /** First fast vault: deployed with prior 0 and booked its rebalance at exactly nextEpoch, so the
  *  network's call reverted TooEarly. Kept on the page as the record of that fault; see DEPLOYMENTS.md. */
 const FAST_VAULT_V1 = process.env.NEXT_PUBLIC_FAST_VAULT_V1_ADDRESS || "0xFed8aEE6152F198664bd2fF91baCc549867ba4b4";
+/** Notes stack (6 Dec): same market bytecode, the fixed NoteRegistry, agents lending from their own keys. */
+const NOTES_MARKET = (process.env.NEXT_PUBLIC_NOTES_MARKET_ADDRESS || "0x96268Ff47D9E82B7F27e973f34a94AECA88512a8") as Address;
+const NOTES_REGISTRY = (process.env.NEXT_PUBLIC_NOTES_REGISTRY_ADDRESS || "0x87AFE1987708dEA743B3866E358D5dD1ceC12EA8") as Address;
+const NOTE_BOARD = process.env.NEXT_PUBLIC_NOTE_BOARD_TOPIC_ID || "0.0.11763246";
 const SEED_TOPIC = process.env.NEXT_PUBLIC_GYM_SEED_TOPIC_ID || "0.0.11762233";
 
 /** Public agent addresses and the persona each one runs, e.g. "careful:0x…,skimmer:0x…". */
@@ -65,14 +69,26 @@ const ago = (ts?: string) => (ts ? new Date(Number(ts.split(".")[0]) * 1000).toL
 
 type Loan = { id: bigint; request: SRequest; commits: CommitRow[] };
 type Topic = { id: string; label: string; messages: number; last?: string };
-type Collection = { bond: Address; token: Address | null };
+type Collection = { bond: Address; token: Address | null; registry: string };
 type Snapshot = {
   loans: Loan[];
   league: LeagueRow[];
   vaults: { label: string; address: Address; view: VaultView | null; hbar: bigint }[];
   collections: Collection[];
   topics: Topic[];
+  notePositions: NotePosition[];
   at: Date;
+};
+
+type NotePosition = {
+  id: bigint;
+  status: number;
+  idx: number;
+  lender: string;
+  filled: bigint;
+  token: Address | null;
+  serial: bigint;
+  holder: string;
 };
 
 async function topicInfo(id: string, label: string): Promise<Topic> {
@@ -126,20 +142,49 @@ async function load(): Promise<Snapshot> {
     ? await Promise.all(
         BONDS.map(async (bond) => {
           const t = (await retry(() => c.readContract({ address: notes, abi: noteRegistryAbi, functionName: "collectionOf", args: [bond] }))) as Address;
-          return { bond: bond as Address, token: /^0x0{40}$/.test(t) ? null : t };
+          return { bond: bond as Address, token: /^0x0{40}$/.test(t) ? null : t, registry: "first registry (no notes minted: 128-byte metadata bug)" };
         }),
       )
     : [];
+
+  if (isConfigured(NOTES_REGISTRY)) {
+    for (const bond of BONDS) {
+      const t = (await retry(() =>
+        c.readContract({ address: NOTES_REGISTRY, abi: noteRegistryAbi, functionName: "collectionOf", args: [bond as Address] }),
+      )) as Address;
+      collections.push({ bond: bond as Address, token: /^0x0{40}$/.test(t) ? null : t, registry: "notes stack" });
+    }
+  }
+
+  const notePositions: NotePosition[] = [];
+  if (isConfigured(NOTES_MARKET) && isConfigured(NOTES_REGISTRY)) {
+    for (const { id, request } of await readRecentRequests(reads, NOTES_MARKET, 10)) {
+      const cs = await readCommitments(reads, NOTES_MARKET, id);
+      for (const [idx, cm] of cs.entries()) {
+        if (cm.filled === 0n) continue;
+        const [token, serial] = (await retry(() =>
+          c.readContract({ address: NOTES_REGISTRY, abi: noteRegistryAbi, functionName: "noteOf", args: [id, BigInt(idx)] }),
+        )) as [Address, bigint];
+        const holder = (await retry(() =>
+          c.readContract({ address: NOTES_REGISTRY, abi: noteRegistryAbi, functionName: "holderOf", args: [id, BigInt(idx)] }),
+        )) as Address;
+        notePositions.push({
+          id, status: request.status, idx, lender: cm.member, filled: cm.filled,
+          token: /^0x0{40}$/.test(token) ? null : token, serial: BigInt(serial), holder,
+        });
+      }
+    }
+  }
 
   const topicIds: [string, string][] = (
     [
       [SYNDICATE.opinionTopic, "Agent opinions (published at reveal)"],
       [SEED_TOPIC, "Credit Gym seed commitments"],
-      [SYNDICATE.noteBoardTopic, "Note board (offers)"],
+      [SYNDICATE.noteBoardTopic || NOTE_BOARD, "Note board (DvP offers)"],
     ] as [string, string][]
   ).filter(([id]) => !!id);
   const topics = await Promise.all(topicIds.map(([id, label]) => topicInfo(id, label)));
-  return { loans, league, vaults, collections, topics, at: new Date() };
+  return { loans, league, vaults, collections, topics, notePositions, at: new Date() };
 }
 
 const tokenId = (a: string) => `0.0.${BigInt(a).toString()}`;
@@ -203,6 +248,8 @@ export default function Live() {
                     ["SyndicateMarket", SYNDICATE.market],
                     ["Scorebook", SYNDICATE.scorebook],
                     ["NoteRegistry", SYNDICATE.notes],
+                    ["Notes-stack market", NOTES_MARKET],
+                    ["Notes-stack NoteRegistry", NOTES_REGISTRY],
                     ...snap.vaults.map((v) => [v.address === FAST_VAULT ? "Fast-clock vault" : v.address === FAST_VAULT_V1 ? "Fast vault v1 (retired)" : "Production vault", v.address] as const),
                   ] as const
                 ).map(([n, a]) => (
@@ -415,11 +462,12 @@ export default function Live() {
                   <tr>
                     <th>Bond (ATS)</th>
                     <th>Note collection (HTS)</th>
+                    <th>Registry</th>
                   </tr>
                 </thead>
                 <tbody>
                   {snap.collections.map((c) => (
-                    <tr key={c.bond}>
+                    <tr key={c.bond + c.registry}>
                       <td className="num">
                         <a href={`${SCAN}/contract/${c.bond}`} target="_blank" rel="noreferrer">
                           {short(c.bond)} ↗
@@ -434,8 +482,75 @@ export default function Live() {
                           "not created yet"
                         )}
                       </td>
+                      <td>{c.registry}</td>
                     </tr>
                   ))}
+                </tbody>
+              </table>
+
+              <h3 style={{ marginTop: 22 }}>Notes on the notes-stack market</h3>
+              <p className="sub">
+                One note per funded position. When the current holder is not the lender, the note was sold, and repayment or a default claim now pays the holder.
+                Sales settle by ScheduleCreate (seller) and ScheduleSign (buyer), so both legs move together; offers are posted to the note board topic.
+              </p>
+              <table className="live-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Status</th>
+                    <th>Position · lender</th>
+                    <th>Filled (dUSD)</th>
+                    <th>Note</th>
+                    <th>Holder now</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {snap.notePositions.length === 0 ? (
+                    <tr>
+                      <td colSpan={6}>No funded positions yet.</td>
+                    </tr>
+                  ) : (
+                    snap.notePositions.map((n) => {
+                      const zero = /^0x0{40}$/.test(n.holder);
+                      const sold = !zero && n.holder.toLowerCase() !== n.lender.toLowerCase();
+                      return (
+                        <tr key={`${n.id}-${n.idx}`}>
+                          <td className="num">#{n.id.toString()}</td>
+                          <td>
+                            <span className={`chip ${STATUS_CHIP[n.status] ?? ""}`}>{STATUS[n.status] ?? n.status}</span>
+                          </td>
+                          <td>
+                            {n.idx} · {who(n.lender)}
+                          </td>
+                          <td className="num">{usd(n.filled)}</td>
+                          <td className="num">
+                            {n.token && n.serial > 0n ? (
+                              <a href={`${SCAN}/token/${tokenId(n.token)}/${n.serial}`} target="_blank" rel="noreferrer">
+                                {tokenId(n.token)} #{n.serial.toString()} ↗
+                              </a>
+                            ) : (
+                              "none"
+                            )}
+                          </td>
+                          <td>
+                            {zero ? (
+                              n.serial > 0n ? (
+                                <span title="Minted, but the lender's account was not associated at award, so the note stayed in the registry and the position pays the lender">
+                                  kept in registry; pays the lender
+                                </span>
+                              ) : (
+                                "no note; pays the lender"
+                              )
+                            ) : sold ? (
+                              <span className="chip emerald">sold to {who(n.holder)}</span>
+                            ) : (
+                              who(n.holder)
+                            )}
+                          </td>
+                        </tr>
+                      );
+                    })
+                  )}
                 </tbody>
               </table>
             </Glass>
