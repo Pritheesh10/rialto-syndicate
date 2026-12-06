@@ -27,7 +27,8 @@ contract DeployFastVault is Script {
         SyndicateMarket market = SyndicateMarket(payable(vm.envAddress("SYNDICATE_MARKET_ADDRESS")));
         Scorebook scorebook = Scorebook(vm.envAddress("SCOREBOOK_ADDRESS"));
         uint64 epoch = uint64(vm.envOr("FAST_EPOCH_SECONDS", uint256(180)));
-        int256 prior = vm.envOr("VAULT_PRIOR", int256(0));
+        // 1,000 dUSD, as in the Credit Gym: with prior 0, agents tied at skill 0 get no allocation.
+        int256 prior = vm.envOr("FAST_VAULT_PRIOR", int256(1_000e6));
         uint16 probation = uint16(vm.envOr("VAULT_PROBATION_BPS", uint256(200)));
 
         vm.startBroadcast(pk);

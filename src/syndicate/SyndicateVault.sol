@@ -36,6 +36,9 @@ contract SyndicateVault is SidePockets, ISyndicateFunder {
     address private constant HSS = address(0x16b);
     int64 private constant HSS_SUCCESS = 22;
     uint256 public constant REBALANCE_GAS = 6_000_000;
+    /// Scheduled calls run with block.timestamp a block (~2 s) behind their expiry second,
+    /// so a call booked for exactly nextEpoch reverts TooEarly. Book it a little later.
+    uint64 public constant SCHEDULE_MARGIN = 10;
     uint256 public constant FEE_BPS = 1_000; // 10% of the interest an agent earns for the vault
     uint256 public constant STAKE_MULTIPLE = 10; // allocation <= 10 x first-loss stake
     uint256 private constant VIRTUAL_SHARES = 1e3; // blunts the first-depositor inflation attack
@@ -324,7 +327,7 @@ contract SyndicateVault is SidePockets, ISyndicateFunder {
     }
 
     function _scheduleNext() private {
-        uint256 at = uint256(nextEpoch);
+        uint256 at = uint256(nextEpoch) + SCHEDULE_MARGIN;
         (bool ok, bytes memory data) = HSS.staticcall(
             abi.encodeWithSelector(IHederaScheduleService.hasScheduleCapacity.selector, at, REBALANCE_GAS)
         );

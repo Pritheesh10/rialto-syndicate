@@ -208,6 +208,20 @@ contract VaultTest is SyndicateBase {
         assertEq(hss.count(), 2, "and booked the one after");
     }
 
+    /// On Hedera a scheduled call sees block.timestamp about one block behind its
+    /// expiry second; booking exactly nextEpoch made the testnet call revert TooEarly.
+    function test_rebalance_scheduleSurvivesTheBlockTimestampLag() public {
+        MockHSS hss = _installHSS();
+        _register(kA, 500 * USDC);
+        vault.rebalance();
+        (, uint256 expiry,,,,) = hss.scheduled(0);
+        assertEq(expiry, uint256(vault.nextEpoch()) + vault.SCHEDULE_MARGIN());
+        vm.warp(expiry - 2);
+        (bool ok,) = hss.fire(0);
+        assertTrue(ok, "runs even when the block is 2 s behind its expiry");
+        assertEq(vault.epoch(), 2);
+    }
+
     function test_withdraw_paidAtEpochEnd_fromIdleCash() public {
         vm.prank(dep2);
         vault.deposit(50_000 * USDC, dep2);
