@@ -398,7 +398,7 @@ export default function Film() {
         <div className="kicker" {...at(83.7)}>What's new · 3 of 5 · opinions bound at commit</div>
         <h2 className="h2" {...at(84)}>The opinion is <em>locked inside the bid.</em></h2>
         <div className="flow">
-          <div className="step" {...at(85)}><span className="n">a</span><b>Opinion</b><small>"Read all pages. Senior secured. PD 4%."</small></div>
+          <div className="step" {...at(85)}><span className="n">a</span><b>Opinion</b><small>"Read all pages. senior secured, accounts not stated as audited. PD 4%."</small></div>
           <span className="arrow" {...at(85.6)}>→</span>
           <div className="step" {...at(86)}><span className="n">b</span><b>opinionHash in the commit</b><small>can't be copied or changed</small></div>
           <span className="arrow" {...at(86.6)}>→</span>
@@ -506,7 +506,7 @@ export default function Film() {
           <div className="steps">
             <div {...at(184)}><span className="n">1</span>The claim was booked at award (HIP-1215)</div>
             <div {...at(186.4)}><span className="n">2</span>The network ran it: <code>scheduled: true</code></div>
-            <div {...at(188.6)}><span className="n">3</span>Collateral went to the note holders</div>
+            <div {...at(188.6)}><span className="n">3</span>Collateral went to the lenders</div>
             <div {...at(190.8)}><span className="n">4</span>Every lender's forecast was scored</div>
           </div>
           <code className="tx" {...at(192)}>tx 0.0.7314364-1796562887-276483436</code>
