@@ -1,6 +1,6 @@
 import type { AddressInfo } from "node:net";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { AccountId, PrivateKey, TransactionId } from "@hashgraph/sdk";
+import { AccountId, PrivateKey, Transaction, TransactionId } from "@hashgraph/sdk";
 import { buildDvpSchedule, buildDvpTransfer, parseOffer, postOffer, type NoteOffer } from "../src/notes.js";
 import { LocalPublisher } from "../src/hcs.js";
 import { startMemoServer, memoHashOf, type MemoShop } from "../src/x402/server.js";
@@ -67,7 +67,7 @@ describe("x402 memo sales", () => {
     },
     async settle(p: PaymentPayload) {
       settled.push(p);
-      return { success: true, transaction: "0.0.3003@1700000000.000000001", network: "hedera-testnet", payer: "0.0.3003" };
+      return { success: true, transaction: "0.0.7162784@1700000000.000000001", network: "hedera:testnet", payer: "0.0.3003" };
     },
   };
   let base = "";
@@ -77,8 +77,9 @@ describe("x402 memo sales", () => {
     const shop: MemoShop = {
       memos: new Map([[hash, memo]]),
       payTo: "0.0.2002",
-      asset: "0.0.429274",
-      network: "hedera-testnet",
+      asset: "0.0.0",
+      network: "hedera:testnet",
+      feePayer: "0.0.7162784",
       price: 500_000n,
       facilitator,
       baseUrl: "http://127.0.0.1",
@@ -93,7 +94,8 @@ describe("x402 memo sales", () => {
     const res = await fetch(`${base}/memo/${hash}`);
     expect(res.status).toBe(402);
     const body = (await res.json()) as { accepts: PaymentRequirements[] };
-    expect(body.accepts[0]!.maxAmountRequired).toBe("500000");
+    expect(body.accepts[0]!.amount).toBe("500000");
+    expect(body.accepts[0]!.extra.feePayer).toBe("0.0.7162784");
   });
 
   it("sells the memo for a signed Hedera transfer and the bytes match the hash", async () => {
@@ -102,6 +104,28 @@ describe("x402 memo sales", () => {
     expect(out.memo).toBe(memo);
     expect(settled).toHaveLength(1);
     expect(out.receipt).toMatchObject({ success: true });
+    // v2: the transaction id belongs to the facilitator's fee payer; the buyer signed only its debit
+    const tx = Transaction.fromBytes(Buffer.from(settled[0]!.payload.transaction, "base64"));
+    expect(tx.transactionId!.accountId!.toString()).toBe("0.0.7162784");
+    expect(settled[0]!.accepted.payTo).toBe("0.0.2002");
+  });
+
+  it("delivers when /settle errors but the transfer reached consensus", async () => {
+    const flaky: MemoShop = {
+      memos: new Map([[hash, memo]]), payTo: "0.0.2002", asset: "0.0.0", network: "hedera:testnet", feePayer: "0.0.7162784",
+      price: 500_000n, baseUrl: "http://127.0.0.1",
+      facilitator: { verify: facilitator.verify, settle: async () => { throw new Error("facilitator /settle answered 502"); } },
+      confirm: async (txId) => txId.startsWith("0.0.7162784@"),
+    };
+    const srv = await startMemoServer(flaky, 0);
+    try {
+      const url = `http://127.0.0.1:${(srv.address() as AddressInfo).port}/memo/${hash}`;
+      const out = await buyMemo(url, hederaPayer("0.0.3003", PrivateKey.generateECDSA().toStringRaw()), 1_000_000n);
+      expect(out.memo).toBe(memo);
+      expect(out.receipt).toMatchObject({ success: true, network: "hedera:testnet" });
+    } finally {
+      srv.close();
+    }
   });
 
   it("refuses to pay above the buyer's limit", async () => {

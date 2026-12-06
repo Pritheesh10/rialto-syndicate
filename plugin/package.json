@@ -1,14 +1,42 @@
 {
   "name": "rialto-underwriter-plugin",
   "version": "0.1.0",
-  "private": true,
   "type": "module",
   "description": "Hedera Agent Kit plugin: lets any Agent Kit agent underwrite on Rialto Syndicate (list requests, verify documents, commit and reveal sealed bids, read its scorebook).",
-  "main": "src/index.ts",
+  "license": "MIT",
+  "author": "Rialto Syndicate contributors (continues Rialto by Madhav Gupta, MIT)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Pritheesh10/rialto-syndicate.git",
+    "directory": "plugin"
+  },
+  "keywords": [
+    "hedera",
+    "hedera-agent-kit",
+    "agent-kit-plugin",
+    "lending",
+    "underwriting",
+    "hip-1215"
+  ],
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "example": "tsx examples/minimal-agent.ts"
+    "example": "tsx examples/minimal-agent.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "prepublishOnly": "npm run build && npm test"
   },
   "peerDependencies": {
     "hedera-agent-kit": "^3.8.0"

@@ -1,4 +1,4 @@
-import { AccountId, PrivateKey, TokenId, TransactionId, TransferTransaction } from "@hashgraph/sdk";
+import { AccountId, Client, Hbar, PrivateKey, TokenId, TransactionId, TransferTransaction } from "@hashgraph/sdk";
 import { keccak256, toBytes } from "viem";
 import { decodeHeader, encodeHeader, type PaymentPayload, type PaymentRequirements } from "./types.js";
 
@@ -22,11 +22,11 @@ export async function buyMemo(
     const body = (await res.json()) as { accepts: PaymentRequirements[] };
     const r = body.accepts.find((a) => a.scheme === "exact");
     if (!r) throw new Error("no payment scheme this client supports");
-    if (BigInt(r.maxAmountRequired) > maxPrice) throw new Error(`price ${r.maxAmountRequired} exceeds limit ${maxPrice}`);
+    if (BigInt(r.amount) > maxPrice) throw new Error(`price ${r.amount} exceeds limit ${maxPrice}`);
     const payload = await pay(r);
     res = await fetchImpl(url, { headers: { "x-payment": encodeHeader(payload) } });
   }
-  if (res.status !== 200) throw new Error(`memo request answered ${res.status}`);
+  if (res.status !== 200) throw new Error(`memo request answered ${res.status}: ${(await res.text()).slice(0, 400)}`);
   const memo = await res.text();
   if (keccak256(toBytes(memo)) !== expected) throw new Error("memo does not match its hash");
   const h = res.headers.get("x-payment-response");
@@ -34,26 +34,34 @@ export async function buyMemo(
 }
 
 /**
- * A Hedera payer: a signed HTS transfer of the asked amount to `payTo`, which the
- * facilitator submits. Built with explicit node ids so it can be signed offline.
+ * A Hedera payer for the x402 v2 `exact` scheme: a transfer of the asked amount to
+ * `payTo`, with the facilitator's fee payer as the transaction's payer account.
+ * The buyer signs its own debit only; the facilitator co-signs and submits, so the
+ * buyer cannot be charged more than `amount` and pays no network fee.
  */
-export function hederaPayer(accountId: string, privateKey: string, nodeAccountId = "0.0.3"): Payer {
+export function hederaPayer(accountId: string, privateKey: string): Payer {
   return async (r) => {
-    const amount = Number(BigInt(r.maxAmountRequired));
-    const token = TokenId.fromString(r.asset);
-    const tx = new TransferTransaction()
-      .addTokenTransfer(token, AccountId.fromString(accountId), -amount)
-      .addTokenTransfer(token, AccountId.fromString(r.payTo), amount)
-      .setTransactionId(TransactionId.generate(AccountId.fromString(accountId)))
-      .setNodeAccountIds([AccountId.fromString(nodeAccountId)])
-      .setTransactionMemo(`x402 ${r.resource}`.slice(0, 100))
-      .freeze();
-    const signed = await tx.sign(PrivateKey.fromStringECDSA(privateKey));
-    return {
-      x402Version: 1,
-      scheme: "exact",
-      network: r.network,
-      payload: { transaction: Buffer.from(signed.toBytes()).toString("base64") },
-    };
+    const feePayer = r.extra?.feePayer;
+    if (typeof feePayer !== "string") throw new Error("payment requirements carry no extra.feePayer");
+    const amount = BigInt(r.amount);
+    if (amount <= 0n) throw new Error("amount must be positive");
+    const me = AccountId.fromString(accountId);
+    const to = AccountId.fromString(r.payTo);
+    const tx = new TransferTransaction();
+    if (r.asset === "0.0.0" || r.asset.toUpperCase() === "HBAR") {
+      tx.addHbarTransfer(me, Hbar.fromTinybars((-amount).toString())).addHbarTransfer(to, Hbar.fromTinybars(amount.toString()));
+    } else {
+      const token = TokenId.fromString(r.asset);
+      tx.addTokenTransfer(token, me, -amount).addTokenTransfer(token, to, amount);
+    }
+    tx.setTransactionId(TransactionId.generate(AccountId.fromString(feePayer)));
+    const client = r.network === "hedera:mainnet" ? Client.forMainnet() : Client.forTestnet();
+    try {
+      tx.freezeWith(client);
+      const signed = await tx.sign(PrivateKey.fromStringECDSA(privateKey.replace(/^0x/, "")));
+      return { x402Version: 2, accepted: r, payload: { transaction: Buffer.from(signed.toBytes()).toString("base64") } };
+    } finally {
+      client.close();
+    }
   };
 }

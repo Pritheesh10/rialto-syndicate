@@ -109,8 +109,14 @@ The production vault keeps its 1-day epoch (`epochLength` is immutable); the fas
    - The seller's ScheduleCreate [0.0.11763248](https://hashscan.io/testnet/schedule/0.0.11763248) and the buyer's ScheduleSign executed both legs in one scheduled CRYPTOTRANSFER (`0.0.11762580-1796564840-553634759`): NFT 0.0.11762580→0.0.11762599, and 1,000,000 units 0.0.11762599→0.0.11762580.
    - `holderOf(1, 1)` then returned the buyer. At [repay](https://hashscan.io/testnet/transaction/0x7c6854f3b499395d8e5842aaafad261ffe94f6a7393df21453761ec2f92f6471), the buyer received 6.83 dUSD (its own position plus the bought one) and the seller received nothing.
 5. **Credit Gym on testnet. Observed.** The seed commitment was posted on HCS (0.0.11762233 #4) before the first loan. Requests #4, #8, #9 and #10 settled default, repay, repay and default, exactly as the committed rule said. See `gym/results/TESTNET.md`, which also records the cancelled #5-#7 and why.
-6. x402 through Blocky402: still to do (needs the facilitator URL).
-7. **Gas limits on keeper calls.** Explicit gas is set on `award`, `claim` and `repay` (agent: `AWARD_GAS`, `SETTLE_GAS`). Gas estimation alone lets the best-effort scheduling and hook calls run out of gas silently. The Credit Gym found this on anvil.
+6. **x402 memo sale through Blocky402. Observed.** The facilitator is `https://api.testnet.blocky402.com` (x402 v2, network `hedera:testnet`, fee payer 0.0.7162784 from `/supported`). In `agent/scripts/x402-sale.ts`:
+   - The careful agent (0.0.11762580) served a memo behind HTTP 402, and the unpaid request answered 402.
+   - The naive agent (0.0.11762599) signed a 0.01 HBAR TransferTransaction whose payer account is the facilitator.
+   - Blocky402 verified, co-signed and submitted it. Settlements: [0.0.7162784-1796565497-184492439](https://hashscan.io/testnet/transaction/0.0.7162784-1796565497-184492439) and [0.0.7162784-1796565621-820802010](https://hashscan.io/testnet/transaction/0.0.7162784-1796565621-820802010). Each time the seller got +1,000,000 tinybars and the buyer paid -1,000,000, while the facilitator paid the fee. The memo's bytes matched the keccak256 in its URL.
+   - **Found on the way:** the inherited code spoke x402 v1, and Blocky402 accepts only v2 (`amount`, `accepted`, `extra.feePayer`, fee payer as the transaction's payer). It is now ported, with tests.
+   - **Also found:** on the first attempt, Blocky402 submitted the transfer ([0.0.7162784-1796565425-985583807](https://hashscan.io/testnet/transaction/0.0.7162784-1796565425-985583807), SUCCESS) but answered `/settle` with an HTTP error, so the buyer paid and got a 500. The server now checks the payload's own transaction id on the mirror node when `/settle` errors, and delivers if the transfer succeeded (test added).
+7. **Agent Kit plugin on npm: ready, not published.** `plugin/` builds to `dist/` with types, and `npm publish --dry-run` passes (24 files, 35.8 kB, `prepublishOnly` builds and tests). Publishing needs the maintainer's npm login: `cd plugin && npm login && npm publish`.
+8. **Gas limits on keeper calls.** Explicit gas is set on `award`, `claim` and `repay` (agent: `AWARD_GAS`, `SETTLE_GAS`). Gas estimation alone lets the best-effort scheduling and hook calls run out of gas silently. The Credit Gym found this on anvil.
 
 ---
 

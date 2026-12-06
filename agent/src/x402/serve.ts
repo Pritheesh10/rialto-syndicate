@@ -29,14 +29,17 @@ for (const f of readdirSync(dir).filter((x) => x.endsWith(".md"))) {
   memos.set(memoHashOf(text).toLowerCase(), text);
 }
 const port = Number(process.env.X402_PORT ?? 4021);
+const network = process.env.X402_NETWORK ?? "hedera:testnet";
+const facilitator = new HttpFacilitator(process.env.X402_FACILITATOR_URL || "https://api.testnet.blocky402.com");
 await startMemoServer(
   {
     memos,
     payTo: need("X402_PAY_TO"),
-    asset: need("X402_ASSET"),
-    network: process.env.X402_NETWORK ?? "hedera-testnet",
+    asset: process.env.X402_ASSET ?? "0.0.0",
+    network,
+    feePayer: await facilitator.feePayer(network),
     price: BigInt(need("X402_PRICE")),
-    facilitator: new HttpFacilitator(need("X402_FACILITATOR_URL")),
+    facilitator,
     baseUrl: process.env.X402_PUBLIC_URL ?? `http://localhost:${port}`,
   },
   port,
