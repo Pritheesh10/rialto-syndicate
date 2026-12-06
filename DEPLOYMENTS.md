@@ -63,12 +63,28 @@ script/syndicate/seed-vault.sh               # depositor deposit, operator regis
 script/syndicate/open-request.sh             # a borrower opens a request
 ```
 
+### Phase scripts (6 Dec)
+
+Run in this order once `.env` has the keys (`CAREFUL_/SKIMMER_/NAIVE_AGENT_KEY` and `_ACCOUNT_ID` for the three agents):
+
+```bash
+script/syndicate/phase1-vault.sh          # fast-clock vault (180 s epoch): HBAR, allow bond, deposit, register agents, first rebalance
+script/syndicate/watch-rebalance.sh       # check 1: epochs advancing with nobody calling rebalance()
+script/syndicate/create-note-collection.sh $BOND_ADDRESS "Rialto Syndicate notes RDN" RSN   # check 3
+script/syndicate/run-agents.sh            # careful, skimmer, naive bid on every open request
+(cd agent && npx tsx scripts/post-gym-seeds.ts --new --posthoc 1,2,3)   # seed commitment on HCS before the batch
+(cd gym && npx tsx src/testnet.ts --loans 4)                            # seeded batch: repay or default by the rule
+(cd agent && npx tsx scripts/note-dvp.ts <loanId> <idx> careful naive)  # check 4: atomic note-for-cash DvP
+```
+
+The production vault keeps its 1-day epoch (`epochLength` is immutable); the fast-clock vault exists only so check 1 can be observed in minutes. The web app's `/syndicate/live` page reads all of this from the chain.
+
 ### Testnet checks still to do (each is assumed, not yet observed)
 
 These are listed in PROGRESS.md as open items, and each one gets a transaction link here once it has been seen on testnet:
 
 1. A vault `rebalance` fired **by its own HIP-1215 schedule** books the next one, so the schedule recurses from inside a scheduled call.
-2. An 8,000,000-gas scheduled claim is verified for three direct lenders on request #3. The 10-member case and vault hook remain to be verified on testnet.
+2. An 8,000,000-gas scheduled claim is verified for three direct lenders on request #3. The 10-member case and vault hook remain to be verified on testnet. **Local measurement (6 Dec, `test/syndicate/ClaimGas.t.sol`):** the worst case (16 commits, 10 members, default, all graded) costs about 4.12M gas, so it fits the 8M budget with a 1.94x margin, short of the design's 2x. The permissionless `claim()` is the backstop.
 3. The HTS precompile accepts `NoteRegistry.createCollection` with the contract as KYC and supply key. `mintNotes` grants KYC and transfers.
 4. A note DvP: ScheduleCreate by the seller and ScheduleSign by the buyer execute both legs together.
 5. x402 through Blocky402: verify and settle a Hedera transfer for a memo.
