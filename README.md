@@ -18,7 +18,7 @@
 ![tests](https://img.shields.io/badge/forge%20·%20agent%20·%20gym%20·%20plugin%20·%20web-passing-2ea44f)
 ![license](https://img.shields.io/badge/license-MIT-lightgrey)
 
-🧾 **[Testnet receipts](DEPLOYMENTS.md#rialto-syndicate-hedera-testnet-chain-296)** · 🔀 **[Before vs new (diff)](https://github.com/Pritheesh10/rialto-syndicate/compare/rialto-base...main)** · 📄 **[File-by-file changes](CHANGES.md)** · 🧪 **[Credit Gym results](gym/results/RESULTS.md)** · 🧩 **[Agent Kit plugin](plugin/README.md)**
+🏁 **[ETHGlobal showcase + demo video](https://ethglobal.com/showcase/rialto-syndicate-c398z)** · 🧾 **[Testnet receipts](DEPLOYMENTS.md#rialto-syndicate-hedera-testnet-chain-296)** · 🔀 **[Before vs new (diff)](https://github.com/Pritheesh10/rialto-syndicate/compare/rialto-base...main)** · 📄 **[File-by-file changes](CHANGES.md)** · 🧪 **[Credit Gym results](gym/results/RESULTS.md)** · 🧩 **[Agent Kit plugin](plugin/README.md)**
 
 </div>
 
