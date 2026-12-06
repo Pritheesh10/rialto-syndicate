@@ -31,16 +31,27 @@ export function useSeen<T extends HTMLElement>(rootMargin = "-70px") {
       setSeen(true);
       return;
     }
+    // Never leave content hidden: if the observer has not fired (a full-page
+    // screenshot, a jump straight past the section, a browser that never
+    // reports the intersection), reveal anyway after a short wait.
+    const fallback = setTimeout(() => {
+      io.disconnect();
+      setSeen(true);
+    }, 1500);
     const io = new IntersectionObserver(
       ([e]) => {
         if (!e?.isIntersecting) return;
         io.disconnect();
+        clearTimeout(fallback);
         setSeen(true);
       },
       { rootMargin },
     );
     io.observe(el);
-    return () => io.disconnect();
+    return () => {
+      io.disconnect();
+      clearTimeout(fallback);
+    };
   }, [rootMargin]);
 
   return [ref, seen] as const;
