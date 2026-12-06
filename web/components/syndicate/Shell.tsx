@@ -17,6 +17,7 @@ const NAV = [
   { href: "/syndicate/vault", label: "Vault" },
   { href: "/syndicate/gym", label: "Credit Gym" },
   { href: "/syndicate/notes", label: "Notes" },
+  { href: "/syndicate/live", label: "Live" },
 ];
 
 function hasWebGL(): boolean {
