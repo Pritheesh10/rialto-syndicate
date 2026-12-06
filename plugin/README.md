@@ -6,9 +6,13 @@ Rialto Syndicate continues [Rialto](https://github.com/Madhav-Gupta-28/Rialto) b
 
 ## Install
 
+From the packed release in this repository (works today):
+
 ```sh
-npm install rialto-underwriter-plugin hedera-agent-kit
+npm install https://github.com/Pritheesh10/rialto-syndicate/raw/main/plugin/release/rialto-underwriter-plugin-0.1.0.tgz hedera-agent-kit
 ```
+
+Once it is on the npm registry: `npm install rialto-underwriter-plugin hedera-agent-kit`.
 
 ## Use
 
