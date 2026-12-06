@@ -11,14 +11,36 @@ import Intro from "./Intro";
 import { ArrowUpRight, Bell, Clock, Layers, Monogram, Replay, Search, Shield, Spark } from "./icons";
 
 const NAV = [
+  { href: "/syndicate/live", label: "Live testnet" },
   { href: "/syndicate", label: "Desk" },
   { href: "/syndicate/loans", label: "Loans" },
   { href: "/syndicate/league", label: "League" },
   { href: "/syndicate/vault", label: "Vault" },
   { href: "/syndicate/gym", label: "Credit Gym" },
   { href: "/syndicate/notes", label: "Notes" },
-  { href: "/syndicate/live", label: "Live" },
 ];
+
+/** Only /syndicate/live reads the chain. Every other page replays the Credit Gym, and must say so. */
+function isLivePath(path: string | null): boolean {
+  return !!path && path.startsWith("/syndicate/live");
+}
+
+function ReplayBanner() {
+  const path = usePathname();
+  if (isLivePath(path)) return null;
+  return (
+    <div className="replay-banner" role="note">
+      <span className="rb-tag">Simulation replay</span>
+      <span>
+        Figures on this page come from the <b>Credit Gym</b>: seed {replay.source.seed}, run on a local Anvil chain on 4 Dec
+        (<code>gym/results/</code>). They are real outputs of the contracts, but they are <b>not Hedera testnet transactions</b>.
+      </span>
+      <Link href="/syndicate/live" className="rb-link">
+        See on-chain data →
+      </Link>
+    </div>
+  );
+}
 
 function hasWebGL(): boolean {
   try {
@@ -73,6 +95,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
       <div className="frame">
         <TopBar />
         <main className="page" key={run}>
+          <ReplayBanner />
           {children}
         </main>
         <footer className="sfoot">
@@ -102,9 +125,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
 }
 
 export function sourceLabel(): string {
-  return isConfigured(SYNDICATE.market)
-    ? "Live: Hedera testnet"
-    : `Replay: Credit Gym seed ${replay.source.seed} on local anvil`;
+  return `Replay: Credit Gym seed ${replay.source.seed} on a local Anvil chain, not testnet`;
 }
 
 /* ------------------------------------------------------------------ topbar */
@@ -155,7 +176,7 @@ function TopBar() {
   const meRef = useOutside(me, () => setMe(false));
   const evs = useMemo(events, []);
   const last = replay.epochs[replay.epochs.length - 1];
-  const live = isConfigured(SYNDICATE.market);
+  const live = isLivePath(path) && isConfigured(SYNDICATE.market);
 
   return (
     <header className="topbar">
@@ -181,12 +202,20 @@ function TopBar() {
       </nav>
 
       <div className="tb-right">
-        <span className="epoch-pill" title="The vault's rebalance reschedules itself through HIP-1215 every epoch">
-          <span className="pulse" />
-          Epoch {last?.epoch ?? 0}
-          <span className="sep long">·</span>
-          <span className="long">HIP-1215 active</span>
-        </span>
+        {live ? (
+          <span className="epoch-pill" title="This page reads the deployed contracts on Hedera testnet">
+            <span className="pulse" />
+            Live
+            <span className="sep long">·</span>
+            <span className="long">Hedera testnet</span>
+          </span>
+        ) : (
+          <Link href="/syndicate/live" className="epoch-pill replay" title={`Credit Gym replay: seed ${replay.source.seed}, local Anvil chain, ${last?.epoch ?? 0} vault epochs. Click for on-chain data.`}>
+            Replay
+            <span className="sep long">·</span>
+            <span className="long">Credit Gym, local</span>
+          </Link>
+        )}
         <button className="icon-btn" aria-label="Search (Ctrl K)" onClick={() => window.dispatchEvent(new Event("rs-palette"))}>
           <Search />
         </button>
@@ -198,7 +227,7 @@ function TopBar() {
           <AnimatePresence>
             {bell ? (
               <motion.div className="pop" {...pop} role="menu">
-                <h4>Recent on the desk</h4>
+                <h4>Recent in the Credit Gym replay</h4>
                 {evs.map((e, i) => (
                   <motion.div key={i} className="item" initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.04 * i, ease: EASE }}>
                     <span className="ic">{e.icon === "clock" ? <Clock /> : e.icon === "layers" ? <Layers /> : <Shield />}</span>

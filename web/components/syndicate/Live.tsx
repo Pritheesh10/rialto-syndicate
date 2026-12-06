@@ -22,39 +22,62 @@ import PageHead from "./PageHead";
 
 /**
  * The one page that reads Hedera testnet instead of the Credit Gym replay.
- * Every number here comes from the deployed contracts (DEPLOYMENTS.md) or the
- * public mirror node, and every row links to the HashScan page that proves it.
+ * Every number here is read from the deployed contracts (DEPLOYMENTS.md) or the
+ * public mirror node at page load and every 20 seconds; nothing is stored or
+ * invented client-side. Every row links to the HashScan page that proves it.
  */
 
 const SCAN = "https://hashscan.io/testnet";
 const STATUS = ["Open", "Funded", "Repaid", "Defaulted", "Cancelled"] as const;
+const STATUS_CHIP = ["gold", "copper", "emerald", "rose", ""] as const;
 const BONDS = (process.env.NEXT_PUBLIC_BOND_ADDRESSES ?? "0x2B9131E72C78921Eaf22b567Fd1B5d2bc66406dd")
   .split(",")
   .map((s) => s.trim())
   .filter(isConfigured);
+const FAST_VAULT = process.env.NEXT_PUBLIC_FAST_VAULT_ADDRESS || "0xFed8aEE6152F198664bd2fF91baCc549867ba4b4";
+const SEED_TOPIC = process.env.NEXT_PUBLIC_GYM_SEED_TOPIC_ID || "0.0.11762233";
 
-const usd = (v: bigint) => (Number(v) / 1e6).toLocaleString("en-US", { maximumFractionDigits: 2 });
+/** Public agent addresses and the persona each one runs, e.g. "careful:0x…,skimmer:0x…". */
+const LABELS: Record<string, string> = Object.fromEntries(
+  (process.env.NEXT_PUBLIC_AGENT_LABELS || "careful:0x9C7876BF4ecEAb01eD279Ad38F31965d242FD4d9,skimmer:0x599b64C6D741d5fe9EaAf9Be6B163F8361b42063,naive:0x0B6B666fd1F9A0202F8083f08DDA1a846CEab284,agent A (5 Dec):0x53B97A763511588D2f7b0B70b4CF9f2801Be2638,agent B (5 Dec):0xB34942d8E363a6DBBD81dc0E884292C967f40A36,agent C (5 Dec):0x3Abc558a2A2d5F4B7fCe69F160760c42341FcCBb")
+    .split(",")
+    .map((p) => p.split(":"))
+    .filter((p) => p.length === 2 && isConfigured(p[1]!.trim()))
+    .map(([name, addr]) => [addr!.trim().toLowerCase(), name!.trim()]),
+);
+
+const usd = (v: bigint) => (Number(v) / 1e6).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const short = (a: string) => `${a.slice(0, 6)}…${a.slice(-4)}`;
-const pct = (bps: number) => `${(bps / 100).toFixed(2)}%`;
+const who = (a: string) => LABELS[a.toLowerCase()] ?? short(a);
+const pctBps = (bps: number) => `${(bps / 100).toFixed(2)}%`;
+const secs = (s: bigint) => (s >= 86_400n ? `${Number(s) / 86_400} d` : s >= 3_600n ? `${Number(s) / 3_600} h` : `${s} s`);
+
+/** Interest over the loan's own term, as a share of principal: readable for 90-second test loans and 14-day loans alike. */
+function termInterest(r: SRequest): string {
+  if (r.funded === 0n || r.repayTotal === 0n) return "—";
+  const bps = Number(((r.repayTotal - r.funded) * 1_000_000n) / r.funded) / 100;
+  return `${bps.toFixed(2)}% over ${secs(r.term)}`;
+}
+const ago = (ts?: string) => (ts ? new Date(Number(ts.split(".")[0]) * 1000).toLocaleString() : "—");
 
 type Loan = { id: bigint; request: SRequest; commits: CommitRow[] };
-type Topic = { id: string; messages: number; last?: string };
+type Topic = { id: string; label: string; messages: number; last?: string };
+type Collection = { bond: Address; token: Address | null };
 type Snapshot = {
   loans: Loan[];
   league: LeagueRow[];
-  vault: VaultView | null;
-  collections: { bond: Address; token: Address | null }[];
+  vaults: { label: string; address: Address; view: VaultView | null; hbar: bigint }[];
+  collections: Collection[];
   topics: Topic[];
   at: Date;
 };
 
-async function topicInfo(id: string): Promise<Topic> {
-  if (!id) return { id, messages: 0 };
+async function topicInfo(id: string, label: string): Promise<Topic> {
   const r = await fetch(`${MIRROR}/topics/${id}/messages?order=desc&limit=1`);
-  if (!r.ok) return { id, messages: 0 };
+  if (!r.ok) return { id, label, messages: 0 };
   const j = (await r.json()) as { messages?: { sequence_number: number; consensus_timestamp: string }[] };
   const m = j.messages?.[0];
-  return { id, messages: m?.sequence_number ?? 0, last: m?.consensus_timestamp };
+  return { id, label, messages: m?.sequence_number ?? 0, last: m?.consensus_timestamp };
 }
 
 async function load(): Promise<Snapshot> {
@@ -62,13 +85,25 @@ async function load(): Promise<Snapshot> {
   const reads = c as unknown as Parameters<typeof readLeague>[0];
   const { market, scorebook, vault, notes } = SYNDICATE;
 
-  const recent = isConfigured(market) ? await readRecentRequests(reads, market, 20) : [];
+  const recent = isConfigured(market) ? await readRecentRequests(reads, market, 25) : [];
   const loans = await Promise.all(
     recent.map(async ({ id, request }) => ({ id, request, commits: commitRows(await readCommitments(reads, market as Address, id)) })),
   );
   const league = isConfigured(scorebook) ? await readLeague(reads, scorebook) : [];
-  const v = isConfigured(vault) && isConfigured(scorebook) ? await readVault(reads, vault, scorebook).catch(() => null) : null;
-  const collections = isConfigured(notes)
+
+  const vaultList = [
+    { label: "Fast-clock vault (3-minute epoch, for watching HIP-1215 recurse)", address: FAST_VAULT },
+    { label: "Production vault (1-day epoch)", address: vault as string },
+  ].filter((v) => isConfigured(v.address)) as { label: string; address: Address }[];
+  const vaults = await Promise.all(
+    vaultList.map(async (v) => ({
+      ...v,
+      view: isConfigured(scorebook) ? await readVault(reads, v.address, scorebook).catch(() => null) : null,
+      hbar: await c.getBalance({ address: v.address }).catch(() => 0n),
+    })),
+  );
+
+  const collections: Collection[] = isConfigured(notes)
     ? await Promise.all(
         BONDS.map(async (bond) => {
           const t = (await c.readContract({ address: notes, abi: noteRegistryAbi, functionName: "collectionOf", args: [bond] })) as Address;
@@ -76,10 +111,19 @@ async function load(): Promise<Snapshot> {
         }),
       )
     : [];
-  const topicIds = [SYNDICATE.opinionTopic, SYNDICATE.noteBoardTopic, process.env.NEXT_PUBLIC_GYM_SEED_TOPIC_ID ?? ""].filter(Boolean);
-  const topics = await Promise.all(topicIds.map(topicInfo));
-  return { loans, league, vault: v, collections, topics, at: new Date() };
+
+  const topicIds: [string, string][] = (
+    [
+      [SYNDICATE.opinionTopic, "Agent opinions (published at reveal)"],
+      [SEED_TOPIC, "Credit Gym seed commitments"],
+      [SYNDICATE.noteBoardTopic, "Note board (offers)"],
+    ] as [string, string][]
+  ).filter(([id]) => !!id);
+  const topics = await Promise.all(topicIds.map(([id, label]) => topicInfo(id, label)));
+  return { loans, league, vaults, collections, topics, at: new Date() };
 }
+
+const tokenId = (a: string) => `0.0.${BigInt(a).toString()}`;
 
 export default function Live() {
   const [snap, setSnap] = useState<Snapshot | null>(null);
@@ -90,7 +134,7 @@ export default function Live() {
     const tick = () =>
       load()
         .then((s) => alive && (setSnap(s), setErr(null)))
-        .catch((e: unknown) => alive && setErr(e instanceof Error ? e.message : String(e)));
+        .catch((e: unknown) => alive && setErr(e instanceof Error ? e.message.split("\n")[0]! : String(e)));
     tick();
     const t = setInterval(tick, 20_000);
     return () => {
@@ -104,7 +148,7 @@ export default function Live() {
   return (
     <>
       <PageHead
-        eyebrow="Hedera testnet · chain 296 · read live, no replay"
+        eyebrow="Hedera testnet · chain 296 · read live from the contracts"
         title={
           <>
             On the network,
@@ -112,153 +156,268 @@ export default function Live() {
             <em>right now</em>
           </>
         }
-        lede="Every other page replays the Credit Gym. This one reads the deployed Syndicate contracts and the mirror node directly, refreshing every 20 seconds. Each row links to HashScan."
+        lede="Everything on this page is read straight from the deployed Syndicate contracts and the Hedera mirror node, refreshed every 20 seconds. Nothing is replayed or stored. Each address links to HashScan, where you can check it yourself."
       />
 
       {!configured ? (
-        <Glass style={{ padding: 24 }}>
+        <Glass className="live-card">
           Set the <code>NEXT_PUBLIC_*</code> addresses from DEPLOYMENTS.md in <code>web/.env.local</code> to read the live contracts.
         </Glass>
       ) : null}
       {err ? (
-        <Glass style={{ padding: 16, marginBottom: 16 }}>
-          <span className="chip rose">RPC error</span> {err}
+        <Glass className="live-card" style={{ marginBottom: 16 }}>
+          <span className="chip rose">Testnet RPC error</span> {err}. Retrying in 20 s.
         </Glass>
       ) : null}
-      {configured && !snap && !err ? <p style={{ opacity: 0.7 }}>Reading Hedera testnet…</p> : null}
+      {configured && !snap && !err ? <p style={{ color: "var(--ink-2)" }}>Reading Hedera testnet…</p> : null}
 
       {snap ? (
-        <div style={{ display: "grid", gap: 20 }}>
+        <div className="live-grid">
           <Reveal>
-            <Glass style={{ padding: 24 }}>
-              <h2 style={{ marginTop: 0 }}>Contracts</h2>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+            <Glass className="live-card">
+              <h2>Contracts and topics</h2>
+              <p className="sub">Read at {snap.at.toLocaleTimeString()}.</p>
+              <div className="live-chips">
                 {(
                   [
                     ["SyndicateMarket", SYNDICATE.market],
                     ["Scorebook", SYNDICATE.scorebook],
-                    ["SyndicateVault", SYNDICATE.vault],
                     ["NoteRegistry", SYNDICATE.notes],
+                    ...snap.vaults.map((v) => [v.address === FAST_VAULT ? "Fast-clock vault" : "Production vault", v.address] as const),
                   ] as const
                 ).map(([n, a]) => (
                   <a key={n} className="chip copper" href={`${SCAN}/contract/${a}`} target="_blank" rel="noreferrer">
-                    {n} {short(a)}
-                  </a>
-                ))}
-                {snap.topics.map((t) => (
-                  <a key={t.id} className="chip gold" href={`${SCAN}/topic/${t.id}`} target="_blank" rel="noreferrer">
-                    HCS {t.id} · {t.messages} msgs
+                    {n} {short(a)} ↗
                   </a>
                 ))}
               </div>
-              <p style={{ opacity: 0.6, marginBottom: 0 }}>Read at {snap.at.toLocaleTimeString()}</p>
+              <table className="live-table" style={{ marginTop: 16 }}>
+                <thead>
+                  <tr>
+                    <th>HCS topic</th>
+                    <th>Purpose</th>
+                    <th>Messages</th>
+                    <th>Latest</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {snap.topics.map((t) => (
+                    <tr key={t.id}>
+                      <td className="num">
+                        <a href={`${SCAN}/topic/${t.id}`} target="_blank" rel="noreferrer">
+                          {t.id} ↗
+                        </a>
+                      </td>
+                      <td>{t.label}</td>
+                      <td className="num">{t.messages}</td>
+                      <td>{ago(t.last)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </Glass>
           </Reveal>
 
           <Reveal delay={0.05}>
-            <Glass style={{ padding: 24 }}>
-              <h2 style={{ marginTop: 0 }}>Loans ({snap.loans.length})</h2>
+            <Glass className="live-card">
+              <h2>Loans ({snap.loans.length})</h2>
+              <p className="sub">
+                Newest first. Each lender&apos;s rate and default forecast stay sealed until reveal; the clearing rate is set at award. Test loans run for
+                seconds, so interest is shown over the loan&apos;s own term.
+              </p>
               {snap.loans.length === 0 ? <p>No requests yet.</p> : null}
-              {snap.loans.map(({ id, request: r, commits }) => (
-                <div key={String(id)} style={{ borderTop: "1px solid rgba(255,255,255,0.08)", padding: "12px 0" }}>
-                  <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "baseline" }}>
-                    <strong>#{String(id)}</strong>
-                    <span className={`chip ${r.status === 2 ? "emerald" : r.status === 3 ? "rose" : "gold"}`}>{STATUS[r.status] ?? r.status}</span>
-                    <span>
-                      {usd(r.funded)} / {usd(r.principal)} funded
-                    </span>
-                    <span>reserve {pct(r.reserveRateBps)}</span>
-                    {r.clearingRateBps ? <span>clearing {pct(r.clearingRateBps)}</span> : null}
-                    <a href={`${SCAN}/account/${r.borrower}`} target="_blank" rel="noreferrer" style={{ opacity: 0.7 }}>
-                      borrower {short(r.borrower)}
-                    </a>
-                  </div>
-                  <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 8 }}>
-                    {commits.map((c) => (
-                      <span key={c.idx} className={`chip ${c.state === "revealed" ? "emerald" : c.state === "sealed" ? "gold" : "rose"}`}>
-                        {short(c.member)} · {c.state}
-                        {c.rateBps !== undefined ? ` · ${pct(c.rateBps)} · PD ${pct(c.pdBps ?? 0)}` : ""}
-                        {c.filled > 0n ? ` · filled ${usd(c.filled)}` : ""}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              ))}
+              <table className="live-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Status</th>
+                    <th>Funded / asked (dUSD)</th>
+                    <th>Interest</th>
+                    <th>Lenders: state · forecast · filled</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {snap.loans.map(({ id, request: r, commits }) => (
+                    <tr key={String(id)}>
+                      <td className="num">#{String(id)}</td>
+                      <td>
+                        <span className={`chip ${STATUS_CHIP[r.status] ?? ""}`}>{STATUS[r.status] ?? r.status}</span>
+                      </td>
+                      <td className="num">
+                        {usd(r.funded)} / {usd(r.principal)}
+                      </td>
+                      <td className="num">{termInterest(r)}</td>
+                      <td>
+                        {commits.length === 0 ? <span style={{ color: "var(--muted)" }}>no bids</span> : null}
+                        {commits.map((c) => (
+                          <div key={c.idx} style={{ whiteSpace: "nowrap" }}>
+                            <a href={`${SCAN}/account/${c.member}`} target="_blank" rel="noreferrer">
+                              {who(c.member)}
+                            </a>{" "}
+                            · {c.state}
+                            {c.pdBps !== undefined ? ` · PD ${pctBps(c.pdBps)}` : ""}
+                            {c.filled > 0n ? ` · ${usd(c.filled)}` : ""}
+                          </div>
+                        ))}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </Glass>
           </Reveal>
 
           <Reveal delay={0.1}>
-            <Glass style={{ padding: 24 }}>
-              <h2 style={{ marginTop: 0 }}>Scorebook league (on chain)</h2>
+            <Glass className="live-card">
+              <h2>Scorebook</h2>
+              <p className="sub">
+                Graded by the contract inside <code>repay</code> or the network&apos;s scheduled <code>claim</code>. Skill is relative Brier against the other funded
+                lenders on the same loan, in dUSD of principal at risk.
+              </p>
               {snap.league.length === 0 ? <p>No loans scored yet.</p> : null}
-              {snap.league.map((l) => (
-                <div key={l.member} style={{ display: "flex", flexWrap: "wrap", gap: 16, padding: "6px 0" }}>
-                  <span>#{l.rank}</span>
-                  <a href={`${SCAN}/account/${l.member}`} target="_blank" rel="noreferrer">
-                    {short(l.member)}
+              <table className="live-table">
+                <thead>
+                  <tr>
+                    <th>Rank</th>
+                    <th>Agent</th>
+                    <th>Skill</th>
+                    <th>Loans scored</th>
+                    <th>Mean Brier</th>
+                    <th>Realised P&amp;L (dUSD)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {snap.league.map((l) => (
+                    <tr key={l.member}>
+                      <td className="num">{l.rank}</td>
+                      <td>
+                        <a href={`${SCAN}/account/${l.member}`} target="_blank" rel="noreferrer">
+                          {who(l.member)}
+                        </a>
+                      </td>
+                      <td className="num">{usd(l.skill)}</td>
+                      <td className="num">{l.loans}</td>
+                      <td className="num">{l.meanBrier === null ? "—" : l.meanBrier.toFixed(4)}</td>
+                      <td className="num">{usd(l.pnl)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </Glass>
+          </Reveal>
+
+          {snap.vaults.map((v, i) => (
+            <Reveal key={v.address} delay={0.15 + i * 0.03}>
+              <Glass className="live-card">
+                <h2>{v.label}</h2>
+                <p className="sub">
+                  <a href={`${SCAN}/contract/${v.address}`} target="_blank" rel="noreferrer" style={{ color: "var(--copper-hi)" }}>
+                    {v.address} ↗
                   </a>
-                  <span>skill {usd(l.skill)}</span>
-                  <span>loans {l.loans}</span>
-                  <span>mean Brier {l.meanBrier === null ? "—" : l.meanBrier.toFixed(4)}</span>
-                  <span>P&amp;L {usd(l.pnl)}</span>
-                </div>
-              ))}
-            </Glass>
-          </Reveal>
-
-          <Reveal delay={0.15}>
-            <Glass style={{ padding: 24 }}>
-              <h2 style={{ marginTop: 0 }}>Vault</h2>
-              {snap.vault ? (
-                <>
-                  <div style={{ display: "flex", flexWrap: "wrap", gap: 16 }}>
-                    <span>NAV {usd(snap.vault.nav)}</span>
-                    <span>idle {usd(snap.vault.idle)}</span>
-                    <span>outstanding {usd(snap.vault.outstanding)}</span>
-                    <span>stakes {usd(snap.vault.totalStakes)}</span>
-                    <span>epoch {String(snap.vault.epoch)}</span>
-                    <span>next rebalance {new Date(Number(snap.vault.nextEpoch) * 1000).toLocaleString()}</span>
-                  </div>
-                  {snap.vault.agents.map((a) => (
-                    <div key={a.key} style={{ display: "flex", flexWrap: "wrap", gap: 16, padding: "6px 0" }}>
-                      <span>{short(a.key)}</span>
-                      <span>stake {usd(a.stake)}</span>
-                      <span>allocation {usd(a.allocation)}</span>
-                      <span>share {(a.share * 100).toFixed(1)}%</span>
-                      <span>skill {usd(a.skill)}</span>
+                </p>
+                {v.view ? (
+                  <>
+                    <div className="live-kpis">
+                      <div className="live-kpi">
+                        <small>NAV (dUSD)</small>
+                        <b>{usd(v.view.nav)}</b>
+                      </div>
+                      <div className="live-kpi">
+                        <small>Lent out</small>
+                        <b>{usd(v.view.outstanding)}</b>
+                      </div>
+                      <div className="live-kpi">
+                        <small>First-loss stakes</small>
+                        <b>{usd(v.view.totalStakes)}</b>
+                      </div>
+                      <div className="live-kpi">
+                        <small>Epoch</small>
+                        <b>{String(v.view.epoch)}</b>
+                      </div>
+                      <div className="live-kpi">
+                        <small>Next rebalance</small>
+                        <b style={{ fontSize: 14 }}>{new Date(Number(v.view.nextEpoch) * 1000).toLocaleTimeString()}</b>
+                      </div>
+                      <div className="live-kpi">
+                        <small>HBAR for schedules</small>
+                        <b>{(Number(v.hbar) / 1e18).toFixed(2)}</b>
+                      </div>
                     </div>
-                  ))}
-                  {snap.vault.pockets.map((p) => (
-                    <div key={p.id} style={{ padding: "6px 0" }}>
-                      Side pocket {p.id}: loan #{String(p.loanId)}, loss {usd(p.holderLoss + p.stakeSlashed)}, recovered {p.recoveredPct}%
-                    </div>
-                  ))}
-                </>
-              ) : (
-                <p>Vault not readable.</p>
-              )}
-            </Glass>
-          </Reveal>
+                    {v.view.agents.length ? (
+                      <table className="live-table">
+                        <thead>
+                          <tr>
+                            <th>Agent</th>
+                            <th>Stake</th>
+                            <th>Allocation</th>
+                            <th>Share</th>
+                            <th>Skill</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {v.view.agents.map((a) => (
+                            <tr key={a.key}>
+                              <td>
+                                <a href={`${SCAN}/account/${a.key}`} target="_blank" rel="noreferrer">
+                                  {who(a.key)}
+                                </a>
+                              </td>
+                              <td className="num">{usd(a.stake)}</td>
+                              <td className="num">{usd(a.allocation)}</td>
+                              <td className="num">{(a.share * 100).toFixed(1)}%</td>
+                              <td className="num">{usd(a.skill)}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    ) : (
+                      <p style={{ color: "var(--ink-2)" }}>No agents registered with this vault.</p>
+                    )}
+                    {v.view.pockets.map((p) => (
+                      <p key={p.id} className="live-note">
+                        Side pocket {p.id}: loan #{String(p.loanId)}, loss {usd(p.holderLoss + p.stakeSlashed)} dUSD, recovered {p.recoveredPct}%.
+                      </p>
+                    ))}
+                  </>
+                ) : (
+                  <p>Vault not readable right now.</p>
+                )}
+              </Glass>
+            </Reveal>
+          ))}
 
-          <Reveal delay={0.2}>
-            <Glass style={{ padding: 24 }}>
-              <h2 style={{ marginTop: 0 }}>HTS note collections</h2>
-              {snap.collections.map((c) => (
-                <div key={c.bond} style={{ padding: "6px 0" }}>
-                  Bond{" "}
-                  <a href={`${SCAN}/contract/${c.bond}`} target="_blank" rel="noreferrer">
-                    {short(c.bond)}
-                  </a>{" "}
-                  →{" "}
-                  {c.token ? (
-                    <a href={`${SCAN}/token/${c.token}`} target="_blank" rel="noreferrer">
-                      note token {short(c.token)}
-                    </a>
-                  ) : (
-                    "no collection yet"
-                  )}
-                </div>
-              ))}
+          <Reveal delay={0.25}>
+            <Glass className="live-card">
+              <h2>HTS loan notes</h2>
+              <p className="sub">One NFT collection per bond. NoteRegistry holds the KYC and supply keys, so a note only reaches an account the bond itself accepts.</p>
+              <table className="live-table">
+                <thead>
+                  <tr>
+                    <th>Bond (ATS)</th>
+                    <th>Note collection (HTS)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {snap.collections.map((c) => (
+                    <tr key={c.bond}>
+                      <td className="num">
+                        <a href={`${SCAN}/contract/${c.bond}`} target="_blank" rel="noreferrer">
+                          {short(c.bond)} ↗
+                        </a>
+                      </td>
+                      <td className="num">
+                        {c.token ? (
+                          <a href={`${SCAN}/token/${tokenId(c.token)}`} target="_blank" rel="noreferrer">
+                            {tokenId(c.token)} ↗
+                          </a>
+                        ) : (
+                          "not created yet"
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </Glass>
           </Reveal>
         </div>
