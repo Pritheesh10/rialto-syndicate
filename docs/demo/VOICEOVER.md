@@ -122,3 +122,21 @@ VCODEC=x264 FFMPEG=/path/to/ffmpeg node tools/render-film.cjs film.mp4 30 0 240 
 ```
 
 Subtitles timed to this script: [VOICEOVER.srt](VOICEOVER.srt).
+
+### Final mix (6 Dec)
+
+The recorded takes are mixed in with `tools/mix-voice.py`. It trims each take's silence, fades each clip in and out over 150 ms, ducks the music under the voice, and cuts to 3:58 with a fade. Each clip was placed after its transcript was checked against the film. The live-demo take was split at its natural pauses so each line lands on its screen:
+
+| Voice | Starts at (s) |
+|---|---|
+| Intro | 6.0 |
+| Why | 30.5 |
+| What's new | 63.5 |
+| Built on Hedera | 106.0 |
+| Live demo: page and vault / loans / note sale / default | 140.0 / 158.0 / 166.5 / 182.8 |
+| Results | 198.5 |
+| Close | 225.0 |
+
+```bash
+STARTS="6.0,30.5,63.5,106.0,140.0,158.0,166.5,182.8,198.5,225.0" python tools/mix-voice.py <10 voice files in that order>
+```
