@@ -22,6 +22,8 @@
 
 > [!NOTE]
 > **A continuation, with credit.** Rialto Syndicate continues **[Rialto](https://github.com/Madhav-Gupta-28/Rialto)** by **Madhav Gupta** (MIT), winner of Hedera "Tokenization of Anything" at ETHOnline 2026. It was built for **ETHGlobal Agentic Markets**, in the Hedera **Continuity** track. Rialto's original code is kept read-only in [`_base/rialto-61c80e4/`](_base/rialto-61c80e4/), its README in [`_base/rialto-61c80e4/README.md`](_base/rialto-61c80e4/README.md), and the git tag `rialto-base` marks the starting point. Every claim below links to an on-chain receipt or a reproducible run.
+>
+> ✅ **The original author approved this entry.** On 6 December 2026 (18:44 IST), Madhav Gupta replied: *"I'm Madhav Gupta, author of Rialto. I'm happy for Mithilesh to build Rialto Syndicate on Rialto and submit it to the Hedera Continuity track at ETHGlobal Agentic Markets."* and *"That's fine man. U can build on top of rialto"* ([screenshot](docs/images/madhav-permission.jpg)).
 
 ---
 
@@ -389,4 +391,4 @@ docs/                 Design, spec, threat model, build plan, demo script, image
 
 ## 🙏 Credit and licence
 
-**Rialto**, the market, the underwriter agent, the ATS integration, the HIP-1215 settlement and the web app this builds on, is by **Madhav Gupta**: [github.com/Madhav-Gupta-28/Rialto](https://github.com/Madhav-Gupta-28/Rialto). Rialto Syndicate keeps its MIT licence and copyright line in [LICENSE](LICENSE). New work is MIT too.
+**Rialto** (used with its author's approval, quoted at the top), the market, the underwriter agent, the ATS integration, the HIP-1215 settlement and the web app this builds on, is by **Madhav Gupta**: [github.com/Madhav-Gupta-28/Rialto](https://github.com/Madhav-Gupta-28/Rialto). Rialto Syndicate keeps its MIT licence and copyright line in [LICENSE](LICENSE). New work is MIT too.
