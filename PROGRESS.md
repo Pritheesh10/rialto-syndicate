@@ -38,8 +38,8 @@ Handover summary for a new reader: [START-HERE.md](START-HERE.md).
    Still open: a 10-member `CLAIM_GAS` case on testnet (locally 4.12M of 8M); and on testnet every agent read the one ATS bond identically, so testnet skill is 0 for all (persona separation is shown only in the local gym).
 2. **No API keys in this environment.** The careful persona ran rule-based in all gym runs; the model path is unit-tested with a fake model only.
 3. **Gas on keeper calls (found by the gym).** viem's gas estimate starves the best-effort scheduling and hook calls without a revert, so explicit limits are set. On Hedera at least 80% of the gas limit is charged, so the limits (agent `AWARD_GAS` 6M, `SETTLE_GAS` 4M; plugin `GAS`) should be tuned against real receipts on testnet.
-4. **Eligibility.** The Discord question to Hedera about credited forks (sent 4 Dec) is still unanswered. The courtesy message to Madhav is in `docs/reference/outreach.md`.
-5. **UI checked headless only.** SwiftShader in puppeteer-core; not yet seen on a real GPU. `/syndicate/live` reads the testnet contracts directly; the other pages show the gym replay and carry a "Simulation replay" banner saying so.
+4. **Eligibility.** Madhav Gupta, Rialto's author, approved this entry on 6 Dec (quoted in README.md; screenshot `docs/images/madhav-permission.jpg`). The Discord question to Hedera about credited forks (sent 4 Dec) got no reply.
+5. **UI checked in headless Chrome (6 Dec)**: every page captured and readable; the film's three.js scene rendered on the laptop's NVIDIA GPU; a reduced-motion blur bug was found and fixed. `/syndicate/live` reads the testnet contracts directly; the other pages show the gym replay and carry a "Simulation replay" banner saying so.
 6. **npm.** The Agent Kit plugin is packed and installs by URL (`plugin/README.md`); the npm registry publish needs the maintainer's login.
 
 ## Next

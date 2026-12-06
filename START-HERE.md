@@ -2,7 +2,14 @@
 
 Read this first. It says what the project is, how far it has got, how to run it, and what is left to build. Everything else in the folder is linked from here.
 
-*Status as of 4 Dec 2026. Keep [PROGRESS.md](PROGRESS.md) current as work continues; this page describes the handover.*
+> **Status at submission (6 Dec 2026, evening IST).** The sections below describe the 4 December handover and are kept as history. Since then:
+>
+> - **Live on Hedera testnet, observed:** the self-rescheduling vault (HIP-1215), a scheduled claim settling a default, HTS notes minted and delivered, a note sold by ScheduleCreate/ScheduleSign DvP with repayment going to the buyer, the seeded Credit Gym batch, and an x402 memo sale through Blocky402. Every receipt is in [DEPLOYMENTS.md](DEPLOYMENTS.md#testnet-checks-observed-on-6-december).
+> - **UI:** `/syndicate/live` reads all of it from the chain. The other pages replay the Credit Gym and say so.
+> - **Docs:** [README.md](README.md) is rewritten in full (before vs new, flowcharts, Hedera services with receipts, screenshots).
+> - **Demo film:** the 4:00 film is the `/film` page, with a timed voice-over script in [docs/demo/VOICEOVER.md](docs/demo/VOICEOVER.md).
+> - **Original author:** Madhav Gupta approved this entry on 6 Dec (quoted in the README; [screenshot](docs/images/madhav-permission.jpg)).
+> - **Still open:** the plugin's npm *registry* publish (it installs by URL today), and a 10-member `CLAIM_GAS` case on testnet (4.12M of 8M locally).
 
 ---
 

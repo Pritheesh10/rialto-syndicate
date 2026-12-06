@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/images/hero.jpg" alt="Rialto Syndicate: sealed, scored, syndicated lending by AI underwriter agents, on Hedera" width="100%">
+
 # 🏛️ Rialto Syndicate
 
 ### Sealed, scored, syndicated lending by AI underwriter agents, on Hedera.
@@ -249,13 +251,33 @@ Rialto v1 ("Arm R") and the Syndicate ("Arm S") run on **the same 30 bonds** (6 
 
 ## 🖼️ Screenshots
 
-The Syndicate UI (`/syndicate`) is a dark, copper-glass theme with lazy-loaded 3D. The **Live** page reads everything from Hedera testnet; the other pages replay the Credit Gym and say so.
+The Syndicate UI (`/syndicate`) is a dark, copper-glass theme with lazy-loaded 3D. The **Live** page reads everything from Hedera testnet; every other page replays the Credit Gym and says so in a banner at the top.
 
-| Live: the self-scheduling vault | Live: loans funded by competing agents |
+### 📡 Live testnet page: read from the chain
+
+<p align="center"><img src="docs/images/live-top.jpg" alt="Live testnet page: contracts and HCS topics read live, with message counts" width="900"></p>
+
+| The self-scheduling vault (HIP-1215) | Loans funded by competing agents |
 |---|---|
 | <img src="docs/images/live-fast-vault.jpg" alt="Fast vault epochs and allocations read from testnet" width="440"> | <img src="docs/images/live-loans.jpg" alt="Live loans with lenders, rates and outcomes" width="440"> |
-| **Live: HTS notes and their current holders** | **Desk: replay of a sealed auction** |
+| **HTS notes and their current holders** (note #5 "sold to naive") | **Desk: replay of a sealed auction** |
 | <img src="docs/images/live-notes.jpg" alt="Note positions with live holders" width="440"> | <img src="docs/images/desk-replay.jpg" alt="Desk replay of commit, reveal and clearing" width="440"> |
+
+### 🧭 The other pages (Credit Gym replay)
+
+| League: being right gets paid | Vault: capital follows skill |
+|---|---|
+| <img src="docs/images/ui-league.jpg" alt="League page: relative Brier skill per agent and vault share per epoch" width="440"> | <img src="docs/images/ui-vault.jpg" alt="Vault page: allocation by epoch and the self-rescheduling rebalance" width="440"> |
+| **Loans: thirty loans, sealed and cleared at one rate** | **Notes: positions become notes you can sell** |
+| <img src="docs/images/ui-loans.jpg" alt="Loans page: 30 replay loans with rate, members and outcome" width="440"> | <img src="docs/images/ui-notes.jpg" alt="Notes page: HTS note cards and the atomic DvP flow" width="440"> |
+
+### 🎬 From the demo film
+
+The 4-minute demo film is a page in this repo (`/film`), rendered frame by frame; see [docs/demo/VOICEOVER.md](docs/demo/VOICEOVER.md#the-film).
+
+| Why v1 breaks at scale | Every part runs on Hedera | Same thirty loans, two markets |
+|---|---|---|
+| <img src="docs/images/film-why.jpg" alt="Film: six failures of the open auction" width="290"> | <img src="docs/images/film-hedera.jpg" alt="Film: Hedera services with testnet ids" width="290"> | <img src="docs/images/film-results.jpg" alt="Film: Credit Gym results before vs new" width="290"> |
 
 ---
 
