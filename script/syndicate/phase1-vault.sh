@@ -23,7 +23,7 @@ BOND="${BOND_ADDRESS:?BOND_ADDRESS not set}"
 send () {
   local out
   for attempt in 1 2 3 4; do
-    if out=$(cast send "$@" --rpc-url "$RPC" --json 2>/dev/null); then
+    if out=$(timeout 120 cast send "$@" --rpc-url "$RPC" --json --timeout 90 2>/dev/null); then
       echo "$out" | python -c "import sys,json; r=json.load(sys.stdin); print('   tx', r['transactionHash'], 'status', r['status'])"
       return 0
     fi
