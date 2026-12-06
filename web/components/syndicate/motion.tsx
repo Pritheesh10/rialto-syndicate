@@ -42,7 +42,9 @@ export function Reveal({
       animate={
         done
           ? reduce
-            ? { opacity: 1 }
+            ? // useReducedMotion() is null on the server, so the first render may have used the
+              // blurred, clipped start; clear those too or reduced-motion users see a blur.
+              { opacity: 1, y: 0, filter: "none", clipPath: "none" }
             : {
                 opacity: 1,
                 y: 0,
