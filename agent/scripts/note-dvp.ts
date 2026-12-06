@@ -1,4 +1,6 @@
-import "dotenv/config";
+import { config as loadEnv } from "dotenv";
+loadEnv({ path: new URL("../../.env", import.meta.url) });
+loadEnv();
 import {
   Client,
   PrivateKey,

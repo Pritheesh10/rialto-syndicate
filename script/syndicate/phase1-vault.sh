@@ -19,11 +19,23 @@ DEPOSIT="${DEPOSIT:-20000000000}"   # 20,000 dUSD (6 decimals)
 STAKE="${STAKE:-1000000000}"        # 1,000 dUSD first-loss stake per agent
 HBAR="${HBAR:-10ether}"
 BOND="${BOND_ADDRESS:?BOND_ADDRESS not set}"
-send () { cast send "$@" --rpc-url "$RPC" --json | python -c "import sys,json; r=json.load(sys.stdin); print('   tx', r['transactionHash'], 'status', r['status'])"; }
+# Hashio sometimes answers 502 from its mirror node upstream; retry rather than stop half way.
+send () {
+  local out
+  for attempt in 1 2 3 4; do
+    if out=$(cast send "$@" --rpc-url "$RPC" --json 2>/dev/null); then
+      echo "$out" | python -c "import sys,json; r=json.load(sys.stdin); print('   tx', r['transactionHash'], 'status', r['status'])"
+      return 0
+    fi
+    echo "   rpc error, retry $attempt"; sleep 5
+  done
+  return 1
+}
+call () { cast call "$@" --rpc-url "$RPC"; }
 
 if [ -z "${FAST_VAULT_ADDRESS:-}" ]; then
   echo "== deploying fast-clock vault"
-  OUT=$(forge script script/syndicate/DeployFastVault.s.sol:DeployFastVault --rpc-url "$RPC" --broadcast -g 2500 2>&1)
+  OUT=$(forge script script/syndicate/DeployFastVault.s.sol:DeployFastVault --rpc-url "$RPC" --broadcast -g 300 2>&1 || true)
   echo "$OUT" | grep -E "FAST_VAULT|epochLength|Error|error" || true
   FAST_VAULT_ADDRESS=$(echo "$OUT" | grep -o "FAST_VAULT_ADDRESS=0x[0-9a-fA-F]*" | head -1 | cut -d= -f2)
   FAST_VAULT_SHARES_ADDRESS=$(echo "$OUT" | grep -o "FAST_VAULT_SHARES_ADDRESS=0x[0-9a-fA-F]*" | head -1 | cut -d= -f2)
@@ -33,23 +45,32 @@ fi
 V="$FAST_VAULT_ADDRESS"
 echo "vault $V"
 
-echo "== HBAR for HIP-1215 scheduling ($HBAR)"
-send "$V" --value "$HBAR" --private-key "$PRIVATE_KEY"
-echo "== allow bond $BOND"
-send "$V" "allowAsset(address,bool)" "$BOND" true --private-key "$PRIVATE_KEY"
+if [ "$(cast balance "$V" --rpc-url "$RPC")" = "0" ]; then
+  echo "== HBAR for HIP-1215 scheduling ($HBAR)"
+  send "$V" --value "$HBAR" --private-key "$PRIVATE_KEY"
+fi
+if [ "$(call "$V" 'allowedAsset(address)(bool)' "$BOND" 2>/dev/null)" != "true" ]; then
+  echo "== allow bond $BOND"
+  send "$V" "allowAsset(address,bool)" "$BOND" true --private-key "$PRIVATE_KEY"
+fi
 
 DEP_ADDR=$(cast wallet address --private-key "$DEP_KEY")
 OP_ADDR=$(cast wallet address --private-key "$OP_KEY")
+if [ "$(call "$V" 'nav()(uint256)' | cut -d' ' -f1)" = "0" ]; then
 echo "== depositor $DEP_ADDR deposits $DEPOSIT"
 send "$CASH_ADDRESS" "mint(address,uint256)" "$DEP_ADDR" "$DEPOSIT" --private-key "$DEP_KEY"
 send "$CASH_ADDRESS" "approve(address,uint256)" "$V" "$DEPOSIT" --private-key "$DEP_KEY"
 send "$V" "deposit(uint256,address)" "$DEPOSIT" "$DEP_ADDR" --gas-limit 800000 --private-key "$DEP_KEY"
+fi
 
 AGENTS=("$@")
 if [ ${#AGENTS[@]} -eq 0 ]; then
   mapfile -t AGENTS < <(cast call "$SCOREBOOK_ADDRESS" "members()(address[])" --rpc-url "$RPC" | tr -d '[] ' | tr ',' '\n')
 fi
 for A in "${AGENTS[@]}"; do
+  if [ "$(call "$V" 'agents(address)(address,uint256,uint256,uint256,uint256,uint256,bool)' "$A" | head -1)" != "0x0000000000000000000000000000000000000000" ]; then
+    echo "== agent $A already registered"; continue
+  fi
   echo "== register agent $A, stake $STAKE (operator $OP_ADDR)"
   send "$CASH_ADDRESS" "mint(address,uint256)" "$OP_ADDR" "$STAKE" --private-key "$OP_KEY"
   send "$CASH_ADDRESS" "approve(address,uint256)" "$V" "$STAKE" --private-key "$OP_KEY"

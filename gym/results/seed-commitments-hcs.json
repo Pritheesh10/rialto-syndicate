@@ -1,0 +1,45 @@
+{
+  "topic": "0.0.11762233",
+  "messages": [
+    {
+      "kind": "rialto-syndicate/gym-seed-posthoc-anchor@1",
+      "seedLabel": "seed 1",
+      "commitment": "0xca42562b4abb2726d47dad990cc224888532cee3b0ea32423df0aaef107f5c45",
+      "scheme": "keccak256(abi.encodePacked(\"rialto-syndicate/gym-seed\", uint256 seed))",
+      "note": "run already happened on 4 Dec 2026 (gym/results); anchored after the fact",
+      "topic": "0.0.11762233",
+      "sequence": "1",
+      "postedAt": "2026-12-06T12:30:45.612Z"
+    },
+    {
+      "kind": "rialto-syndicate/gym-seed-posthoc-anchor@1",
+      "seedLabel": "seed 2",
+      "commitment": "0x18e1742c3b21a170b0af4e40fc78c774146ae0c6548eab00c01bfdb98d522ee6",
+      "scheme": "keccak256(abi.encodePacked(\"rialto-syndicate/gym-seed\", uint256 seed))",
+      "note": "run already happened on 4 Dec 2026 (gym/results); anchored after the fact",
+      "topic": "0.0.11762233",
+      "sequence": "2",
+      "postedAt": "2026-12-06T12:30:46.779Z"
+    },
+    {
+      "kind": "rialto-syndicate/gym-seed-posthoc-anchor@1",
+      "seedLabel": "seed 3",
+      "commitment": "0x3a8288fabdeaf60d84c5aaff984fd59d075edbd3b03dac650a4efa1e8ee9a21c",
+      "scheme": "keccak256(abi.encodePacked(\"rialto-syndicate/gym-seed\", uint256 seed))",
+      "note": "run already happened on 4 Dec 2026 (gym/results); anchored after the fact",
+      "topic": "0.0.11762233",
+      "sequence": "3",
+      "postedAt": "2026-12-06T12:30:48.208Z"
+    },
+    {
+      "kind": "rialto-syndicate/gym-seed-commitment@1",
+      "seedLabel": "testnet batch (seed private until results)",
+      "commitment": "0xa56cb0c5daa5bb1d031a72b81c1f1a1ce5868a0cd5d56327be78ecd3108caecb",
+      "scheme": "keccak256(abi.encodePacked(\"rialto-syndicate/gym-seed\", uint256 seed))",
+      "note": "run not started; seed revealed with its results",
+      "topic": "0.0.11762233",
+      "sequence": "4",
+      "postedAt": "2026-12-06T12:30:49.835Z"
+    }
+  ]
+}
